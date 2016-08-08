@@ -4,7 +4,9 @@ We (and the [Rust](https://github.com/rust-lang/rust) team) use GitHub today and
 
 * Issues cannot be assigned to members outside the team of repository owners, making new contributors have a hard time getting involved in their first task.
 
-* Non-repo owners cannot assign an issue, close an issue, tag an issue with labels, etc. This means that the repo owners have to perform all triage ourselves.
+## Branch lockdown
+
+* Administrators always have push to the branch. We'd like to restrict push to *only* our CI robot.
 
 ## Notifications
 
