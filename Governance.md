@@ -17,7 +17,7 @@ https://www.mozilla.org/en-US/about/governance/policies/commit/requirements/
 
 # Super-reviewers
 
-While review priviledge is global to Servo and all its associated projects, it is expected that significant changes in key areas - particularly that are exposed to web content and could impact web compatibility! - are approved by an appropriate super-reviewer. They currently are:
+While review privilege is global to Servo and all its associated projects, it is expected that significant changes in key areas - particularly that are exposed to web content and could impact web compatibility! - are approved by an appropriate super-reviewer. They currently are:
 
 - edunham: build, devops
 - gw: graphics, Android
