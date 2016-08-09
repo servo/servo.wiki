@@ -91,6 +91,7 @@ We currently have 110 tags, listed at https://github.com/servo/servo/labels
 | S-fails-tidy             | `./mach test-tidy` reported errors.               |
 | S-fails-travis           | The automated build and tests on TravisCI did not succeed. |
 | S-needs-code-changes     | Changes have not yet been made that were requested by a reviewer. |
+| S-needs-wiki-changes     | The wiki needs to be updated (after merging).     |
 | S-needs-decision         | A decision is required and has not been made.     |
 | S-needs-new-owner        | The PR has been abandoned by the original author. |
 | S-needs-rebase           | There are merge conflict errors.                  |
