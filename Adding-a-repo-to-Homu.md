@@ -6,7 +6,7 @@
   * Payload URL: `http://build.servo.org:54856/github`;
   * Content type: `application/json`;
   * Secret: `gh-webhook-secret` in `/srv/pillar/homu.sls` on the buildbot master;
-  * Events: "Let me select individual events.", and tick "Pull Request", "Push", and "Issue Comment".
+  * Events: "Let me select individual events.", and tick "Pull Request", "Push", "Issue Comment", and "Status".
 
 3. Add the following to the `.travis.yml` file:
   ```yaml
