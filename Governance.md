@@ -2,9 +2,9 @@
 
 Servo is governed by a core team, which is ultimately responsible for all decision-making in the project. Specifically, the core team:
 
-- Sets the overall direction and vision for the project;
-- Sets the priorities and release schedule;
-- Makes final decisions.
+- Sets the overall direction and vision for the project
+- Sets the priorities and release schedule
+- Makes final decisions
 
 The core team currently consists of [@larsbergstrom](https://github.com/larsbergstrom), [@metajack](https://github.com/metajack), and [@pcwalton](https://github.com/pcwalton).
 
