@@ -40,13 +40,13 @@ The OSX builders are MacStadium quad core mac minis with 8GB of RAM. The Linux m
 
 Follow the instructions for [adding a Salt minion](https://github.com/servo/servo/wiki/SaltStack-Administration#adding-minions). 
 
-Finally, add it as appropriate to the buildbot master.cfg file and then run `salt servo-master1 state.highstate` to restart buildbot. Check the /home/servo/buildbot logs to ensure it started property and can see the new machine.
+Finally, add it as appropriate to the buildbot master.cfg file and then run `salt servo-master1 state.apply` to restart buildbot. Check the /home/servo/buildbot logs to ensure it started property and can see the new machine.
 
 # Adding another build flavor
 
 - <del>bors/bors.cfg needs to know about the build flavor (its string name from master.cfg below)</del><ins>homu???</ins>
 - buildbot/master/master.cfg should add another type of build, hooked up in all the same ways as e.g., "mac1"
-- salt servo-master1 state.highstate
+- salt servo-master1 state.apply
 
 # Making changes
 ## Recommended: Test locally with Vagrant
@@ -68,18 +68,18 @@ $ vagrant up # start + provision all VMs configured in Vagrantfile, alternately 
 $ vagrant ssh servo-master1 # Connect to the running VM
 (vagrant)$ sudo apt-get -y install cowsay; cowsay 'servo-saltfs ❤ Vagrant' # Run commands in the VM
 (vagrant)$ exit
-$ vagrant provision servo-master1 # Re-run the Salt highstate on the servo-master1 VM
+$ vagrant provision servo-master1 # (Re-)apply the Salt states on the servo-master1 VM
 $ vagrant halt # halt all running VMs
 ```
 Note that Salt states are [should be] idempotent, so you can run the provisioning as many times as you want. Remember to re-run the `vagrant provision` command to apply your changes to your VMs after you edit their config files.
 If you're making changes, please run `vagrant provision` at least twice to ensure this invariant of idempotency.
 
-:warning: The Vagrantfile gives each VM 1 GB of memory, which is enough to run a highstate but not enough to build Servo. If you need to build Servo, edit the Vagrantfile locally to allot 4 GB (remember not to commit this change!):
+:warning: The Vagrantfile gives each VM 1 GB of memory, which is enough to apply the Salt states but not enough to build Servo. If you need to build Servo, edit the Vagrantfile locally to allot 4 GB (remember not to commit this change!):
 ```ruby
 vbox.memory = 4096
 ```
 
-:dash: [vagrant-cachier](http://fgrehm.viewdocs.io/vagrant-cachier/) is recommended to make running highstates faster by caching downloaded packages. The Vagrantfile will automatically take advantage of it: run ```vagrant plugin install vagrant-cachier``` to install it.
+:dash: [vagrant-cachier](http://fgrehm.viewdocs.io/vagrant-cachier/) is recommended to make running `vagrant provision` faster by caching downloaded packages. The Vagrantfile will automatically take advantage of it: run ```vagrant plugin install vagrant-cachier``` to install it.
 
 There's also a test script that currently has a few lints; it requires Python 3.5 and can be run as follows:
 ```
@@ -103,22 +103,22 @@ It's often useful to run Salt in test (dry run) mode to verify changes. There ar
 ### Remote
 The first is to log in to the master machine and issue commands:
 ```console
-# salt '*' state.highstate test=True
+# salt '*' state.apply test=True
 ```
-The '*' is a glob which means to run a highstate on all of the minions; you can specify just one minion ID instead to only run a highstate on that minion. ([More complicated targeting is also available.](https://docs.saltstack.com/en/2015.5/ref/cli/index.html#using-the-salt-commandhttps://docs.saltstack.com/en/2015.5/ref/cli/index.html#using-the-salt-command))
+The '*' is a glob which means to apply the Salt states on all of the minions; you can specify just one minion ID instead to only run the Salt states on that minion. ([More complicated targeting is also available.](https://docs.saltstack.com/en/2015.5/ref/cli/index.html#using-the-salt-commandhttps://docs.saltstack.com/en/2015.5/ref/cli/index.html#using-the-salt-command))
 
 ### Local
 The second is to log in to a single machine and run Salt completely locally.
 
 :memo: Make sure you're logged in as root or use sudo when doing this! ```salt-call``` needs to run as root.
 ```console
-# salt-call state.highstate test=True
+# salt-call state.apply test=True
 ```
-This has the same effect as running ```salt that-minions-id state.highstate test=True``` from the master, but Salt will additionally print out debug information as it runs each state, which can be helpful when debugging.
+This has the same effect as running ```salt that-minions-id state.apply test=True``` from the master, but Salt will additionally print out debug information as it runs each state, which can be helpful when debugging.
 
-The above will reach out and pull down the state tree and relevant pillar info from the Salt master. You can also use a local state and pillar tree, i.e. for testing changes. First, create local copies of the state tree and pillar tree. The location doesn't matter, but let's say you put them in ```/tmp/salt/states``` and ```/tmp/salt/pillars```. You can make any changes you'd like to test. Then, to run a highstate completely locally, run:
+The above will reach out and pull down the state tree and relevant pillar info from the Salt master. You can also use a local state and pillar tree, i.e. for testing changes. First, create local copies of the state tree and pillar tree. The location doesn't matter, but let's say you put them in ```/tmp/salt/states``` and ```/tmp/salt/pillars```. You can make any changes you'd like to test. Then, to run Salt completely locally, run:
 ```console
-# salt-call --local --file-root=/tmp/salt/states --pillar-root=/tmp/salt/pillars state.highstate test=True
+# salt-call --local --file-root=/tmp/salt/states --pillar-root=/tmp/salt/pillars state.apply test=True
 ```
 Change the folder paths as necessary.
 
@@ -137,12 +137,12 @@ Log into the machine and do:
 
 Always verify the changes to be applied with
 ```console
-# salt servo-master1 state.highstate test=True
+# salt servo-master1 state.apply test=True
 ```
 
 Use this command to actually apply changes:
 ```console
-# salt servo-master1 state.highstate
+# salt servo-master1 state.apply
 ```
 
 If there are Buildbot configuration changes, the Buildbot master must be [manually restarted](https://github.com/servo/servo/wiki/Buildbot-administration#dealing-with-troubles). See https://github.com/servo/saltfs/issues/304 for more information about handling this automatically in the future.
