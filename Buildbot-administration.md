@@ -64,16 +64,15 @@ $ git checkout -b new-feature
 Make changes as needed, and test them using [Vagrant](https://vagrantup.com); a Vagrantfile is included in the [servo/saltfs](https://github.com/servo/saltfs/) repo. Vagrant's Salt provisioner tends to make backwards-incompatible changes fairly often, so only a few versions of Vagrant will work; the Vagrantfile has information about which ones. Currently, version 1.8.1 is recommended (note that many OSs like Ubuntu may still have older versions like 1.7.x, so you may need to [download a different version](https://releases.hashicorp.com/vagrant/)).  Each node type has a corresponding Vagrant target, and Vagrant will run the Salt states when provisioning. For example, you might run these commands from within your checkout of the saltfs repo (same directory as the Vagrantfile):
 
 ```console
-$ vagrant up # start all VMs configured in Vagrantfile, alternately `vagrant up servo-master1` to start just one
+$ vagrant up # start + provision all VMs configured in Vagrantfile, alternately `vagrant up servo-master1` to start just one
 $ vagrant ssh servo-master1 # Connect to the running VM
-(vagrant)$ sudo salt-call state.highstate --local --id=servo-linux1 # Run salt on the servo-linux1 node
+(vagrant)$ sudo apt-get -y install cowsay; cowsay 'servo-saltfs ❤ Vagrant' # Run commands in the VM
 (vagrant)$ exit
-$ vagrant provision servo-master1 # Re-run the highstate on the servo-master1 VM
+$ vagrant provision servo-master1 # Re-run the Salt highstate on the servo-master1 VM
 $ vagrant halt # halt all running VMs
 ```
-
-Note that Salt states are [should be] idempotent, so you can run the highstate as many times as you want. Remember to re-run the highstate command to apply your changes to your VMs after you edit their config files.
-If you're making changes, please run the highstate at least twice to ensure this invariant.
+Note that Salt states are [should be] idempotent, so you can run the provisioning as many times as you want. Remember to re-run the `vagrant provision` command to apply your changes to your VMs after you edit their config files.
+If you're making changes, please run `vagrant provision` at least twice to ensure this invariant of idempotency.
 
 :warning: The Vagrantfile gives each VM 1 GB of memory, which is enough to run a highstate but not enough to build Servo. If you need to build Servo, edit the Vagrantfile locally to allot 4 GB (remember not to commit this change!):
 ```ruby
