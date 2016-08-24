@@ -14,3 +14,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * [implement insertions points in html5ever](https://github.com/servo/servo/issues/3704#issuecomment-128985575) for document.write
 * `<select>`???
 * missing WebGL APIs
+* implement strict referrer policies
