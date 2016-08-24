@@ -16,3 +16,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * missing WebGL APIs
 * implement strict referrer policies
 * more network/performance devtools support
+* `handle fetch` step for fetch?
