@@ -20,3 +20,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * pending/current requests for image loading
 * `<input>`/`<textarea>` maxlength
 * html form validation
+* support [subresource integrity](https://w3c.github.io/webappsec-subresource-integrity/)
