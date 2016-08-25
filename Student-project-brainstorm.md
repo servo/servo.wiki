@@ -19,3 +19,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * `handle fetch` step for fetch?
 * pending/current requests for image loading
 * `<input>`/`<textarea>` maxlength
+* html form validation
