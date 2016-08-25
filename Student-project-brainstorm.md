@@ -18,3 +18,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * more network/performance devtools support
 * `handle fetch` step for fetch?
 * pending/current requests for image loading
+* `<input>`/`<textarea>` maxlength
