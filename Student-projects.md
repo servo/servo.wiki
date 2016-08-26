@@ -10,6 +10,11 @@ These projects are high-impact, and are designed to cover 1.5-2.5 months of work
   * post links to the commits include in the upgrade
   * probably needs to use [JSON data](http://paul.woolcock.us/posts/crates-io-license-survey.html) from crates.io
   * also consider automatically updating Servo's rustc and cargo (./rust-nightly-date and ./cargo-nightly-date)
+* Scripts that aid in creating [This Week in Servo](https://blog.servo.org/2016/08/15/twis-75/)
+  * Needs to merge information for all of the relevant repos - see [servo-org-stats](https://github.com/servo/servo-org-stats)
+  * Want to identify new contributors each week
+  * Pull all landed PRs from all repositories for "interestingness"
+  * Identify other awesome stuff we could be reporting each week - new repos, percentage of r+s by community vs. staff, etc.
 * Implement ChatOps: Hook up [our Salt configuration](https://github.com/servo/saltfs/) to IRC
 
   [Salt](https://github.com/saltstack/salt) is a tool we use for configuration management, remote execution, and more. One of its great strengths is its easy extensibility via custom modules, but it currently lacks IRC modules (although it has modules for various other chat services).
