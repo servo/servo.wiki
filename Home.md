@@ -8,6 +8,7 @@
 * [[Remaining work]] - list of all major implementation projects remaining in Servo
 * [[Student projects]] - projects open to anyone, but designed to be appropriate for academic credit
 * [NCSU Student Projects](https://github.com/servo/servo/wiki/NCSU-student-projects) - projects designed for students at North Carolina State University
+* [[UPenn student projects]] - projects designed for students at the University of Pennsylvania
 * [[Summer of Code projects]]
 
 ## Development topics
