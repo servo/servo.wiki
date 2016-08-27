@@ -22,3 +22,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * html form validation
 * support [subresource integrity](https://w3c.github.io/webappsec-subresource-integrity/)
 * support cookie security extensions
+* HSTS for fetch
