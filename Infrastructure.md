@@ -29,6 +29,19 @@ The best way to serve files hosted in S3 over HTTPS and from a custom domain is 
 
 https://github.com/servo/servo/wiki/Governance has guidance on who should get which perms. 
 
+# Tidy on PyPi
+
+[This guide](http://peterdowns.com/posts/first-time-with-pypi.html) is good. 
+
+To release a new version: 
+
+* Make sure you have `~/.pypirc` with the creds from the secrets doc
+* Bump the version in `servo/python/tidy/setup.py`
+* `servo/python/tidy $ python setup.py sdist upload -r pypitest`
+* Check that it showed up [here](https://testpypi.python.org/pypi/servo_tidy/0.0.3)
+* `servo/python/tidy $ python setup.py sdist upload -r pypi`
+* Check that it showed up [here](https://pypi.python.org/pypi/servo_tidy/0.0.3)
+
 # Other Links
 
 General information about the project's infrastructure goes in this wiki and should be linked from this list:
