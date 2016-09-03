@@ -5,4 +5,4 @@ For any project, if you are encountering general language-related problems (e.g.
 For Servo-specific questions (where code is located; system architecture; questions about the projects; etc.) the [#servo IRC channel](https://wiki.mozilla.org/IRC) and the [dev-servo mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo) are excellent places to seek more help. Ensure that you have [subscribed](https://lists.mozilla.org/listinfo/dev-servo) to the mailing list before attempting to send messages to it, or they may be caught by the spam filter. Please read our guide to [contributing](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for best practices in using Git and making pull requests to the project.
 
 * [Improve the HTML parser](https://github.com/servo/servo/wiki/HTML-parser-improvement-project) by tracking line numbers and supporting arbitrary token insertion
-* TBD
+* [Implement missing features for Fetch](https://github.com/servo/servo/wiki/Fetch-improvement-project) to enable converting users of the old network stack implementation
