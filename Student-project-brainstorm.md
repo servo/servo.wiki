@@ -19,3 +19,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * support cookie security extensions
 * off-main-thread HTML parsing
 * image maps
+* basic SVG subset DOM & layout (using webrender stubs that draw rectangles)
