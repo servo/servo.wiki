@@ -26,7 +26,7 @@ These projects are high-impact, and are designed to cover 1.5-2.5 months of work
   * Update our nginx configuration in the saltfs repo to expose highstate logs (NOTE: these need to be checked carefully to ensure no sensitive secrets/tokens are leaked! Will likely require updating some Salt states to prevent display file diffs, or configuring this in the custom returner)
   * Write a [new Salt returner](https://docs.saltstack.com/en/latest/topics/reactor/index.html) that will watch for highstates to be completed (using the Salt event bus) and fire off notification messages to the Servo irc channel (#servo on irc.mozilla.org) with a link to the highstate results (and ideally a short summary).
   * Write some kind of a bot that will allow interacting with Salt from IRC. This is just an idea and may not be feasible/desirable due to security issues. Questions to investigate:
-    * Can we re-use Hubot or another bot framework?
+    * Can we re-use Hubot or another bot framework? Should this be folded into [crowbot](https://github.com/servo/crowbot)? (Note that crowbot already has an ["infrastructure report"](https://github.com/servo/crowbot/commit/c00ba3c03d3099f59c8e5a5a65539307b956f24a).)
     * How can we authenticate IRC users to only allows to run commands?
     * How should this be connected to Salt?
     * Can we support investigative commands (Is cowsay installed on the builders? If so, which version?)? Can w expose these to all users, safely? (What if our OpenSSL is old and someone could discover this?)
