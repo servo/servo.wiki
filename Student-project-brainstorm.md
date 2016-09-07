@@ -24,3 +24,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * support cookie security extensions
 * HSTS for fetch
 * off-main-thread HTML parsing
+* image maps
