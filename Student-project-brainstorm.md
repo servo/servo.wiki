@@ -20,3 +20,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * off-main-thread HTML parsing
 * image maps
 * basic SVG subset DOM & layout (using webrender stubs that draw rectangles)
+  * https://github.com/servo/servo/issues/12974 and https://github.com/servo/servo/issues/12975
