@@ -1,5 +1,9 @@
 We (and the [Rust](https://github.com/rust-lang/rust) team) use GitHub today and enjoy it for its seamless git integration and especially its strong connection to the community, which makes it easier to get new volunteers. But, it has a number of challenges for us.
 
+## User interface
+
+* We don't like the downvote / frowny emoji and would love to be able to turn it off.
+
 ## Issue tracking
 
 * Issues cannot be assigned to members outside the team of repository owners, making new contributors have a hard time getting involved in their first task.
