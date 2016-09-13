@@ -4,9 +4,8 @@ For any project, if you are encountering general language-related problems (e.g.
 
 For Servo-specific questions (where code is located; system architecture; questions about the projects; etc.) the [#servo IRC channel](https://wiki.mozilla.org/IRC) and the [dev-servo mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo) are excellent places to seek more help. Ensure that you have [subscribed](https://lists.mozilla.org/listinfo/dev-servo) to the mailing list before attempting to send messages to it, or they may be caught by the spam filter. Please read our guide to [contributing](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for best practices in using Git and making pull requests to the project.
 
-* [Implement form element validation](https://github.com/servo/servo/wiki/Form-validation-student-project)
-* [Make image loads conform with the spec](https://github.com/servo/servo/wiki/Image-load-conformance-student-project)
-* [Implement common parts of the CSSOM API](https://github.com/servo/servo/wiki/CSSOM-student-project)
-* Write tests for the [WebDriver specification](https://github.com/servo/servo/wiki/Webdriver-tests-student-project) (requires Python instead of Rust)
-* Implement [private browsing/incognito mode](https://github.com/servo/servo/wiki/Private-browsing-student-project)
-* Support [persistent sessions](https://github.com/servo/servo/wiki/Persistent-sessions-student-project) and add UI for HTTP authorization
+* Create a Greenkeeper-like service that automatically upgrades Cargo dependencies
+* Implement basic SVG support
+* Image maps
+* Implement [HTML form validation](https://github.com/servo/servo/wiki/Form-validation-student-project)
+* Improve network security features (cookies and strict referrer policies)
