@@ -8,4 +8,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * Implement [basic SVG support](Basic-SVG-support-project)
 * Implement support for [image maps](Image-maps-project)
 * Implement [HTML form validation](https://github.com/servo/servo/wiki/Form-validation-student-project)
-* Improve network security features (cookies and strict referrer policies)
+* Improve [network security features](Network-security-project) (cookies and strict referrer policies)
