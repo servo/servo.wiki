@@ -1,6 +1,6 @@
 # Implement HTML image map support
 
-**Background information**: [Image maps](https://en.wikipedia.org/wiki/Image_map) are an old HTML technology that allows treating arbitrary areas in an image into separate hyperlinks. Servo does not support them yet; the goal of this project is implement this missing feature.
+**Background information**: [Image maps](https://en.wikipedia.org/wiki/Image_map) are an old HTML technology that allows treating arbitrary areas in an image as separate hyperlinks. Servo does not support them yet; the goal of this project is implement this missing feature.
 
 Note: there are [tools](http://maschek.hu/imagemap/imgmap/) that can create image maps for testing. [The Space Jam website](http://www.warnerbros.com/archive/spacejam/movie/cmp/jamcentral/jamcentral.html) contains a great premade example.
 
