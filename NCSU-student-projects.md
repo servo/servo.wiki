@@ -6,6 +6,6 @@ For Servo-specific questions (where code is located; system architecture; questi
 
 * [Create a service](Cargo-upgrade-service-project) that automatically upgrades Cargo dependencies
 * Implement basic SVG support
-* Image maps
+* Implement support for [image maps](Image-maps-project)
 * Implement [HTML form validation](https://github.com/servo/servo/wiki/Form-validation-student-project)
 * Improve network security features (cookies and strict referrer policies)
