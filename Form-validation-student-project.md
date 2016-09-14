@@ -4,7 +4,7 @@
 
 **Initial steps**:
 * compile Servo and ensure that it runs on `tests/html/about-mozilla.html`
-* email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list introducing your group and your progress
+* email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list introducing your group and asking any necessary questions
 * uncomment the attributes in `ValidityState.webidl` and fix the resulting build errors by implementing appropriate stub methods in `validitystate.rs`
 * make the `ValidityState` constructor take an `&Element` argument and store it as a `JS<Element>` member in `ValidityState`
 * add a new enum that represents each possible validity check in `ValidityState`
