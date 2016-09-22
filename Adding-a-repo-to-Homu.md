@@ -8,16 +8,13 @@
   * Secret: `gh-webhook-secret` in `/srv/pillar/homu.sls` on the buildbot master;
   * Events: "Let me select individual events.", and tick "Pull Request", "Push", "Issue Comment", and "Status".
 
-3. Add the following to the `.travis.yml` file:
+3. Go to http://travis-ci.org and enable Travis for the repository
+
+4. Add the following to the `.travis.yml` file:
   ```yaml
   notifications:
     webhooks: http://build.servo.org:54856/travis
   ```
-
-4. Reset the Travis service in the "Webhooks & services" tab of the github admin panel for the repo.
-  * User: `bors-servo`;
-  * Token: `travis-ci-token` in `/srv/pillar/homu.sls` on the buildbot master;
-  * Domain: `notify.travis-ci.org`.
 
 5. Run `salt servo-master state.highstate` on the buildbot master. **Wait for any pending builds to finish.**
 
@@ -29,7 +26,7 @@
 
 1) See #1 above, also remove the entry from the list of buildbot repos.
 
-2) See #3 above.
+2) See #3 and #4 above.
 
 3) Remove the `build.servo.org:9010` hook.
 
