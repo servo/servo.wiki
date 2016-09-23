@@ -128,22 +128,17 @@ Change the folder paths as necessary.
 
 ## Applying changes
 
-Log into the machine and do:
+Log into the machine and do the following to first verify what changes will be applied:
 ```console
-# cd /srv/salt
-# git fetch origin
-# git merge --ff-only origin/master
+# salt 'servo-master1' state.highstate test=True 2>&1 --force-color | less -R
 ```
 
-Always verify the changes to be applied with
+Use this command to actually update the machine:
 ```console
-# salt servo-master1 state.apply test=True
+# salt 'servo-master1' state.highstate 2>&1 | tee servo-master1-saltsalt.log | less
 ```
 
-Use this command to actually apply changes:
-```console
-# salt servo-master1 state.apply
-```
+Please make sure to log all salt actions to some files! Occasionally things go wrong, and having logs really helps debug, particularly when we have to hand off between administrators.
 
 If there are Buildbot configuration changes, the Buildbot master must be [manually restarted](https://github.com/servo/servo/wiki/Buildbot-administration#dealing-with-troubles). See https://github.com/servo/saltfs/issues/304 for more information about handling this automatically in the future.
 
