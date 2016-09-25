@@ -1,5 +1,7 @@
 Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/master/Note-tag-label-names-and-definitions.md)
 
+https://internals.rust-lang.org/t/how-the-rust-issue-tracker-works/3951
+
 TODO: many of the A- tags are still missing
 
 We currently have 110 tags, listed at https://github.com/servo/servo/labels
