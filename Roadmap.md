@@ -22,27 +22,29 @@ Our completed goals for 2016 are:
  * Track performance systematically
     * Allow comparisons with Gecko and Blink
     * Support more standard benchmarks
+ * Webrender is now the default graphics engine in production
 
-## Q3 2016
+## Q4 2016
 
 Top priorities for this quarter are:
- * Finishing WebRender (on by default in master!) plus experiments around WebRender 2
- * Stylo (style system in Gecko integration work)
- * Servo Nightly builds support
+ * Get the autolander working for Stylo to share Servo code with Firefox
+ * Finish off the Servo components required for Stylo
+ * Complete the transition to MSVC on Windows
+ * Experiment with WebRender in other programs
 
 High-level work plan for staff members:
 - simon & manish on stylo
-- glenn webrender2
-- diane working on devtools fetch for profiling, rust-nss with nss team, security stuff
-- patrick page load performance (for fresh page loads, target FF pre-caching) & layout bugs
-- alan on error reporting for constellation + script/layout concurrency
-- nox indexeddb, webfont loading
-- ms2ger spidermonkey upgrade, JS error reporting
-- jack windows installer, windows fonts (w/nox), intermittents
-- lars autoupdate, android, quantum/oxidation
-- shing testing into servo org, flexbox, stylo, QA rampup
-- emily Autolander migration, TaskCluster migration
-- jdm Promise API implementation
+- glenn webrender
+- diane security stuff
+- patrick layout bugs & webrender
+- alan script/layout concurrency
+- nox indexeddb
+- ms2ger 
+- jack 
+- lars windows, oxidation, android
+- shing flexbox, stylo
+- emily Autolander migration
+- jdm 
 
 ## Internally committed 2016 goals
 
