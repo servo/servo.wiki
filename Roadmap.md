@@ -1,6 +1,6 @@
 Our long-term plan is to:
 
- 1. Incrementally replace components in Gecko with ones written in Rust and shared with Servo. 
+ 1. Incrementally replace components in Firefox with ones written in Rust and shared with Servo. 
  2. Determine product opportunities for a standalone Servo browser or embeddable library (e.g., for Android).
 
 Our 2016 goals for Servo are:
@@ -18,7 +18,7 @@ Our completed goals for 2016 are:
 
  * Create an initial end-to-end browser tech demo that we can start iterating
     * browser.html frontend
- * Oxidation: Ship Rust/Servo components in Gecko
+ * Oxidation: Ship Rust/Servo components in Firefox
  * Track performance systematically
     * Allow comparisons with Gecko and Blink
     * Support more standard benchmarks
