@@ -54,3 +54,18 @@ High-level work plan for staff members:
 - Ship one Rust component in Firefox Nightly, riding the trains
 - Experiment with the uplift of a major piece of Servo into Gecko
 
+## PROPOSED 2017 goals
+
+### Research
+ - Magic DOM and/or other JS optimizations
+ - Software transactional memory (in service of layout + script parallelism)
+
+### Technology uplift
+ - Finish Stylo
+ - Extend WebRender and support integration with other programs
+ - Experiment with initial layout integration with other programs
+
+### Product exploration
+ - Flexbox
+ - Extend and better support embedding APIs
+ - Implement high priority DOM APIs
