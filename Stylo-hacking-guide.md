@@ -44,8 +44,7 @@ Most properties live inside [`properties/longhand`](https://github.com/servo/ser
 `background` is a "shorthand" and can be used to specify many longhands at once). These files are
 all Mako templates &mdash; Mako is a Python template library for code generation.
 
-Each property lives inside a `<helpers:longhand>` tag. For example, [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/column.mako
-.rs#L10) is the code for the `column-width` property. It shows how it is stored, how to
+Each property lives inside a `<helpers:longhand>` tag. For example, [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/column.mako.rs#L10) is the code for the `column-width` property. It shows how it is stored, how to
 parse/serialize it, and how to convert between the "specified" and "computed" forms.
 
 [`properties/gecko.mako.rs`](https://github.com/servo/servo/blob/master/components/style/properties/gecko.mako.rs)
