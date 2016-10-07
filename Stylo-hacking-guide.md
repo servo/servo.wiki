@@ -12,43 +12,39 @@ First, clone the repo. It might be beneficial to clone [servo](http://github.com
 
 I recommend using stylo-flat when starting out. If you want to try the more complicated workflow, we
 use [`git-cinnabar`](https://github.com/glandium/git-cinnabar) (`git clone hg::http://hg.mozilla.org/incubator/stylo`)
-with the mercurial repo (which lets you work with mercurial repos using git). Be sure to copy the
-[mozconfig](https://github.com/Manishearth/stylo-flat/blob/master/mozconfig) file in if using the mercurial repo.
-The `--enable-stylo` option is the one that must be set, the other lines can be removed if you want.
+with the mercurial repo (which lets you work with mercurial repos using git).
 
-Set up the dependencies [for servo](https://github.com/servo/servo/). Also, run `./mach bootstrap`
+Set up the dependencies [for servo](https://github.com/servo/servo/blob/master/README.md#setting-up-your-environment). Also, run `./mach bootstrap`
 in your stylo clone to get the Gecko dependencies. [Rust](http://rust-lang.org/) needs to be
 installed as well; I recommend installing it from [rustup.rs](http://rustup.rs/) with the stable
 toolchain.
 
-Once all the dependencies are sorted out, `./mach build` in the stylo clone. Add the `-jN` argument
-for some number `N` for a faster, more parallel build.
+Once all the dependencies are sorted out, run `./mach build` in the stylo clone.
 
 Once it builds, you should be able to run it with `./mach run --disable-e10s https://en.wikipedia.org` (or some other site)
 
-Note that by default you get a non-optimized build with debug symbols, so expect it to be slow.
-These options can be changed in the `mozconfig` file if you need to.
+Note: by default you get a non-optimized build with debug symbols, so expect it to be slow.
+These options can be [changed in the `mozconfig` file](https://developer.mozilla.org/en-US/docs/Mozilla/Developer_guide/Build_Instructions/Simple_Firefox_build#Build_configuration_(optional)) if you need to.
 
 
 ## Overview
 
-The Stylo clone contains a copy of Servo in the `servo/` directory. Pull requests should be made to
-Servo, however it is also okay to make a pull request to stylo-flat (which we can graft over).
+The Stylo clone contains a copy of Servo in the `servo/` directory. Any changes to that code will require making a pull request should be made to
+Servo on github, however it is also okay to make a pull request to [stylo-flat](https://github.com/Manishearth/stylo-flat) instead.
 
-Most stylo issues marked for newcomers will be of the form of implementing some property and/or the
-glue code that copies it over to Gecko. This document will focus on the code involved here.
+Most stylo issues marked for newcomers will require implementing some CSS property and/or the
+glue code that copies it over to Gecko. This document will focus on the code involved in those tasks.
 
 [`components/style`](https://github.com/servo/servo/tree/master/components/style) is where almost
-all of this code lives. All paths here will be relative to this folder.
+all of this code lives. All file paths in this document will be relative to this folder.
 
 Most properties live inside [`properties/longhand`](https://github.com/servo/servo/tree/master/components/style/properties/longhand).
-("longhands" are things like `background-color`, whereas
+("longhands" are CSS properties like `background-color`, whereas
 `background` is a "shorthand" and can be used to specify many longhands at once). These files are
-all Mako templates &mdash; Mako is a Python template library for code generation.
+all Mako templates &mdash; Mako is a [Python template library](http://www.makotemplates.org/) for code generation.
 
-Each property lives inside a `<helpers:longhand>` tag. For example, [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/column.mako
-.rs#L10) is the code for the `column-width` property. It shows how it is stored, how to
-parse/serialize it, and how to convert between the "specified" and "computed" forms.
+Each CSS property is implemented inside a `<helpers:longhand>` tag. For example, [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/column.mako.rs#L10) is the code for the `column-width` property. It controls how the property value is stored, how to
+parse/serialize it, and how to convert between the ["specified"](https://www.w3.org/TR/CSS2/cascade.html#specified-value) and ["computed"](https://www.w3.org/TR/CSS2/cascade.html#computed-value) forms.
 
 [`properties/gecko.mako.rs`](https://github.com/servo/servo/blob/master/components/style/properties/gecko.mako.rs)
 contains the code that copies the value for the properties over to the Gecko side. For example, the
@@ -83,7 +79,7 @@ Now, Servo doesn't actually know how to handle this property in layout. We could
 but that can get pretty complicated. So in many cases we have properties with `products="gecko"`,
 meaning that they're only parsed inside Stylo. Most new properties you implement will be like that.
 
-`page-break-inside` is a slightly more complicated property. It's implemented [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/box.mako.rs#L880)
+`page-break-inside` is a slightly more complicated property. It's implemented [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/box.mako.rs#L880).
 
 ```mako
 ${helpers.single_keyword("page-break-inside",
@@ -147,28 +143,27 @@ doesn't compile, only then look for the actual field name.
 
 
 Once you have made these changes, build with `./mach build`, and run. Test out the property &mdash;
-usually there are some testcases on MDN. Take screenshots of the testcases running in stylo.
+usually there are some testcases on the [MDN](https://developer.mozilla.org/en-US/) documentation for the CSS property in question. Take screenshots of the testcases running in stylo.
 
 Make a pull request. This can be done in two ways -- one is to make one to the stylo-flat
-repository itself. I can review the PR there, and once done, graft it over to the main repository.
+repository itself. I can review the PR there, and once done, graft it over to the main Servo repository.
 
-Alternatively, you can directly make the Servo pull request. To do this, make a single commit out of
+Alternatively, you can make the pull request directly to Servo. To do this, [make a single commit](https://ariejan.net/2011/07/05/git-squash-your-latests-commits-into-one/) out of
 your changes, and make a patch out of it using `git format-patch @^ servo --relative=servo`. This will
 create a `.patch` file. In a Servo clone, run `git am /path/to/patch`, and it should create a commit for
-you containing the same changes. You can make a pull request to the Servo repository itself. This
+you containing the same changes. From there, [make a pull request](https://github.com/servo/servo/wiki/Github-workflow) to the Servo repository. This
 method is preferred, but it's okay to do it the other way too.
 
 Be sure to include the screenshots in your pull request! (and a link to the code behind the testcase
 if it wasn't the MDN one). We have automated tests as well, but right now Stylo doesn't implement
-enough to get reliable reftest results, so the relevant reftests may fail due to unrelated issues.
+enough to get reliable test results, so the relevant reftests may fail due to unrelated issues.
 
 
 ## Implementing a predefined type property
 
 TODO. Ask in IRC if you need help with this.
 
-
 ## Implementing a general property (Advanced)
 
-
 TODO. Ask in IRC if you need help with this.
+
