@@ -1,0 +1,171 @@
+# Guide for hacking on Stylo
+
+## Building Stylo
+
+This is a process involving a long build step and some large downloads, so it's recommended that you initiate this beforehand.
+
+Stylo lives in a repository that contains both the Firefox/Gecko sources (mozilla-central) and the
+Servo sources. The [main repo](http://hg.mozilla.org/incubator/stylo) is a mercurial one, however I'm maintaining a
+[git copy](https://github.com/Manishearth/stylo-flat) for easy cloning (it also has a squashed history so that it's easy to clone)
+
+First, clone the repo. It might be beneficial to clone [servo](http://github.com/servo/servo/) as well.
+
+I recommend using stylo-flat when starting out. If you want to try the more complicated workflow, we
+use [`git-cinnabar`](https://github.com/glandium/git-cinnabar) (`git clone hg::http://hg.mozilla.org/incubator/stylo`)
+with the mercurial repo (which lets you work with mercurial repos using git).
+
+Set up the dependencies [for servo](https://github.com/servo/servo/). Also, run `./mach bootstrap`
+in your stylo clone to get the Gecko dependencies. [Rust](http://rust-lang.org/) needs to be
+installed as well; I recommend installing it from [rustup.rs](http://rustup.rs/) with the stable
+toolchain.
+
+Once all the dependencies are sorted out, `./mach build` in the stylo clone. Add the `-jN` argument
+for some number `N` for a faster, more parallel build.
+
+Once it builds, you should be able to run it with `./mach run --disable-e10s https://en.wikipedia.org` (or some other site)
+
+Note that by default you get a non-optimized build with debug symbols, so expect it to be slow.
+These options can be changed in the `mozconfig` file if you need to.
+
+
+## Overview
+
+The Stylo clone contains a copy of Servo in the `servo/` directory. Pull requests should be made to
+Servo, however it is also okay to make a pull request to stylo-flat (which we can graft over).
+
+Most stylo issues marked for newcomers will be of the form of implementing some property and/or the
+glue code that copies it over to Gecko. This document will focus on the code involved here.
+
+[`components/style`](https://github.com/servo/servo/tree/master/components/style) is where almost
+all of this code lives. All paths here will be relative to this folder.
+
+Most properties live inside [`properties/longhand`](https://github.com/servo/servo/tree/master/components/style/properties/longhand).
+("longhands" are things like `background-color`, whereas
+`background` is a "shorthand" and can be used to specify many longhands at once). These files are
+all Mako templates &mdash; Mako is a Python template library for code generation.
+
+Each property lives inside a `<helpers:longhand>` tag. For example, [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/column.mako
+.rs#L10) is the code for the `column-width` property. It shows how it is stored, how to
+parse/serialize it, and how to convert between the "specified" and "computed" forms.
+
+[`properties/gecko.mako.rs`](https://github.com/servo/servo/blob/master/components/style/properties/gecko.mako.rs)
+contains the code that copies the value for the properties over to the Gecko side. For example, the
+code which handles `column-width` is [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/gecko.mako.rs#L1836).
+
+
+## Implementing a simple keyword property
+
+A lot of the properties are just a choice of keywords. Let's take [`object-fit`](https://developer.mozilla.org/en/docs/Web/CSS/object-fit)
+as an example.
+
+The code for it is [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/position.mako.rs#L182).
+
+```mako
+${helpers.single_keyword("object-fit", "fill contain cover none scale-down",
+                         products="gecko", animatable=False)}
+```
+
+That's it! This will generate all the code needed to parse the keyword and handle its values. The
+expanded code will look something like the code for `column-width` above. This also generates the
+code for copying the property over to Gecko.
+
+Let's unpack this a bit. What it's saying is that `object-fit` is a keyword property. It
+can take "fill", "contain", "cover", "none", and "scale-down" as values. As the [spec](https://drafts.csswg.org/css-images-3/#the-object-fit)
+and [MDN page](https://developer.mozilla.org/en/docs/Web/CSS/object-fit) say, the default/initial value is "fill",
+so "fill" is the first one in the list. The order of the rest doesn't matter.
+The spec/docs also say that its animation is "discrete", which means that if you try to animate this property
+it will be the first value at `t < 0.5` and the second at `t > 0.5`. In Servo we use `animatable=False`
+for this.
+
+Now, Servo doesn't actually know how to handle this property in layout. We could add code for that,
+but that can get pretty complicated. So in many cases we have properties with `products="gecko"`,
+meaning that they're only parsed inside Stylo. Most new properties you implement will be like that.
+
+`page-break-inside` is a slightly more complicated property. It's implemented [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/box.mako.rs#L880)
+
+```mako
+${helpers.single_keyword("page-break-inside",
+                         "auto avoid",
+                         products="gecko",
+                         gecko_ffi_name="mBreakInside",
+                         gecko_constant_prefix="NS_STYLE_PAGE_BREAK",
+                         animatable=False)}
+```
+
+It's clear from the invocation that this is a gecko-only non-animatable property with the values "auto" and "avoid",
+where the default value is "auto".
+
+But there are some extra `gecko_` fields there. What do they mean?
+
+To learn this, lets revisit `object-fit` &mdash; I mentioned that the code for copying the property
+over to Gecko was autogenerated. On the Gecko side, this is stored inside
+[`nsStylePosition`](https://dxr.mozilla.org/mozilla-central/rev/da986c9f1f723af1e0c44f4ccd4cddd5fb6084e8/layout/style/nsStyleStruct.h#1677),
+inside [`mObjectFit`](https://dxr.mozilla.org/mozilla-central/rev/da986c9f1f723af1e0c44f4ccd4cddd5fb6084e8/layout/style/nsStyleStruct.h#1759).
+These values are `NS_STYLE_OBJECT_FIT_*` constants defined [here](https://dxr.mozilla.org/mozilla-central/rev/da986c9f1f723af1e0c44f4ccd4cddd5fb6084e8/layout/style/nsStyleConsts.h#849).
+
+When generating the code for the `object-fit` keyword, this was _guessed_ by the code generation. It knew that `object-fit`
+was _probably_ stored inside a field with the name `mObjectFit`, and its values probably mapped to `NS_STYLE_OBJECT_FIT_`
+constants. So it generated code that mapped Servo-side object-fit enum values to these constants, and stored them
+inside `mObjectFit`. (The style struct that it was stored in, `nsStylePosition`, was known because of the file
+`object-fit` was defined in &mdash; each file in `properties/longhands/` corresponds to a Gecko style struct.)
+
+The generated code for copying over to Gecko looks like
+
+```rust
+#[allow(non_snake_case)]
+pub fn set_object_fit(&mut self, v: longhands::object_fit::computed_value::T) {
+    use properties::longhands::object_fit::computed_value::T as Keyword;
+    let result = match v {
+        Keyword::fill => structs::NS_STYLE_OBJECT_FIT_FILL as u8,
+        Keyword::contain => structs::NS_STYLE_OBJECT_FIT_CONTAIN as u8,
+        Keyword::cover => structs::NS_STYLE_OBJECT_FIT_COVER as u8,
+        Keyword::none => structs::NS_STYLE_OBJECT_FIT_NONE as u8,
+        Keyword::scale_down => structs::NS_STYLE_OBJECT_FIT_SCALE_DOWN as u8,
+    };
+    self.gecko.mObjectFit = result;
+}
+
+
+#[allow(non_snake_case)]
+pub fn copy_object_fit_from(&mut self, other: &Self) {
+    self.gecko.mObjectFit = other.gecko.mObjectFit;
+}
+```
+
+However, `page-break-inside` does not have guessable field names. It is stored in [`mBreakInside`](https://dxr.mozilla.org/mozilla-central/rev/da986c9f1f723af1e0c44f4ccd4cddd5fb6084e8/layout/style/nsStyleStruct.h#2753)
+(not `mPageBreakInside`), using [`NS_STYLE_PAGE_BREAK_*`](https://dxr.mozilla.org/mozilla-central/rev/da986c9f1f723af1e0c44f4ccd4cddd5fb6084e8/layout/style/nsStyleConsts.h#1055)
+(not `NS_STYLE_PAGE_BREAK_INSIDE_*`).
+
+So, we find out the correct field name, and the correct prefix for the constants, and explicitly
+specify them in the `single_keyword()` call.
+
+When working on one of these, if you can't find the style struct or field name, don't hesitate to
+ask. Usually the easy issue will mention these, but first try not specifying these things, and if it
+doesn't compile, only then look for the actual field name.
+
+
+Once you have made these changes, build with `./mach build`, and run. Test out the property &mdash;
+usually there are some testcases on MDN. Take screenshots of the testcases running in stylo.
+
+Make a pull request. This can be done in two ways -- one is to make one to the stylo-flat
+repository itself. I can review the PR there, and once done, graft it over to the main repository.
+
+Alternatively, you can directly make the Servo pull request. To do this, make a single commit out of
+your changes, and make a patch out of it using `git format-patch @^ servo --relative=servo`. This will
+create a `.patch` file. In a Servo clone, run `git am /path/to/patch`, and it should create a commit for
+you containing the same changes. You can make a pull request to the Servo repository itself. This
+method is preferred, but it's okay to do it the other way too.
+
+Be sure to include the screenshots in your pull request! (and a link to the code behind the testcase
+if it wasn't the MDN one). We have automated tests as well, but right now Stylo doesn't implement
+enough to get reliable reftest results, so the relevant reftests may fail due to unrelated issues.
+
+
+## Implementing a predefined type property
+
+TODO. Ask in IRC if you need help with this.
+
+## Implementing a general property (Advanced)
+
+TODO. Ask in IRC if you need help with this.
+
