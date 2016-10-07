@@ -1,6 +1,6 @@
 # Guide for hacking on Stylo
 
-Stylo is an attempt at integrating Servo's styling system into Gecko. This means that things like CSS parsing, cascading, etc are all handled by Servo's code, in parallel (providing some nice performance wins).
+Stylo is an attempt at integrating Servo's styling system into Firefox (specifically, Firefox's rendering engine called Gecko). This means that things like CSS parsing, cascading, etc are all handled by Servo's code, in parallel (providing some nice performance wins).
 
 ## Building Stylo
 
