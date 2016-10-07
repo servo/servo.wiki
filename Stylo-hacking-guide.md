@@ -12,7 +12,9 @@ First, clone the repo. It might be beneficial to clone [servo](http://github.com
 
 I recommend using stylo-flat when starting out. If you want to try the more complicated workflow, we
 use [`git-cinnabar`](https://github.com/glandium/git-cinnabar) (`git clone hg::http://hg.mozilla.org/incubator/stylo`)
-with the mercurial repo (which lets you work with mercurial repos using git).
+with the mercurial repo (which lets you work with mercurial repos using git). Be sure to copy the
+[mozconfig](https://github.com/Manishearth/stylo-flat/blob/master/mozconfig) file in if using the mercurial repo.
+The `--enable-stylo` option is the one that must be set, the other lines can be removed if you want.
 
 Set up the dependencies [for servo](https://github.com/servo/servo/). Also, run `./mach bootstrap`
 in your stylo clone to get the Gecko dependencies. [Rust](http://rust-lang.org/) needs to be
@@ -44,7 +46,8 @@ Most properties live inside [`properties/longhand`](https://github.com/servo/ser
 `background` is a "shorthand" and can be used to specify many longhands at once). These files are
 all Mako templates &mdash; Mako is a Python template library for code generation.
 
-Each property lives inside a `<helpers:longhand>` tag. For example, [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/column.mako.rs#L10) is the code for the `column-width` property. It shows how it is stored, how to
+Each property lives inside a `<helpers:longhand>` tag. For example, [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/longhand/column.mako
+.rs#L10) is the code for the `column-width` property. It shows how it is stored, how to
 parse/serialize it, and how to convert between the "specified" and "computed" forms.
 
 [`properties/gecko.mako.rs`](https://github.com/servo/servo/blob/master/components/style/properties/gecko.mako.rs)
@@ -164,7 +167,8 @@ enough to get reliable reftest results, so the relevant reftests may fail due to
 
 TODO. Ask in IRC if you need help with this.
 
+
 ## Implementing a general property (Advanced)
 
-TODO. Ask in IRC if you need help with this.
 
+TODO. Ask in IRC if you need help with this.
