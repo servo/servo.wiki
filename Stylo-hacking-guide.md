@@ -12,7 +12,8 @@ First, clone the repo. It might be beneficial to clone [servo](http://github.com
 
 I recommend using stylo-flat when starting out. If you want to try the more complicated workflow, we
 use [`git-cinnabar`](https://github.com/glandium/git-cinnabar) (`git clone hg::http://hg.mozilla.org/incubator/stylo`)
-with the mercurial repo (which lets you work with mercurial repos using git).
+with the mercurial repo (which lets you work with mercurial repos using git).  Be sure to copy the
+[mozconfig](https://github.com/Manishearth/stylo-flat/blob/master/mozconfig) file in if using the mercurial repo. The `--enable-stylo` option is the one that must be set, the other lines can be removed if you want.
 
 Set up the dependencies [for servo](https://github.com/servo/servo/blob/master/README.md#setting-up-your-environment). Also, run `./mach bootstrap`
 in your stylo clone to get the Gecko dependencies. [Rust](http://rust-lang.org/) needs to be
