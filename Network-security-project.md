@@ -6,7 +6,7 @@
 * compile Servo and ensure that it runs on `tests/html/about-mozilla.html`
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe first!) introducing your group and asking any necessary questions
 * implement [strict-origin](https://w3c.github.io/webappsec-referrer-policy/#referrer-policy-strict-origin) and [strict-origin-when-cross-origin](https://w3c.github.io/webappsec-referrer-policy/#referrer-policy-strict-origin-when-cross-origin) referrer policies (see `determine_request_referrer` and `determine_policy_for_token`)
-* support [multiple policy values](https://github.com/hyperium/hyper/issues/882) in `Referrer-Policy` HTTP header per [the specification](https://w3c.github.io/webappsec-referrer-policy/#parse-referrer-policy-from-header)
+* <strike>support [multiple policy values](https://github.com/hyperium/hyper/issues/882) in `Referrer-Policy` HTTP header per [the specification](https://w3c.github.io/webappsec-referrer-policy/#parse-referrer-policy-from-header)</strike> (this task was [completed](https://github.com/hyperium/hyper/pull/920) independently)
 * add support for the new strict policy values in the `Referrer-Policy` HTTP header ([source](https://github.com/hyperium/hyper/blob/8c6e6f51abb0dd02123b8bfafa9277850623b810/src/header/common/referrer_policy.rs#L34))
 * add tests for the new policy values in `tests/unit/net/http_loader.rs` (run with `./mach test-unit -p net`)
 
