@@ -360,6 +360,7 @@ fn test_column_width() {
 
 Once written, `./mach test-unit -p style` should pass.
 
+The reviewer will probably ask you to add `products="none"` to the `helpers:longhand` tag before merging. This enables these properties in testing, but nowhere else.
 
 ## Miscellaneous resources
 
