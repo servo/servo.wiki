@@ -24,6 +24,8 @@ This computed value is passed on to layout, which does further calculations and 
 
 ## Writing your first property
 
+If you don't have a property to work on, ask in IRC or [look for properties that are implemented in Firefox but not Servo or Stylo](https://manishearth.github.io/css-properties-list/).
+
 Let's for a moment assume that `column-width` wasn't implemented yet, and implement it from scratch.
 
 We start off with the basic skeleton:
