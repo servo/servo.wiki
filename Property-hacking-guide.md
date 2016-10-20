@@ -53,6 +53,11 @@ We start off with the basic skeleton:
             unimplemented!()
         }
     }
+    impl ToCss for SpecifiedValue {
+        fn to_css<W>(&self, dest: &mut W) -> fmt::Result where W: fmt::Write {
+            unimplemented!()
+        }
+    }
 
     #[inline]
     pub fn get_initial_value() -> computed_value::T {
@@ -141,6 +146,11 @@ The code now becomes:
     }
 
     impl ToCss for computed_value::T {
+        fn to_css<W>(&self, dest: &mut W) -> fmt::Result where W: fmt::Write {
+            unimplemented!()
+        }
+    }
+    impl ToCss for SpecifiedValue {
         fn to_css<W>(&self, dest: &mut W) -> fmt::Result where W: fmt::Write {
             unimplemented!()
         }
@@ -331,6 +341,50 @@ impl HasViewportPercentage for SpecifiedValue {
 }
 ```
 
+### Serialization
+
+Finally, we have a `ToCss` trait in case the user ever needs to see the original text form of a property. In the body of `ToCss`, we have a `dest` object, which implements `Write`. You can write literal strings to it with `dest.write_str("foo")`, and most CSS types implement `ToCss` and we can call `thing.to_css(dest)` to serialize something it contains. For example, the implementation for `column-width` is:
+
+```rust
+impl ToCss for SpecifiedValue {
+    fn to_css<W>(&self, dest: &mut W) -> fmt::Result where W: fmt::Write {
+        match *self {
+            SpecifiedValue::Auto => dest.write_str("auto"),
+            SpecifiedValue::Specified(ref l) => l.to_css(dest),
+        }
+     }
+}
+```
+
+The methods on `dest` all return a `Result`, so you have to use `try!()` if you're calling more than one.
+
+Taking the more complicated `foo | bar | <length> <length> | <number> [baz <angle>]?` property from above, we'd have:
+
+```rust
+impl ToCss for SpecifiedValue {
+    fn to_css<W>(&self, dest: &mut W) -> fmt::Result where W: fmt::Write {
+        match *self {
+            SpecifiedValue::Foo => dest.write_str("foo"),
+            SpecifiedValue::Bar => dest.write_str("bar"),
+            SpecifiedValue::Lengths(ref l1, ref l2) => {
+                try!(l1.to_css(dest));
+                // no need for try! since it's the last one in the block
+                l2.to_css(dest)
+            },
+            SpecifiedValue::Baz(ref num, ref maybe_angle) => {
+                try!(num.to_css(dest));
+                if let Some(ref angle) = maybe_angle {
+                    // spaces are important, unlike parsing
+                    // we have to deal with these explicitly
+                    try!(dest.write_str(" baz "));
+                    try!(angle.to_css(dest));
+                }
+                Ok(())
+            },
+        }
+     }
+}
+```
 
 ### Testing
 
