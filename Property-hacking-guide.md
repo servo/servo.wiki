@@ -106,7 +106,7 @@ pub enum SpecifiedValue {
 
 We'll pick the latter since that's what the existing code uses. When implementing your own property feel free to choose whichever you prefer.
 
-The computed value of `Length` is `[Au](http://doc.servo.org/app_units/struct.Au.html)` (which stands for App Unit). Generally, this will be listed in the issue description. For the computed value, we could write it as:
+The computed value of `Length` is [`Au`](http://doc.servo.org/app_units/struct.Au.html) (which stands for App Unit). Generally, this will be listed in the issue description. For the computed value, we could write it as:
 
 ```rust
 pub enum T {
