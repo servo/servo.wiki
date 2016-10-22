@@ -106,7 +106,7 @@ These values are `NS_STYLE_OBJECT_FIT_*` constants defined [here](https://dxr.mo
 
 When generating the code for the `object-fit` keyword, this was _guessed_ by the code generation. It knew that `object-fit`
 was _probably_ stored inside a field with the name `mObjectFit`, and its values probably mapped to `NS_STYLE_OBJECT_FIT_`
-constants. So it generated code that mapped Servo-side object-fit enum values to these constants, and stored them
+constants. So it generated code that mapped Servo-side `object-fit` enum values to these constants, and stored them
 inside `mObjectFit`. (The style struct that it was stored in, `nsStylePosition`, was known because of the file
 `object-fit` was defined in &mdash; each file in `properties/longhands/` corresponds to a Gecko style struct.)
 
@@ -164,7 +164,52 @@ enough to get reliable test results, so the relevant reftests may fail due to un
 
 ## Implementing a predefined type property
 
-TODO. Ask in IRC if you need help with this.
+Unlike the above properties, some properties take values instead of keywords. Many of those share a basic type in their implementation, and so they have some common code for their initial values, parsing, serialization and the gecko glue. For example, the [`background-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-color) longhand property takes `color`. So do the other longhand properties like [`border-top-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/border-top-color) (or any other `border-<side>-color`), [`text-decoration-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-color), etc.
+
+In such cases, we define the types along with their necessary methods in the modules inside [`values/specified`](https://github.com/servo/servo/tree/9e3cf3189b95acec2185a9f910061bcc1ba20af6/components/style/values/specified) and [`values/computed`](https://github.com/servo/servo/tree/9e3cf3189b95acec2185a9f910061bcc1ba20af6/components/style/values/computed) and use them to ease with writing the parsing/serialization code.
+
+Now, `background-color` takes only `color` as input and nothing else. The necessary code for parsing `color` as a specified value is implemented [here](https://github.com/servo/servo/blob/9e3cf3189b95acec2185a9f910061bcc1ba20af6/components/style/values/specified/mod.rs#L35-L52), whereas for the computed value, it's been re-exported [here](https://github.com/servo/servo/blob/9e3cf3189b95acec2185a9f910061bcc1ba20af6/components/style/values/computed/mod.rs#L13). So, we can make use of this directly to write the longhand parsing and serialization code. Please read the [properties hacking guide](https://github.com/servo/servo/wiki/Property-hacking-guide) for more about this part.
+
+The code for implementing `background-color` is [here](https://github.com/servo/servo/blob/9e3cf3189b95acec2185a9f910061bcc1ba20af6/components/style/properties/longhand/background.mako.rs#L9-L11).
+
+``` mako
+${helpers.predefined_type("background-color", "CSSColor",
+    "::cssparser::Color::RGBA(::cssparser::RGBA { red: 0., green: 0., blue: 0., alpha: 0. }) /* transparent */",
+    animatable=True)}
+```
+
+Let's break this up. Firstly, `predefined_type` is a helper method very similar to `simple_keyword` - only difference is that it generates the code for properties that make use of predefined types for their values. The first argument says how the property is parsed (i.e., what the CSS parser should expect), the second one is the type to which its value should be parsed to. Now, in order for this to work, we should've already implemented the necessary traits for the type (which, as said above, has already been done for `CSSColor`, and hence the name "predefined" type). The next argument is the initial value, followed by `animatable`, which has the same meaning as explained in `simple_keyword` method.
+
+For easy issues, you often don't have to worry about all this, we'll mention it in the issue for you. But, this is useful to know if you plan to fiddle around the glue code.
+
+In the gecko glue, [we have a nice setup](https://github.com/servo/servo/blob/b446f0e28af29aa97a1dd3f5c97e0ad3701ae0db/components/style/properties/gecko.mako.rs#L482-L490) for auto-generating the value setting methods for these types. This will call the `impl_color` [defined up top](https://github.com/servo/servo/blob/b446f0e28af29aa97a1dd3f5c97e0ad3701ae0db/components/style/properties/gecko.mako.rs#L307-L313), and it will generate a code something like this.
+
+``` rust
+#[allow(unreachable_code)]
+#[allow(non_snake_case)]
+pub fn set_background_color(&mut self, v: longhands::background_color::computed_value::T) {
+    use cssparser::Color;
+    let result = match v {
+        Color::RGBA(rgba) => convert_rgba_to_nscolor(&rgba),
+        Color::CurrentColor => 0,
+    };
+    self.gecko.mBackgroundColor = result;
+}
+
+#[allow(non_snake_case)]
+pub fn copy_background_color_from(&mut self, other: &Self) {
+    let color = other.gecko.mBackgroundColor;
+    self.gecko.mBackgroundColor = color;;
+}
+```
+
+All of this are based on the wild blind guesses from the code generation. We assume that these simple predefined types exist as a `struct` field in gecko (with a camel case name, prefixed with `"m"`, as in `mBorderSpacing` for `border-spacing`). But sometimes, this doesn't work out very well. For instance, let's take `border-top-color` as an example. In Gecko, this is a [linked list](https://dxr.mozilla.org/mozilla-central/rev/5639a9f476d08f300c079117e61697f5026b6367/layout/style/nsStyleStruct.h#1051-1054). So, we have to explicitly specify the node to which the border color has to be applied. In code generation, this is implemented by directly calling `impl_color` [with custom arguments](https://github.com/servo/servo/blob/b446f0e28af29aa97a1dd3f5c97e0ad3701ae0db/components/style/properties/gecko.mako.rs#L638).
+
+We don't need to worry about the complicated code generated for this. The point is that if a struct field has a different name, it can always be specified in the method with the key, `gecko_ffi_name` (it could be done in both `predefined_type` and `impl_*` methods).
+
+Two things to be noted here. Firstly, each property belongs to a particular style `struct` (this will be mentioned in the issue). In the above example, `outline-width` is a struct field that belongs to [`nsStyleOutline`](https://github.com/servo/servo/blob/b446f0e28af29aa97a1dd3f5c97e0ad3701ae0db/components/style/gecko_bindings/structs_debug.rs#L10073). In the glue code, we name this as `Outline` (the prefix will be taken care of by the codegn). And second, if you're planning to call the generating methods for predefined types by yourselves, then they should be listed under `skip_longhands` separated by space ([like so](https://github.com/servo/servo/blob/b446f0e28af29aa97a1dd3f5c97e0ad3701ae0db/components/style/properties/gecko.mako.rs#L739)), so that we skip generating the code automatically when we encounter the type.
+
+*(more on this soon)*
 
 ## Implementing a general property (Advanced)
 
