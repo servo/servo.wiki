@@ -205,11 +205,7 @@ pub fn copy_background_color_from(&mut self, other: &Self) {
 
 This makes some assumptions about the gecko side. We assume that these simple predefined types exist as a `struct` field in gecko (with a camel case name, prefixed with `"m"`, as in `mBorderSpacing` for `border-spacing`). But sometimes, this doesn't work out very well. For instance, let's take `border-top-color` as an example. In Gecko, this is a [linked list](https://dxr.mozilla.org/mozilla-central/rev/5639a9f476d08f300c079117e61697f5026b6367/layout/style/nsStyleStruct.h#1051-1054). So, we have to explicitly specify the node to which the border color has to be applied. In code generation, this is implemented by directly calling `impl_color` [with custom arguments](https://github.com/servo/servo/blob/b446f0e28af29aa97a1dd3f5c97e0ad3701ae0db/components/style/properties/gecko.mako.rs#L638).
 
-We don't need to worry about the complicated code generated for this. The point is that if a struct field has a different name, it can always be specified in the method with the key, `gecko_ffi_name` (it could be done in both `predefined_type` and `impl_*` methods). This will usually be mention in the easy bug.
-
-Two things to be noted here. Firstly, each property belongs to a particular style `struct` (this will be mentioned in the issue). In the above example, `outline-width` is a struct field that belongs to [`nsStyleOutline`](https://github.com/servo/servo/blob/b446f0e28af29aa97a1dd3f5c97e0ad3701ae0db/components/style/gecko_bindings/structs_debug.rs#L10073). In the glue code, we name this as `Outline` (the prefix will be taken care of by the codegen). And second, if you're planning to call the generating methods for predefined types by yourselves, then they should be listed under `skip_longhands` separated by space ([like so](https://github.com/servo/servo/blob/b446f0e28af29aa97a1dd3f5c97e0ad3701ae0db/components/style/properties/gecko.mako.rs#L739)), so that we skip generating the code automatically when we encounter the type.
-
-*(more on this soon)*
+We don't need to worry about the complicated code generated for this. The point is that if a struct field has a different name, it can always be specified in the method with the key, `gecko_ffi_name=mFoobar`. This will also be mentioned in the easy bug.
 
 ## Implementing a general property (Advanced)
 
