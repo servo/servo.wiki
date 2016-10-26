@@ -328,7 +328,7 @@ pub fn parse(_context: &ParserContext, input: &mut Parser) -> Result<SpecifiedVa
 
 ### HasViewportPercentage
 
-This trait helps decide if there are viewport-dependent length units inside a value. In case your type doesn't contain a length, just implement `NoViewportPercentage`, like [`column-count`](https://github.com/servo/servo/blob/275278be44b96b683bee40a8d8a6462198ec9e39/components/style/properties/longhand/column.mako.rs#L98). In this case, we have a length, so we recursively call `has_viewport_percentage` on it:
+This trait helps decide if there are viewport-dependent length units inside a value, so we can avoid unnecessary re-calculation of style when the viewport size changed (See [this bug](https://github.com/servo/servo/issues/10104) for detail). In case your type doesn't contain a length, just implement `NoViewportPercentage`, like [`column-count`](https://github.com/servo/servo/blob/275278be44b96b683bee40a8d8a6462198ec9e39/components/style/properties/longhand/column.mako.rs#L98). In this case, we have a length, so we recursively call `has_viewport_percentage` on it:
 
 ```rust
 impl HasViewportPercentage for SpecifiedValue {
