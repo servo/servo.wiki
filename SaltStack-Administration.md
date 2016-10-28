@@ -22,6 +22,8 @@ Minions find out where their master is by reading `/etc/salt/minion`. They attem
 
 [This issue](https://github.com/servo/saltfs/issues/281) tracks how we moved the build/salt master from Linode to AWS.
 
+Since we Salted the Salt master, these files have moved. See [this README](https://github.com/servo/saltfs/blob/master/salt/files/master/ADMIN_README) for more. 
+
 File configuration notes on servo-master1:
 
 ```
