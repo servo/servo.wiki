@@ -4,9 +4,9 @@ We use SaltStack to configure our build master and the slaves. The sources are a
 
 ### Resources
 
-Note that we're currently on the Salt 2015.5 release branch, so make sure to look at docs for the right version of Salt.
+Note that we're currently on the Salt 2016.3 release branch, so make sure to look at docs for the right version of Salt.
 
-* [the Salt docs](https://docs.saltstack.com/en/2015.5/) 
+* [the Salt docs](https://docs.saltstack.com/en/2016.3/) 
 
 ## Deploying changes
 
