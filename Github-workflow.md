@@ -1,3 +1,5 @@
+(If you are a total beginner to git, you might also want to check [The beginner's guide to rebasing and squashing](https://github.com/servo/servo/wiki/Beginner's-guide-to-rebasing-and-squashing))
+
 You will need to [fork](https://help.github.com/articles/fork-a-repo/) the `servo/servo` repository in order to be able to publish your changes. In these instructions `<mozilla>` is the name of the remote pointing to the remote at`git@github.com:servo/servo.git` and `<fork>` is the remote pointing at your fork of the repository. 
 
 1. Fetch the latest code and create a local branch:
