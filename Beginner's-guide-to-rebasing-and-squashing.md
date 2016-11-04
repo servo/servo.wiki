@@ -1,19 +1,23 @@
-Suppose you've created a pull request following the [checklist][checklist], but the reviewer ask you to fix something, do a rebase or squash your commits, how exactly do you do that? If you have some experience with git, you might want to check the [GitHub workflow][gh-workflow] for a quick overview. But if you are not familiar with git enough, we'll teach you how to do these common operations in detail.
+Suppose you've created a pull request following the [checklist][checklist], but the reviewer asks you to fix something, do a rebase or squash your commits, how exactly do you do that? If you have some experience with git, you might want to check the [GitHub workflow][gh-workflow] for a quick overview. But if you are not familiar with git enough, we'll teach you how to do these common operations in detail.
 
 <!--more-->
 
 # Fixing review comments
 
-Once you reviewer reviewed your patch, he/she might leave some comments asking you to fix something. So you edit the source code, then what do you do next?
+Once you reviewer reviewed your patch, he/she might leave some comments asking you to fix something. So you edit the source code, then you will probably do something like this.
 
 1. `git add <the file you fixed>` then `git commit`, write a commit message telling people what you've fixed. (You might also check out the `--fixup` option for `git commit` in the [workflow doc][gh-workflow].)
 2. Simply `git push` to the same remote branch which you've created the PR with. The GitHub pull request page will pick up your changes, and hide those review comments you've fixed.
 
-If you fix is trivial, and you have just one commit ready for merge, you can consider using `git commit --amend` to add the change directly to your last commit. Then you need to use `git push -f` to force overwrite the remote branch while you push.
+If your fix is trivial, and you have a single commit ready for merge, then you can consider using `git commit --amend` to add the change directly to your last commit. Then, all you need to do is `git push -f` to force push to the branch at your fork.
 
 # Rebasing
 
-Sometimes, if someone merged new code while your patch is still in review, git might not be able to figure out how to apply your patch on top of the new code. In this case, the helpful [bors-servo][bors] bot will notify you: "☔️ The latest upstream changes (presumably #12345) made this pull request unmergeable. Please resolve the merge conflicts.", and the GitHub UI will say "This branch has conflicts that must be resolved". This is when you need a rebase. Don't panic! We'll guide you through with a simple example.
+Sometimes, if someone merged new code while your patch is still in review, git might not be able to figure out how to apply your patch on top of the new code. In this case, our [bors-servo][bors] bot will notify you with a helpful message:
+
+> ☔️ The latest upstream changes (presumably #12345) made this pull request unmergeable. Please resolve the merge conflicts.
+
+... and the GitHub UI will say "This branch has conflicts that must be resolved". This is when you need a rebase. Here, we'll explain the power of rebasing with a simple example.
 
 Suppose the `servo/servo` tree is like this before you start working on a bug, in which `R` is the latest commit:
 
@@ -29,7 +33,7 @@ P -> Q -> R   (<= remote servo/servo)
             .--> X -> Y (<= your local branch)
 ```
 
-But if someone merged their PR `S` before you, and he/she modified the code you are also working on, git might fail to know how to merge the changes from both of you. We need to fix this by ourself.
+But if someone merged their PR `S` before you, and he/she modified the code which you had also been working on, then git might fail to know how to merge the changes from both of you. So, we should fix this by ourselves.
 
 ```
 P -> Q -> R ---> S
@@ -38,7 +42,7 @@ P -> Q -> R ---> S
 ```
 
 
-But you CANNOT do that with a `git pull`, because it will create a [merge commit][mergecommit], which will mess up the git history. A `git pull` will make the tree look like this, in which the `M` commit contains stuff from your `X`, `Y` and `S`
+But you **cannot** do that with a `git pull`, because it will create a [merge commit][mergecommit], which will mess up the git history. A `git pull` will make the tree look like this, in which the `M` commit contains stuff from your `X`, `Y` and `S`
 
 ```
 P -> Q -> R ---> S -------.
@@ -55,13 +59,13 @@ P -> Q -> R -> S
                  .--> X -> Y
 ```
 
-The way to do this is
+Here is how we do it:
 
 1. Let's assume your `servo` repo is cloned from your own fork, (if you run `git remote -v`, you can see the `origin` points to something like `git@github.com:<your username>/servo.git` rather than `git@github.com:servo/servo.git`).
 2. You need to create a new remote called 'upstream' that points to the `servo/servo` branch, so we can download the latest code. Run `git remote add upstream git@github.com:servo/servo.git`
 3. Now let's download the latest code from `servo/servo`, but don't try to merge them: `git fetch upstream`.
 4. Now we can rebase our `X` and `Y` on top of the latest change, run `git rebase upstream/master`.
-5. Git might ask you to fix conflicts. We'll tell you how in the next section.
+5. Git might ask you to fix conflicts. We'll get into that now.
 
 ## Fixing conflicts
 
@@ -82,9 +86,11 @@ use std::cmp::{max, min, ParitalEq};
 
 After you fixed all the conflicts, you can run `git add <the files you edited>`, then `git rebase --continue`. You might need to repeat this action multiple times until every conflict is resolved. (In case you messed up, you can always run `git rebase --abort` to start over).
 
-# Suqashing
+# Squashing
 
-So after the reviewer give you an r+, he/she might ask you to "squash" the commits. This is because if you merge all your commits directly into `servo/servo`, the git history will be bloated. We generally want one single commit for one issue only. Using the last example, if your change consists of two commits `X` and `Y`, we want to squash them into a single commit `Z`.
+Once the reviewer approves your PR, he/she might ask you to "squash" the commits. There are a lot of reasons for this. If you have a lot of `fixup` commits, and you merge all of them directly into `servo/servo`, the git history will be bloated (which is something we don't want). Or, if your recent commit fixes your previous commit in the same PR, then you could've simply rebased it (we prefer fixing the mistakes made by you).
+
+Anyway, using the last example, if your change consists of two commits `X` and `Y`, we want to squash them into a single commit `Z`.
 
 ```
 P -> Q -> R
@@ -145,9 +151,7 @@ If you made any mistake right after you run step 2, you can abort by deleting ev
 
 # Ask for help
 
-Working on git for an one-person project is very different from collaborating on big projects like Servo. So if this guide doesn't solve your problem, feel free to ask your reviewer in the pull request or ask people on the IRC ([#servo][irc] on irc.mozilla.org).
-
-
+Working on git for a personal project is very different from collaborating on giant open-source projects like Servo. So, if this guide doesn't solve your problem, feel free to ask your reviewer in the pull request or ask people on IRC ([#servo][irc] on irc.mozilla.org).
 
 
 [checklist]: https://github.com/servo/servo/blob/master/CONTRIBUTING.md
