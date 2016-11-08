@@ -32,9 +32,8 @@ We start off with the basic skeleton:
 
 ```rust
 <%helpers:longhand name="column-width" animatable="False">
-    use cssparser::ToCss;
     use std::fmt;
-    use values::LocalToCss;
+    use style_traits::ToCss;
     use values::HasViewportPercentage;
 
     impl HasViewportPercentage for SpecifiedValue {
@@ -123,9 +122,8 @@ The code now becomes:
 
 ```rust
 <%helpers:longhand name="column-width" animatable="False">
-    use cssparser::ToCss;
     use std::fmt;
-    use values::LocalToCss;
+    use style_traits::ToCss;
     use values::HasViewportPercentage;
     use values::specified::Length;
  
@@ -193,7 +191,7 @@ pub fn get_initial_value() -> computed_value::T {
 
 ### `ToComputedValue` conversions
 
-The `to_computed_value` and `from_computed_value` methods can be implemented similarly. We need to map `SpecifiedValue::Auto` to `computed_value::T(None)` and vice versa, and `SpecifiedValue::Specified(specified_length)` to `computed_value::T(Some(computed_length))`. We can convert between `specified_length` and `computed_length` because `[Length](http://doc.servo.org/style/values/specified/enum.Length.html)` itself implements [ToComputedValue](http://doc.servo.org/style/values/computed/trait.ToComputedValue.html).
+The `to_computed_value` and `from_computed_value` methods can be implemented similarly. We need to map `SpecifiedValue::Auto` to `computed_value::T(None)` and vice versa, and `SpecifiedValue::Specified(specified_length)` to `computed_value::T(Some(computed_length))`. We can convert between `specified_length` and `computed_length` because [`Length`](http://doc.servo.org/style/values/specified/enum.Length.html) itself implements [ToComputedValue](http://doc.servo.org/style/values/computed/trait.ToComputedValue.html).
 
 ```rust
 impl ToComputedValue for SpecifiedValue {
