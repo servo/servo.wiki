@@ -33,13 +33,14 @@ Top priorities for this quarter are:
  * Experiment with WebRender in other programs
 
 High-level work plan for staff members:
-- simon & manish on stylo
+- simon, manish & mbrubeck on stylo
+- manish - cssom
 - glenn webrender
-- diane security stuff
+- diane on cross origin wrappers
 - patrick layout bugs & webrender
 - alan script/layout concurrency
-- nox indexeddb
-- ms2ger 
+- nox document.write
+- ms2ger - fetch api, sync about:blank, surfacing google docs bugs
 - jack 
 - lars windows, oxidation, android
 - shing flexbox, stylo
