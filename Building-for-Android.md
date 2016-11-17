@@ -11,7 +11,7 @@ To install the NDK and SDK, refer to the guidelines on the website. When you ins
 tools/android - update sdk --no-ui --all --filter platform-tools,android-18,build-tools-23.0.3
 ```
 
-The NDK must be at least version 12.
+The NDK must be version 12 or 12b. Versions before and after change the layout of the NDK and add or remove files.
 
 Set the following environment variables while building.  (You may want to export them from a configuration file like `.bashrc` (`~/.bash_profile` for Mac OS X).)
 ```sh
