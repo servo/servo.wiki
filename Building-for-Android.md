@@ -1,29 +1,19 @@
 
 ## Set up toolchain
 
-First, we need some android development tools like the NDK, SDK, and toolchain, for cross-compiling:
+First, we need the Android SDK and NDK and associated development tools:
 
 - The Android NDK can be downloaded from http://developer.android.com/ndk/downloads/index.html
 - The Android SDK can be downloaded from http://developer.android.com/sdk/index.html
 
 To install the NDK and SDK, refer to the guidelines on the website. When you install the SDK, run the UI tool at `tools/android` (on Mac, this would be under /Users/\<username\>/Library/Android/sdk) and update the SDK in order to install a full set of Android libraries. You may use the Android-18 platform. From the commandline, you may also do `tools/android - update sdk --no-ui`.
 
-First, create an Android toolchain from the NDK.
-Example command to setup standalone Android tool chain:  
-`'ndk root'/build/tools/make-standalone-toolchain.sh --platform="android-18" --toolchain=arm-linux-androideabi-4.8 --install-dir='dir to install' --ndk-dir='ndk dir' --arch=arm`
+The NDK must be at least version 12.
 
 Set the following environment variables while building.  (You may want to export them from a configuration file like `.bashrc` (`~/.bash_profile` for Mac OS X).)
 ```sh
 ANDROID_SDK="/path/to/sdk"
 ANDROID_NDK="/path/to/ndk"
-ANDROID_TOOLCHAIN="/path/to/toolchain"
-PATH="$PATH:$ANDROID_TOOLCHAIN/bin" # add the toolchain to your $PATH
-```
-
-If the source of error that caused issue [#11920](https://github.com/servo/servo/issues/11920) still exists, then you will need to set these additional variables:
-```sh
-ANDROID_NATIVE_API_LEVEL=android-18
-ANDROID_PLATFORM=android-18
 ```
 
 If you're on Debian (not Ubuntu), you may need to install the packages below.
@@ -48,9 +38,7 @@ git clone https://github.com/mozilla/servo.git
 cd servo
 
 # Make sure these env vars are set:
-export ANDROID_TOOLCHAIN="/path/to/toolchain"
 export ANDROID_NDK="/path/to/ndk"
-export PATH="$PATH:/path/to/toolchain/bin"
 
 # Replace "--release" with "--dev" to create an unoptimized debug build.
 ./mach build --release --android
