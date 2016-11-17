@@ -6,7 +6,10 @@ First, we need the Android SDK and NDK and associated development tools:
 - The Android NDK can be downloaded from http://developer.android.com/ndk/downloads/index.html
 - The Android SDK can be downloaded from http://developer.android.com/sdk/index.html
 
-To install the NDK and SDK, refer to the guidelines on the website. When you install the SDK, run the UI tool at `tools/android` (on Mac, this would be under /Users/\<username\>/Library/Android/sdk) and update the SDK in order to install a full set of Android libraries. You may use the Android-18 platform. From the commandline, you may also do `tools/android - update sdk --no-ui`.
+To install the NDK and SDK, refer to the guidelines on the website. When you install the SDK, run the UI tool at `tools/android` (on Mac, this would be under /Users/\<username\>/Library/Android/sdk) and update the SDK in order to install a full set of Android libraries. You may use the Android-18 platform. From the commandline, you may also do:
+```sh
+tools/android - update sdk --no-ui --all --filter platform-tools,android-18,build-tools-23.0.3
+```
 
 The NDK must be at least version 12.
 
@@ -14,6 +17,7 @@ Set the following environment variables while building.  (You may want to export
 ```sh
 ANDROID_SDK="/path/to/sdk"
 ANDROID_NDK="/path/to/ndk"
+PATH=$PATH:$ANDROID_SDK/platform-tools
 ```
 
 If you're on Debian (not Ubuntu), you may need to install the packages below.
