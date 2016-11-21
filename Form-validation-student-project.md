@@ -13,9 +13,9 @@
 * Use the newly-added `JS<Element>` member to call these new methods as appropriate in each of the stub methods in `ValidityState`
 
 **Subsequent steps**:
-* Add a method to `HTMLFormElement` that implements the steps to [statically validate the constraints of a form element](https://html.spec.whatwg.org/multipage/forms.html#statically-validate-the-constraints)
-* Implement the [checkValidity](https://html.spec.whatwg.org/multipage/forms.html#the-form-element:statically-validate-the-constraints) API for `HTMLFormElement`
+* Fill out [HTMLFormElement::static_validation](https://dxr.mozilla.org/servo/rev/95bc7ece477d201605c77a5e73c211bdd7723ee9/components/script/dom/htmlformelement.rs#467) such that it implements the steps to [statically validate the constraints of a form element](https://html.spec.whatwg.org/multipage/forms.html#statically-validate-the-constraints)
+* Add reporting code to `HTMLFormElement::interactive_validation` that prints out problems with the form to the console using `println!`, and focus the first element that does not validate.
 * Implement several [validation states](https://html.spec.whatwg.org/multipage/forms.html#validity-states):
   * the minimum and maximum length constraints based on the `minlength`/`maxlength` members of `HTMLInputElement`
   * the missing constraint, using `Element::has_attribute` to determine if the `required` attribute is present
-* Modify the implementation of the [form submission algorithm](https://html.spec.whatwg.org/multipage/forms.html#form-submission-algorithm:interactively-validate-the-constraints) to include constraint validation
+* Implement the [checkValidity](https://html.spec.whatwg.org/multipage/forms.html#dom-form-checkvalidity) and [reportValidity](https://html.spec.whatwg.org/multipage/forms.html#dom-form-reportvalidity) APIs for `HTMLFormElement`
