@@ -7,15 +7,15 @@
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe first!) introducing your group and asking any necessary questions
 * uncomment the attributes in `ValidityState.webidl` and fix the resulting build errors by implementing appropriate stub methods in `validitystate.rs`
 * make the `ValidityState` constructor take an `&Element` argument and store it as a `JS<Element>` member in `ValidityState`
-* add a new enum that represents each possible validity check in `ValidityState`
-* define a `Validatable` trait that contains a method which accepts this enum as an argument (see the `Activatable` trait for inspiration)
+* add a new [bitflag type](https://doc.rust-lang.org/bitflags/bitflags/macro.bitflags.html) that represents each possible validity check in `ValidityState`
+* define a `Validatable` trait that contains a method which accepts this bitflag as an argument (see the `Activatable` trait for inspiration)
 * implement this trait for the form element types (`HTMLInputElement`, `HTMLSelectElement`, `HTMLButtonElement`, etc.), and define an `as_maybe_validatable` method on `Element` which returns an `&Validatable` value if the element implements the trait (see `as_maybe_activatable` for inspiration)
 * Use the newly-added `JS<Element>` member to call these new methods as appropriate in each of the stub methods in `ValidityState`
 
 **Subsequent steps**:
 * Add a method to `HTMLFormElement` that implements the steps to [statically validate the constraints of a form element](https://html.spec.whatwg.org/multipage/forms.html#statically-validate-the-constraints)
-* Add a method to `HTMLFormElement` that implements the steps to [interactively validate the constraints of a form element](https://html.spec.whatwg.org/multipage/forms.html#interactively-validate-the-constraints) 
 * Implement the [checkValidity](https://html.spec.whatwg.org/multipage/forms.html#the-form-element:statically-validate-the-constraints) API for `HTMLFormElement`
-* Implement the [reportValidity](https://html.spec.whatwg.org/multipage/forms.html#the-form-element:interactively-validate-the-constraints) API for `HTMLFormElement`
-* Implement each [validity state](https://html.spec.whatwg.org/multipage/forms.html#validity-states) defined in the spec as applicable. This can include implementing support for attributes such as `min`, `max`, `minlength`, etc.
+* Implement several [validation states](https://html.spec.whatwg.org/multipage/forms.html#validity-states):
+  * the minimum and maximum length constraints based on the `minlength`/`maxlength` members of `HTMLInputElement`
+  * the missing constraint, using `Element::has_attribute` to determine if the `required` attribute is present
 * Modify the implementation of the [form submission algorithm](https://html.spec.whatwg.org/multipage/forms.html#form-submission-algorithm:interactively-validate-the-constraints) to include constraint validation
