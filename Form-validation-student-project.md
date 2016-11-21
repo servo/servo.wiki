@@ -18,4 +18,4 @@
 * Implement several [validation states](https://html.spec.whatwg.org/multipage/forms.html#validity-states):
   * the minimum and maximum length constraints based on the `minlength`/`maxlength` members of `HTMLInputElement`
   * the missing constraint, using `Element::has_attribute` to determine if the `required` attribute is present
-* Implement the [checkValidity](https://html.spec.whatwg.org/multipage/forms.html#dom-form-checkvalidity) and [reportValidity](https://html.spec.whatwg.org/multipage/forms.html#dom-form-reportvalidity) APIs for `HTMLFormElement`
+* Implement the [checkValidity](https://html.spec.whatwg.org/multipage/forms.html#dom-form-checkvalidity) and [reportValidity](https://html.spec.whatwg.org/multipage/forms.html#dom-form-reportvalidity) APIs for `HTMLFormElement` (see the [guide](http://jeenalee.com/2016/10/03/implementing-doge-for-servo.html) for adding new methods based on web specifications)
