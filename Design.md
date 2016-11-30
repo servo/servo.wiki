@@ -69,7 +69,7 @@ The pipeline consists of four main tasks:
 
 Two complex data structures are involved in multi-task communication in this pipeline: the _DOM_ and the _display list_. The DOM is communicated from content to layout and the display list from layout to the renderer. Figuring out an efficient and type-safe way to represent, share, and/or transmit these two structures is one of the major challenges for the project.
 
-### The nwrite DOM
+### The copy-on-write DOM
 
 Servo's [DOM] is a tree with versioned nodes that may be shared between a single writer and many readers. The DOM uses a copy-on-write strategy to allow the writer to modify the DOM in parallel with readers. The writer is always the content task and the readers are always layout tasks or subtasks thereof.
 
