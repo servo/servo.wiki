@@ -28,7 +28,7 @@ If you need access, create a PR against https://github.com/servo/saltfs/, includ
 - servo-master1:  52.37.76.55
 - servo-linux1: 52.88.241.130
 - servo-linux2: 52.11.58.66
-- servo-linux3: 45.79.167.177
+- servo-linux3: 52.34.208.74
 - servo-linux-cross1: 52.36.147.44
 - servo-linux-cross2: 52.37.172.87
 
