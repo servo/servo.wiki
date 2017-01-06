@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Hawaii-Rooting]]
 * [[London-Oxidation]]
 * [[London-Security]]
 * [[Rust-SpiderMonkey-debugger-API]] (what repository should host it; API concerns; next steps)
