@@ -45,7 +45,7 @@ High-level work plan for staff members:
 - lars windows, oxidation, android
 - shing flexbox, stylo
 - emily Autolander migration
-- jdm spec-compliant image loads
+- jdm spec-compliant image loads, microtasks, and intermittent failures
 
 ## Internally committed 2016 goals
 
