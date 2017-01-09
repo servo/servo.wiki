@@ -50,6 +50,9 @@ Finally, add it as appropriate to the buildbot master.cfg file and then run `sal
 - salt servo-master1 state.apply
 
 # Making changes
+
+If a task requires catching a buildslave between builds, trigger a graceful shutdown. Click the slave name in [this list](http://build.servo.org/buildslaves), then log into the Buildbot web UI with the username and password from the secrets doc. In the lower right corner there should be a "graceful shutdown" button. Once you click it, the buildslave will stop accepting new builds and shut down after all running builds are finished. 
+
 ## Recommended: Test locally with Vagrant
 
 The best way to make changes is to try them out locally, shepherd them through the review and pull request process, then apply them in production.
