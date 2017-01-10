@@ -1,49 +1,9 @@
 ## Salt
 
-We use SaltStack to configure our build master and the slaves. The sources are at: https://github.com/servo/saltfs/
+We use SaltStack to configure our build master and the slaves. The sources are at: https://github.com/servo/saltfs/.
 
-### Resources
-
-Note that we're currently on the Salt 2016.3 release branch, so make sure to look at docs for the right version of Salt.
-
-* [the Salt docs](https://docs.saltstack.com/en/2016.3/) 
-
-## Deploying changes
-
-Examples: 
-
-* `salt '*' state.highstate` - Apply all configs to all hosts
-* `salt 'servo-linux*' state.highstate test=True` - See what would happen if we applied all configs to all servo-linux hosts
-
-
-## Master Setup
-
-Minions find out where their master is by reading `/etc/salt/minion`. They attempt to connect to all masters listed in that file. 
-
-[This issue](https://github.com/servo/saltfs/issues/281) tracks how we moved the build/salt master from Linode to AWS.
-
-Since we Salted the Salt master, these files have moved. See [this README](https://github.com/servo/saltfs/blob/master/salt/files/master/ADMIN_README) for more. 
-
-File configuration notes on servo-master1:
-
-```
-file_roots:
-  base:
-    - /srv/salt
-    
-pillar_roots:
-  base:
-    - /srv/pillar
-```
-
-## Upgrading Salt
-
-We're using a manual update process for now since there are so few machines: first on the salt master, then on the minions. Things to be aware of:
-
-* It's necessary to restart the salt-master and salt-minion services to apply config changes, but restarting a master or minion service will interrupt an ongoing highstate. Make sure to run the highstate more than once to fully converge on changes.
-* Masters need to be updated before minions, but `salt '*' state.highstate` cannot enforce ordering - make sure to update just the master first with `salt 'servo-master1' state.highstate`. 
-
-For the discussion about whether to use Salt to manage Salt upgrades and files, see [this issue](https://github.com/servo/saltfs/issues/296).
+Our main Salt-related docs are [in-tree](https://github.com/servo/saltfs/blob/master/docs/salt.md),
+and include a link to the official Salt documentation as well. This wiki page lists some supplemental information.
 
 ## Adding Minions
 
@@ -109,7 +69,9 @@ sudo launchctl load -w /Library/LaunchDaemons/com.saltstack.salt.minion.plist
 ```
 
 Set screen resolution to 1280x960 or else reftests will fail randomly
+
 Create a standard user named 'Tom Servo', account name servo, give him a password, and log in. 
+
 Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
 
 Do the following to stop coreaudiod from using 100% of a cpu:
