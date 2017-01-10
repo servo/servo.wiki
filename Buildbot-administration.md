@@ -1,6 +1,6 @@
 ## Salt
 
-We use SaltStack to configure our build master and the slaves. The sources are at: https://github.com/servo/saltfs/ . See the [[SaltStack Administration]] page for more information.
+We use SaltStack to configure our build master and the slaves. The sources are at: https://github.com/servo/saltfs/ . See the [in-tree docs](https://github.com/servo/saltfs/blob/master/docs/salt.md) and the [[SaltStack Administration]] page for more information.
 
 
 ## Homu (previously Bors)
@@ -51,98 +51,9 @@ Finally, add it as appropriate to the buildbot master.cfg file and then run `sal
 
 # Making changes
 
+See the [in-tree docs](https://github.com/servo/saltfs/blob/master/docs/salt.md) for information about how to make changes, starting with a fresh clone of the saltfs repo, through building, testing, and deploying. Some additional deploy-specific notes (e.g. clean restarts) are listed here.
+
 If a task requires catching a buildslave between builds, trigger a graceful shutdown. Click the slave name in [this list](http://build.servo.org/buildslaves), then log into the Buildbot web UI with the username and password from the secrets doc. In the lower right corner there should be a "graceful shutdown" button. Once you click it, the buildslave will stop accepting new builds and shut down after all running builds are finished. 
-
-## Recommended: Test locally with Vagrant
-
-The best way to make changes is to try them out locally, shepherd them through the review and pull request process, then apply them in production.
-
-Clone the [servo/saltfs](https://github.com/servo/saltfs/) repo locally and create a new branch:
-
-```console
-$ git clone git@github.com:servo/saltfs.git servo-saltfs
-$ cd servo-saltfs
-$ git checkout -b new-feature
-```
-
-Make changes as needed, and test them using [Vagrant](https://vagrantup.com); a Vagrantfile is included in the [servo/saltfs](https://github.com/servo/saltfs/) repo. Vagrant's Salt provisioner tends to make backwards-incompatible changes fairly often, so only a few versions of Vagrant will work; the Vagrantfile has information about which ones. Currently, version 1.8.1 is recommended (note that many OSs like Ubuntu may still have older versions like 1.7.x, so you may need to [download a different version](https://releases.hashicorp.com/vagrant/)).  Each node type has a corresponding Vagrant target, and Vagrant will run the Salt states when provisioning. For example, you might run these commands from within your checkout of the saltfs repo (same directory as the Vagrantfile):
-
-```console
-$ vagrant up # start + provision all VMs configured in Vagrantfile, alternately `vagrant up servo-master1` to start just one
-$ vagrant ssh servo-master1 # Connect to the running VM
-(vagrant)$ sudo apt-get -y install cowsay; cowsay 'servo-saltfs ❤ Vagrant' # Run commands in the VM
-(vagrant)$ exit
-$ vagrant provision servo-master1 # (Re-)apply the Salt states on the servo-master1 VM
-$ vagrant halt # halt all running VMs
-```
-Note that Salt states are [should be] idempotent, so you can run the provisioning as many times as you want. Remember to re-run the `vagrant provision` command to apply your changes to your VMs after you edit their config files.
-If you're making changes, please run `vagrant provision` at least twice to ensure this invariant of idempotency.
-
-:warning: The Vagrantfile gives each VM 1 GB of memory, which is enough to apply the Salt states but not enough to build Servo. If you need to build Servo, edit the Vagrantfile locally to allot 4 GB (remember not to commit this change!):
-```ruby
-vbox.memory = 4096
-```
-
-:dash: [vagrant-cachier](http://fgrehm.viewdocs.io/vagrant-cachier/) is recommended to make running `vagrant provision` faster by caching downloaded packages. The Vagrantfile will automatically take advantage of it: run ```vagrant plugin install vagrant-cachier``` to install it.
-
-There's also a test script that currently has a few lints; it requires Python 3.5 and can be run as follows:
-```
-./test.py
-```
-
-Once you're happy, `git commit` your changes, `git push` them up to a fork of the saltfs repo on Github, and [open a pull request](https://github.com/servo/saltfs/compare).
-
-## Discouraged: Testing in production
-
-It's sometimes easiest to iterate on changes directly on servo-master1.servo.org. If you make local edits to the state tree (`/srv/salt/`), make sure you push them upstream:
-```console
-# git commit -am 'Integrated new cowsay feature'
-# git push origin master
-```
-
-## Testing changes
-
-It's often useful to run Salt in test (dry run) mode to verify changes. There are two ways to run Salt. 
-
-### Remote
-The first is to log in to the master machine and issue commands:
-```console
-# salt '*' state.apply test=True
-```
-The '*' is a glob which means to apply the Salt states on all of the minions; you can specify just one minion ID instead to only run the Salt states on that minion. ([More complicated targeting is also available.](https://docs.saltstack.com/en/2015.5/ref/cli/index.html#using-the-salt-commandhttps://docs.saltstack.com/en/2015.5/ref/cli/index.html#using-the-salt-command))
-
-### Local
-The second is to log in to a single machine and run Salt completely locally.
-
-:memo: Make sure you're logged in as root or use sudo when doing this! ```salt-call``` needs to run as root.
-```console
-# salt-call state.apply test=True
-```
-This has the same effect as running ```salt that-minions-id state.apply test=True``` from the master, but Salt will additionally print out debug information as it runs each state, which can be helpful when debugging.
-
-The above will reach out and pull down the state tree and relevant pillar info from the Salt master. You can also use a local state and pillar tree, i.e. for testing changes. First, create local copies of the state tree and pillar tree. The location doesn't matter, but let's say you put them in ```/tmp/salt/states``` and ```/tmp/salt/pillars```. You can make any changes you'd like to test. Then, to run Salt completely locally, run:
-```console
-# salt-call --local --file-root=/tmp/salt/states --pillar-root=/tmp/salt/pillars state.apply test=True
-```
-Change the folder paths as necessary.
-
-:memo: Because of the test=True, Salt will figure out and tell you what it would do, but no actions will actually be performed! This is useful when you're trying to get a state to work, but if you actually want to make changes, don't include the test=True, which will run each state for real.
-
-:warning: This is great for one-off testing because you have local versions of the Salt states and pillars that you can tweak without affecting any other machines, but it can be easy to get out of sync with other machines. If you make any kind of permanent change, make sure it finds it way into the saltfs repo to make it repeatable!
-
-## Applying changes
-
-Log into the machine and do the following to first verify what changes will be applied:
-```console
-# salt 'servo-master1' state.highstate test=True 2>&1 --force-color | less -R
-```
-
-Use this command to actually update the machine:
-```console
-# salt 'servo-master1' state.highstate 2>&1 | tee servo-master1-saltsalt.log | less
-```
-
-Please make sure to log all salt actions to some files! Occasionally things go wrong, and having logs really helps debug, particularly when we have to hand off between administrators.
 
 If there are Buildbot configuration changes, the Buildbot master must be [manually restarted](https://github.com/servo/servo/wiki/Buildbot-administration#dealing-with-troubles). See https://github.com/servo/saltfs/issues/304 for more information about handling this automatically in the future.
 
