@@ -13,3 +13,5 @@
 * Responsive images
   * finish up implementation of spec-conforming image loads
   * `<source>`, `<picture>`, `sizes`, `srcset`
+* MIR safe rooting analysis
+  * concerns: not enough work for gsoc; might be necessary sooner.
