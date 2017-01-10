@@ -13,5 +13,5 @@
 * Responsive images
   * finish up implementation of spec-conforming image loads
   * `<source>`, `<picture>`, `sizes`, `srcset`
-* MIR safe rooting analysis
+* [MIR safe rooting analysis](https://github.com/servo/servo/issues/14902)
   * concerns: not enough work for gsoc; might be necessary sooner.
