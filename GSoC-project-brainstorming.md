@@ -9,6 +9,9 @@
   * actual canvas API
   * synchronization
 * Accessibility experiments
+  * implementing web-exposed accessibility API
+  * [high level documentation](https://github.com/WICG/aom/blob/master/explainer.md)
+  * [API sketch](https://wicg.github.io/a11yapi/)
 * [CustomElements](https://html.spec.whatwg.org/multipage/scripting.html#custom-elements)
 * Responsive images
   * finish up implementation of spec-conforming image loads
