@@ -3,3 +3,4 @@
   * support HTTPS tests
   * FetchEvent
   * Cache
+  * Client APIs
