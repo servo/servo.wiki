@@ -16,3 +16,5 @@
 * [MIR safe rooting analysis](https://github.com/servo/servo/issues/14902)
   * concerns: not enough work for gsoc; might be necessary sooner.
 * [HTTP archive support](https://github.com/servo/servo/issues/4004)
+* [areweslimyet](https://github.com/servo/servo/issues/5762) and [arewefastyet](https://github.com/servo/servo/issues/5810) for Servo
+* [off main thread HTML parsing](https://github.com/servo/servo/issues/3847)
