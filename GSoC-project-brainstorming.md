@@ -10,3 +10,6 @@
   * synchronization
 * Accessibility experiments
 * [CustomElements](https://html.spec.whatwg.org/multipage/scripting.html#custom-elements)
+* Responsive images
+  * finish up implementation of spec-conforming image loads
+  * `<source>`, `<picture>`, `sizes`, `srcset`
