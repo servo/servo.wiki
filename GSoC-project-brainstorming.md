@@ -15,3 +15,4 @@
   * `<source>`, `<picture>`, `sizes`, `srcset`
 * [MIR safe rooting analysis](https://github.com/servo/servo/issues/14902)
   * concerns: not enough work for gsoc; might be necessary sooner.
+* [HTTP archive support](https://github.com/servo/servo/issues/4004)
