@@ -1,4 +1,4 @@
-## Project ideas
+## Student project ideas
 * Continue ServiceWorker implementation
   * support HTTPS tests, run whole SW testsuite
   * FetchEvent
@@ -21,3 +21,11 @@
 * [HTTP archive support](https://github.com/servo/servo/issues/4004)
 * [areweslimyet](https://github.com/servo/servo/issues/5762) and [arewefastyet](https://github.com/servo/servo/issues/5810) for Servo
 * [off main thread HTML parsing](https://github.com/servo/servo/issues/3847)
+* [WebAnimations](https://w3c.github.io/web-animations/)
+
+## Intern project ideas
+
+* build a complex non-browser app in a Servo-based runtime
+* [HTTP memory cache](https://github.com/servo/servo/issues/12972)
+* Form widgets (eg. layout and interaction for `<select>`)
+* [Progressive web metrics](https://groups.google.com/forum/#!searchin/mozilla.dev.servo/pwm%7Csort:relevance/mozilla.dev.servo/LSWE3MdUGY4/qtP8KoHaBwAJ)
