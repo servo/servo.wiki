@@ -7,3 +7,4 @@
   * implementing web-exposed accessibility API
   * [high level documentation](https://github.com/WICG/aom/blob/master/explainer.md)
   * [API sketch](https://wicg.github.io/a11yapi/)
+* Form widgets (eg. layout and interaction for `<select>`)
