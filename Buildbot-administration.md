@@ -91,6 +91,7 @@ If you need to update the buildbot master with new configuration information or 
 
 ```console
 # su - servo
+# rm /home/servo/buildbot/master/*.pyc
 # buildbot restart --clean --nodaemon /home/servo/buildbot/master &
 ```
 
