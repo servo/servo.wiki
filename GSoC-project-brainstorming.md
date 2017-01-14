@@ -1,11 +1,11 @@
 ## Student project ideas
 * Continue ServiceWorker implementation
-  * support HTTPS tests, run whole SW testsuite
+  * [support HTTPS tests](https://github.com/servo/servo/issues/6919), run whole SW testsuite
   * FetchEvent
   * Cache
   * Client APIs
 * [OffscreenCanvas](https://github.com/servo/servo/issues/14627)
-  * transferrable object support for postMessage
+  * [transferrable object](https://github.com/servo/servo/issues/15021) support for postMessage
   * actual canvas API
   * synchronization
 * Accessibility experiments
