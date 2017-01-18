@@ -4,6 +4,7 @@ Here are some videos, presentations, and other media that various contributors h
 
 ## About Servo
 
+* [Servo Architecture; Safety & Performance](https://www.youtube.com/watch?v=an5abNFba4Q) by Jack Moffitt at Linux.conf.au 2017 in Hobart, Australia.
 * [Servo on The Changelog](https://changelog.com/podcast/228). An interview with Jack Moffitt.
 * [Servo: Today & Tomorrow](https://www.youtube.com/watch?v=UGl9VVIOo3E&feature=youtu.be&list=PL4sEzdAGvRgCYXot-o5cVKOobIXZI5iLF) by Jack Moffitt presented at the Web Engines Hackfest 2016.
 * [Soledad Penades](https://soledadpenades.com/) presents [Servo: a browser engine for the 21st century](https://www.youtube.com/watch?v=WaOxkwQZrXM)
