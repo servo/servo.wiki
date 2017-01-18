@@ -26,7 +26,7 @@
 ## Intern project ideas
 
 * build a complex non-browser app in a Servo-based runtime
-* [HTTP memory cache](https://github.com/servo/servo/issues/12972)
+* [HTTP memory cache](https://github.com/servo/servo/issues/12972) and post-processed resource attachments
 * Form widgets (eg. layout and interaction for `<select>`)
 * [Progressive web metrics](https://groups.google.com/forum/#!searchin/mozilla.dev.servo/pwm%7Csort:relevance/mozilla.dev.servo/LSWE3MdUGY4/qtP8KoHaBwAJ)
 * Integrate [Fathom](https://github.com/mozilla/fathom) into Servo and create rules that identify interstitial popups
