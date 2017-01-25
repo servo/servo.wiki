@@ -33,3 +33,4 @@
 * implement tracking for the cause of reflow by capturing JS stacks, and build tools that report the results
 * Android embedding MVP - location bar, back/forward UI, on screen keyboard, etc.
 * Refresh driver (rather than "make a display list every turn of the event loop")
+* Event loop introspection
