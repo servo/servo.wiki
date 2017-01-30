@@ -1,3 +1,2 @@
-* <s>[File & Blob APIs](https://github.com/servo/servo/wiki/Summer-of-Code-2016:-File-support)</s>
-* <s>[ServiceWorker building blocks](https://github.com/servo/servo/wiki/Summer-of-Code-2016:-ServiceWorker-infrastructure)</s>
-* <s>[Fetch API](https://github.com/servo/servo/wiki/Summer-of-Code-2016:-Fetch-API)</s>
+* [Off-main thread HTML parsing](https://github.com/servo/servo/wiki/Off-main-thread-HTML-parsing-project)
+* [Rails Girls Summer of Code](https://teams.railsgirlssummerofcode.org/projects/161-servo)
