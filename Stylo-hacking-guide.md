@@ -10,7 +10,7 @@ Stylo lives in a repository that contains both the Firefox/Gecko sources (mozill
 Servo sources. The [main repo](http://hg.mozilla.org/incubator/stylo) is a mercurial one, however Manishearth is maintaining a
 [git copy](https://github.com/Manishearth/stylo-flat) for easy cloning (it also has a squashed history so that it's easy to clone)
 
-First, clone the repo. It might be beneficial to clone [servo](http://github.com/servo/servo/) as well.
+First, clone the repo, and checkout the stylo bookmark. It might be beneficial to clone [servo](http://github.com/servo/servo/) as well.
 
 We recommend using stylo-flat when starting out. If you want to try the more complicated workflow, we
 use [`git-cinnabar`](https://github.com/glandium/git-cinnabar) (`git clone hg::http://hg.mozilla.org/incubator/stylo`)
