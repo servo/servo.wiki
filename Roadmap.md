@@ -3,70 +3,31 @@ Our long-term plan is to:
  1. Incrementally replace components in Firefox with ones written in Rust and shared with Servo. 
  2. Determine product opportunities for a standalone Servo browser or embeddable library (e.g., for Android).
 
-Our 2016 goals for Servo are:
+Our 2017 goals for Servo are:
 
  * Explore new areas for performance improvements
-    * e.g., GPU CSS, SIMD layout, DOM wrapper fusion
- * Fill in remaining placeholder subsystem implementations
-    * e.g., I/O, caching
- * Continue adding web platform features
-    * e.g., media, text input/editing, missing layout & JS features
- * Bring Windows port to Tier 1
- * Webrender: Move from prototype to production
+    * e.g., GPU CSS, SIMD layout, DOM wrapper fusion, transactional memory for better parallelism
+ * Ship [Stylo](https://wiki.mozilla.org/Quantum#Quantum_CSS) in Firefox
+ * Ship [WebRender](https://wiki.mozilla.org/Quantum#Quantum_Render) in Firefox
+ * Improve web compatibility to the point where realistic benchmarking is possible
+ * Make Google docs usable
 
-Our completed goals for 2016 are:
-
- * Create an initial end-to-end browser tech demo that we can start iterating
-    * browser.html frontend
- * Oxidation: Ship Rust/Servo components in Firefox
- * Track performance systematically
-    * Allow comparisons with Gecko and Blink
-    * Support more standard benchmarks
- * Webrender is now the default graphics engine in production
-
-## Q4 2016
+## Q1 2017
 
 Top priorities for this quarter are:
- * Get the autolander working for Stylo to share Servo code with Firefox
- * Finish off the Servo components required for Stylo
- * Complete the transition to MSVC on Windows
- * Experiment with WebRender in other programs
+ * Support FF requirements for WebRender and Stylo
+ * Implement missing APIs required for high priority web compatibility
 
 High-level work plan for staff members:
-- simon, manish & mbrubeck on stylo
-- manish - cssom
-- glenn webrender
-- diane on cross origin wrappers
-- patrick layout bugs & webrender
-- alan script/layout concurrency
-- nox document.write
-- ms2ger - fetch api, sync about:blank, surfacing google docs bugs
-- jack 
-- lars windows, oxidation, android
-- shing flexbox, stylo
-- emily Autolander migration
-- jdm spec-compliant image loads, microtasks, and intermittent failures
-
-## Internally committed 2016 goals
-
-- Implement production IO and caching subsystems
-- Polish and validate WebRender, a next-generation graphics subsystem
-- Layout maturity
-- Ship one Rust component in Firefox Nightly, riding the trains
-- Experiment with the uplift of a major piece of Servo into Gecko
-
-## PROPOSED 2017 goals
-
-### Research
- - Magic DOM and/or other JS optimizations
- - Software transactional memory (in service of layout + script parallelism)
-
-### Technology uplift
- - Finish Stylo
- - Extend WebRender and support integration with other programs
- - Experiment with initial layout integration with other programs
-
-### Product exploration
- - Flexbox
- - Extend and better support embedding APIs
- - Implement high priority DOM APIs
+- simon, manish & mbrubeck: stylo
+- glenn: webrender
+- diane: cross origin wrappers & improving SSL integration
+- patrick: layout bugs & GPU font rendering
+- alan: session history & navigation
+- nox: document.open/close, investigate build time improvements
+- ms2ger: typed arrays & script settings stack
+- jack: 
+- lars:
+- shing:
+- emily:
+- jdm: image loads, microtasks, progressive web measurements
