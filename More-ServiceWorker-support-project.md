@@ -7,7 +7,7 @@ Initial support for the [ServiceWorker](https://w3c.github.io/ServiceWorker/) sp
 * Support [HTTPS tests](https://github.com/servo/servo/issues/6919) in Servo
 * Hook up [fetch interception](https://github.com/servo/servo/issues/14306) via the [Handle Fetch](https://w3c.github.io/ServiceWorker/#handle-fetch) algorithm.
 * Implement missing APIs like [ServiceWorkerContainer.ready](https://w3c.github.io/ServiceWorker/#navigator-service-worker-ready)
-* Implement the worker [(lifecycle](https://w3c.github.io/ServiceWorker/#dfn-lifecycle-events) (installing/activating/updating)
+* Implement the worker [lifecycle](https://w3c.github.io/ServiceWorker/#dfn-lifecycle-events) (installing/activating/updating)
 
 Reference:
 https://w3c.github.io/ServiceWorker/
