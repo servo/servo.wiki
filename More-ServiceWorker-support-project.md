@@ -10,6 +10,7 @@ Initial support for the [ServiceWorker](https://w3c.github.io/ServiceWorker/) sp
 * Implement the worker [lifecycle](https://w3c.github.io/ServiceWorker/#dfn-lifecycle-events) (installing/activating/updating)
 
 Reference:
+
 https://w3c.github.io/ServiceWorker/
 
 Current implementation:
