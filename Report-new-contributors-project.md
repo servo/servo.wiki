@@ -13,6 +13,7 @@
 * derived from https://github.com/pulls?utf8=%E2%9C%93&q=is%3Apr+is%3Amerged+closed%3A2017-01-30..2017-02-06+user%3Aservo+ but using API
 * `curl -i "https://api.github.com/orgs/servo/issues?filter=all&state=closed&sort=updated&since=2017-02-05T00:00:00Z" -u [user]:[token]` (token must have private repo permissions)
 * create json file to hold list of known authors 
+* make it easy to initialize json file from existing git repository (up to particular date/commit)
 * for each pull request in list of closed issues:
   * get each commit present
   * for each commit, get the author/committer present (name and email)
