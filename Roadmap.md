@@ -26,8 +26,7 @@ High-level work plan for staff members:
 - alan: session history & navigation
 - nox: document.open/close, investigate build time improvements
 - ms2ger: typed arrays & script settings stack
-- jack: 
-- lars:
-- shing:
-- emily:
+- jack: talks, blogging, investigate perf monitoring options
+- shing: supporting Stylo efforts (testing)
+- emily: autolander handoff
 - jdm: image loads, microtasks, progressive web measurements
