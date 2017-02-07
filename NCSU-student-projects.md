@@ -5,6 +5,8 @@ For any project, if you are encountering general language-related problems (e.g.
 For Servo-specific questions (where code is located; system architecture; questions about the projects; etc.) the [#servo IRC channel](https://wiki.mozilla.org/IRC) and the [dev-servo mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo) are excellent places to seek more help. Ensure that you have [subscribed](https://lists.mozilla.org/listinfo/dev-servo) to the mailing list before attempting to send messages to it, or they may be caught by the spam filter. Please read our guide to [contributing](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for best practices in using Git and making pull requests to the project.
 
 * [Create a service](Cargo-upgrade-service-project) that automatically upgrades Cargo dependencies
-* Implement support for [image maps](Image-maps-project)
-* Implement [HTML form validation](https://github.com/servo/servo/wiki/Form-validation-student-project)
-* Improve [network security features](Network-security-project) (cookies and strict referrer policies)
+* Implement the [MutationObserver](Mutation-observer-project) API (Rust)
+* [Produce HTTP archive files](HTTP-archive-support-project) based on Servo's network behaviour (Rust)
+* Automatically [report new contributors](Report-new-contributors-project) to all git repositories in a github organization during a given period of time
+* [Track intermittent test failures](Tracking-intermittent-failures-over-time-project) over time
+* Implement the [OffscreenCanvas](Offscreen-canvas-project) API (Rust)
