@@ -1,4 +1,4 @@
-# Implement support for creating HTTP archive files from Servo sessions
+# Implement OffscreenCanvas API
 
 **Background information**: The HTML specification defines a `<canvas>` element that can use a 2d or 3d rendering context. [A new specification](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas) was recently developed that defines a canvas that can be used without being associated with an in-page canvas element, allowing for more efficient rendering.
 
