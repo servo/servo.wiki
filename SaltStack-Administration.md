@@ -7,22 +7,7 @@ and include a link to the official Salt documentation as well. This wiki page li
 
 ## Adding Minions
 
-### Linux
-
-:warning: Setting up a master requires additional steps, these instructions only set up a minion.
-
-Install the Salt minion:
-```console
-# curl https://raw.githubusercontent.com/servo/saltfs/master/.travis/install_salt.sh | sh -s linux
-```
-Configure and start the Salt minion:
-```console
-# sudo bash -c 'echo master: > /etc/salt/minion'
-# sudo bash -c 'echo " - servo-master1.servo.org" >> /etc/salt/minion'
-# sudo bash -c 'echo servo-linux10 > /etc/salt/minion_id' # replace servo-linux10 
-# sudo service salt-minion start
-```
-
+See the main docs for Linux and Windows; OS X instructions are listed here until cleaned up.
 ### OSX
 
 Install latest Xcode and commandline tools from the Appstore, then verify the license:
@@ -35,6 +20,7 @@ If the app store version of xcode is incompatible with the OSX version, manually
 Install brew and git and pip:
 ```console
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+brew analytics off
 brew install git
 echo export PATH='/usr/local/bin:$PATH' >> ~/.bash_profile
 source ~/.bash_profile
@@ -83,12 +69,3 @@ And do this to stop mds/mdworker from using another 100% of a cpu:
 ```console
 sudo launchctl unload -w /system/library/launchdaemons/com.apple.metadata.mds.plist 
 ```
-
-
-### Enabling a minion for the first time
-
-On the master, use `salt-key -L` to list pending minon keys. Then use `salt-key -a KEY` to accept new minion keys.
-
-Verify by logging in to the master and doing `salt '*' test.ping`. Should see results from all minons.
-
-Run `salt servo-NEWMACHINE state.highstate` to install of the dependencies and set up the new minion.
