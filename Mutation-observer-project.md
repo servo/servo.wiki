@@ -8,7 +8,7 @@
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe to it first!) introducing your group and asking any necessary questions 
 * [create](http://doc.servo.org/script/dom/index.html#adding-a-new-dom-interface) the [MutationObserver](https://dom.spec.whatwg.org/#mutationobserver) and [MutationRecord](https://dom.spec.whatwg.org/#mutationrecord) interfaces with stub method implementations
   * hide the new interfaces by default by adding a `[Pref="dom.mutation_observer.enabled"]` attribute to each one and add a corresponding preference to `resources/prefs.json`
-* add a `__dir__.ini` file to `tests/wpt/web-platform-tests/dom/nodes/` which [enables](https://dxr.mozilla.org/servo/source/tests/wpt/metadata-css/css-flexbox-1_dev/__dir__.ini) the new preference, then run the tests in that directory and [update the expected test results](https://github.com/servo/servo/blob/master/tests/wpt/README.md#updating-test-expectations).
+* add a `__dir__.ini` file to `tests/wpt/metadata/dom/nodes/` which [enables](https://dxr.mozilla.org/servo/source/tests/wpt/metadata-css/css-flexbox-1_dev/__dir__.ini) the new preference, then run the tests in that directory and [update the expected test results](https://github.com/servo/servo/blob/master/tests/wpt/README.md#updating-test-expectations).
 * add a vector of `MutationObserver` objects as a member of [ScriptThread](https://github.com/servo/servo/blob/3c8daca772aacf59bffdff32b017f8029437a85e/components/script/script_thread.rs#L397)
 * implement the `MutationObserver` [constructor](https://dom.spec.whatwg.org/#dom-mutationobserver-mutationobserver)
 
