@@ -14,7 +14,7 @@
 * implement the [OffscreenCanvas.getContext](https://html.spec.whatwg.org/multipage/scripting.html#dom-offscreencanvas-getcontext) ignoring the WebGL requirements, using `HTMLCanvasElement.getContext` for inspiration
 
 **Subsequent steps**:
-* TODO
-* part 2 - extract all relevant canvas operations from canvasrenderingcontext2d into a shared struct
-* part 3 - webgl context (make canvas optional)
-* part 4 - convertToBlob
+* extract all relevant canvas operations from CanvasRenderingContext2d into an implementation shared with OffscreenCanvasRenderingContext2d
+  * create a trait that abstracts away any operation that currently uses `self.canvas` in the 2d canvas rendering context, since the offscreen canvas rendering context has no associated `<canvas>` element
+* implement the [convertToBlob](https://html.spec.whatwg.org/multipage/scripting.html#dom-offscreencanvas-converttoblob) API to allow testing the contents of the canvas
+* support offscreen webgl contexts in a similar fashion to the 2d context, by sharing relevant code between OffscreenCanvasRenderingContext2d and WebGLRenderingContext
