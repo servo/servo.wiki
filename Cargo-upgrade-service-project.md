@@ -13,7 +13,23 @@ Note: there exists [a tool](https://github.com/kbknapp/cargo-outdated) that repo
 
 **Subsequent steps**:
 * ensure the code that processes Cargo.lock files can process [Servo's Cargo.lock](https://dxr.mozilla.org/servo/source/components/servo/Cargo.lock) (warning: stress test!)
-* write code that accepts a list of crate names that require updates, then (in a local clone of https://github.com/servo/servo/) rewrites all Cargo.toml files that contain the matching crate name to use the new verison, then runs `./mach cargo-update -p [name]` for each crate name
-* write code that can interact with a local git clone - change to the master branch; pull from the upstream repository; commit changes with a meaningful message; push to a remote repository (see some [sample python code](https://github.com/w3c/github_sync/blob/master/sync.py)).
+* write code that upgrades crates in a local clone
+  * accept a list of crate names that require updates
+  * using a local clone of https://github.com/servo/servo/, rewrite all Cargo.toml files that contain the matching crate name to use the new verison
+  * run `./mach cargo-update -p [name]` for each crate name
+* write code that can interact with a local git clone
+  * change to the master branch
+  * pull from the upstream repository
+  * commit changes with a meaningful message
+  * push to a remote repository (see some [sample python code](https://github.com/w3c/github_sync/blob/master/sync.py))
 * write code that can [open a pull request](https://developer.github.com/v3/pulls/#create-a-pull-request) against Servo's github repository from a particular branch on a fork
-* put all the pieces together as part of a single operation: update a local git repository; read its Cargo.lock; update the crates.io index; determine the crates that can be updated; make a new branch in the local repository; update the crates; commit the changes; push the branch to github; open a pull request.
+* put all the pieces together as part of a single operation
+  * update a local git repository
+  * read its Cargo.lock
+  * update the crates.io index
+  * determine the crates that can be updated
+  * make a new branch in the local repository
+  * update the crates
+  * commit the changes
+  * push the branch to github
+  * open a pull request
