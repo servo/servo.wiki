@@ -4,7 +4,7 @@
 
 Note: there exists [a tool](https://github.com/kbknapp/cargo-outdated) that reports outdated Cargo dependencies, but it has limitations we wish to avoid. It can be used for inspiration/guidance, however!
 
-**Tracking issue**: TODO
+**Tracking issue**: https://github.com/servo/servo/issues/15600
 
 **Initial steps**:
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe to it first!) introducing your group and asking any necessary questions 
