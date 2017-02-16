@@ -2,7 +2,7 @@
 
 **Background information**: For the weekly [This Week in Servo](https://blog.servo.org/2017/02/06/twis-91/) blog post, we list the new contributors to the [servo/servo](https://github.com/servo/servo/) repository. We want to be able to track this information across [all repositories](https://github.com/servo/) in the servo organization. The goal of this work is to build a system that uses the Github API to determine this information on a regular basis.
 
-**Tracking issue**: TODO
+**Tracking issue**: https://github.com/servo/servo/issues/15601 (please ask questions here)
 
 **Initial steps**:
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe to it first!) introducing your group and asking any necessary questions 
