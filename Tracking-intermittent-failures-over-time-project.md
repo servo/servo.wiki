@@ -6,13 +6,14 @@
 
 **Initial steps**:
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe to it first!) introducing your group and asking any necessary questions 
-* TODO
+* build a [flask service](http://flask.pocoo.org/) for storing intermittent failure occurrences
+  * use a JSON file to store information
+  * recording a new occurrence requires the test file, platform, test machine (builder), and related GitHub pull request number
+  * allow querying the stored results given a particular test file name
+  * our existing [known intermittent issue tracker](https://github.com/servo/intermittent-tracker/) is a straightforward example of a simple flask service
 
 **Subsequent steps**:
-* TODO
-* build flask service with query and record capability
-  * record accepts: test, platform, builder, pull request number
-  * query accepts optional test name, or date range and limit - if name present, return data for all recorded failures for test. if not present, return top N intermittent failures during date range
-* make filter-intermittents command record a separate failure for each intermittent failure encountered
-* propagate the required information for recording in saltfs
-* build a simple querying front-end that presents the information from the service in a useful manner
+* add the ability to query the service by a date range, to find out which failures were most frequent
+* build a HTML front-end to the service that queries it using JS and reports the results in a useful manner (linking to github, sorting, etc.)
+* make [filter-intermittents](https://github.com/servo/servo/blob/master/python/servo/testing_commands.py#L508-L574) command record a separate failure for each intermittent failure encountered
+* [propagate](https://github.com/servo/saltfs/issues/597) the required information for recording failures in saltfs
