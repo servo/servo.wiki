@@ -53,13 +53,7 @@ export ANDROID_NDK="/path/to/ndk"
 
 To install Servo on a hardware device, first [set up your device for development](https://developer.android.com/tools/device.html).
 
-Servo depends on some files that are not (yet) packaged as part of the APK.  Before running Servo for the first time, you'll need to copy these files to your device. (You don't need to do this every time you build and install Servo; you only need to do it if files in the "resources" directory have changed.)
-
-```
-adb push resources /sdcard/servo
-```
-
-Then run this command to install the Servo package on your device.  Replace `--release` with `--dev` if you are building in debug mode.
+Run this command to install the Servo package on your device.  Replace `--release` with `--dev` if you are building in debug mode.
 
 ```
 ./mach install --release
@@ -99,7 +93,6 @@ To set up the emulator, use the `android` tool installed with the SDK. Create a 
 
 Installation - note that we install using -s to install to the SDCard, as there is insufficient space in default device images on the main disk:
 ```
-adb push resources /sdcard/servo
 cd target/arm-linux-androideabi/debug
 adb install -s servo.apk
 ```
