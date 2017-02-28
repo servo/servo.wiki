@@ -12,7 +12,7 @@ Note: there exists [a tool](https://github.com/kbknapp/cargo-outdated) that repo
 * write code that takes a list of crates and versions as input, compares them against a local git clone of [the crates.io index](https://github.com/rust-lang/crates.io-index), and reports which crates can be updated
 
 **Subsequent steps**:
-* ensure the code that processes Cargo.lock files can process [Servo's Cargo.lock](https://dxr.mozilla.org/servo/source/components/servo/Cargo.lock) (warning: stress test!)
+* ensure the code that processes Cargo.lock files can process [Servo's Cargo.lock](https://dxr.mozilla.org/servo/source/Cargo.lock) (warning: stress test!)
 * write code that upgrades crates in a local clone
   * accept a list of crate names that require updates
   * using a local clone of https://github.com/servo/servo/, rewrite all Cargo.toml files that contain the matching crate name to use the new verison
