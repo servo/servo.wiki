@@ -6,16 +6,17 @@ Stylo is an attempt at integrating Servo's styling system into Firefox (specific
 
 This is a process involving a long build step and some large downloads, so it's recommended that you initiate this beforehand.
 
-Stylo lives in a repository that contains both the Firefox/Gecko sources (mozilla-central) and the
-Servo sources. The [main repo](http://hg.mozilla.org/incubator/stylo) is a mercurial one, however Manishearth is maintaining a
-[git copy](https://github.com/Manishearth/stylo-flat) for easy cloning (it also has a squashed history so that it's easy to clone)
+The Stylo code is in the [mozilla-central](https://hg.mozilla.org/mozilla-central) Mercurial repo, but is not built by default.
 
-First, clone the repo, and checkout the stylo bookmark. It might be beneficial to clone [servo](http://github.com/servo/servo/) as well.
+First, clone the mozilla-central repo, and checkout the stylo bookmark. It might be beneficial to clone [servo](http://github.com/servo/servo/) as well. If you want to try the more complicated workflow, we
+use [`git-cinnabar`](https://github.com/glandium/git-cinnabar) (`git clone hg::https://hg.mozilla.org/mozilla-central`)
+with the mercurial repo (which lets you work with mercurial repos using git).
 
-We recommend using stylo-flat when starting out. If you want to try the more complicated workflow, we
-use [`git-cinnabar`](https://github.com/glandium/git-cinnabar) (`git clone hg::http://hg.mozilla.org/incubator/stylo`)
-with the mercurial repo (which lets you work with mercurial repos using git). Be sure to copy the
-[mozconfig](https://github.com/Manishearth/stylo-flat/blob/master/mozconfig) file in if using the mercurial repo. The `--enable-stylo` option is the one that must be set, the other lines can be removed if you want.
+Create a [mozconfig](https://developer.mozilla.org/en-US/docs/Configuring_Build_Options) file if it doesn't already exist, and add the following line:
+
+```
+ac_add_options --enable-stylo
+```
 
 Set up the dependencies [for servo](https://github.com/servo/servo/blob/master/README.md#setting-up-your-environment). Also, run `./mach bootstrap`
 in your stylo clone to get the Gecko dependencies. [Rust](http://rust-lang.org/) needs to be
