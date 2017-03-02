@@ -1,6 +1,6 @@
 # Implement specification-conforming image loads
 
-**Background information**: The HTML5 specification defines a [surprisingly complex model](https://html.spec.whatwg.org/multipage/embedded-content.html#update-the-image-data) for loading images in a web page. Servo's current implementation is [straightforward, but non-compliant](http://mxr.mozilla.org/servo/source/components/script/dom/htmlimageelement.rs#107) in a number of important ways. The goal of this project is to implement image loading behaviour that is both more correct and easy to verify against the text of the specification.
+**Background information**: The HTML5 specification defines a [surprisingly complex model](https://html.spec.whatwg.org/multipage/embedded-content.html#update-the-image-data) for loading images in a web page. Servo's current implementation is [straightforward, but non-compliant](https://dxr.mozilla.org/servo/source/components/script/dom/htmlimageelement.rs#107) in a number of important ways. The goal of this project is to implement image loading behaviour that is both more correct and easy to verify against the text of the specification.
 
 **Initial steps**:
 * compile Servo and ensure that it runs on `tests/html/about-mozilla.html`
