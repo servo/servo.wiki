@@ -47,6 +47,7 @@ To release a new version:
 General information about the project's infrastructure goes in this wiki and should be linked from this list:
 
 * [[Adding a repo to Homu]]
+* [[CI Services we use]]
 * [Homu UI](http://build.servo.org/homu/)
 * [[Updating the Rust compiler used by Servo]]
 * [[Buildbot administration]] - has list of IPs
