@@ -30,3 +30,4 @@ High-level work plan for staff members:
 - shing: supporting Stylo efforts (testing)
 - emily: autolander handoff
 - jdm: image loads, microtasks, progressive web measurements
+- ferjm: learn :)
