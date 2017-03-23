@@ -212,3 +212,14 @@ We don't need to worry about the complicated code generated for this. The point 
 
 TODO. Ask in IRC if you need help with this.
 
+## Testing changes
+
+When your code is complete and you're ready to submit a PR, first make sure the following commands succeed:
+
+* `/mach test-tidy` (checks some style guidelines)
+* `./mach build -d` (to make sure your code builds in Servo mode)
+* `./mach build-geckolib`  (to make sure your code builds in Gecko mode)
+* `./mach test-unit -p style` (unit tests for the style crate)
+* `./mach test-stylo` (unit tests for Gecko integration)
+
+See also [Contributing](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for more general (not Stylo-specific) information on submitting PRs, and the [stylo etherpad](https://public.etherpad-mozilla.org/p/stylo) for details of how Stylo patches are merged into mozilla-central.
