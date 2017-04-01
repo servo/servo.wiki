@@ -49,7 +49,7 @@ The formats of the profiling information in the Interval and TSV Profiling optio
 
 ## Generating Timelines
 
-Add the `--profiler-trace-path=/timeline/output/path.html` flag to output the profiling data as a self contained HTML timeline. Because it is a self contained file (all CSS and JS is inline), it is easy to share, upload, or link to from bug reports.
+Add the `--profiler-trace-path /timeline/output/path.html` flag to output the profiling data as a self contained HTML timeline. Because it is a self contained file (all CSS and JS is inline), it is easy to share, upload, or link to from bug reports.
 
     $ ./mach run --release -p 5 --profiler-trace-path trace.html https://reddit.com/
 
