@@ -267,7 +267,7 @@ TextRunScanner also does a bunch of other work, including: find and record line 
 
 After flows and fragments are constructed, the layout crate performs the following traversals of the flow tree.
 
-(Terminology note: The *inline direction* is the direction that words flow within a line of text, while the *block direction* is the direction in which paragraphs are laid out on the page.  For horizontal scripts like Latin, the inline direction is horizontal and the block direction is vertical.  For vertical scripts it is the opposite. See the [CSS Wrting Modes spec][text-flow] for details.)
+(Terminology note: The *inline direction* is the direction that words flow within a line of text, while the *block direction* is the direction in which paragraphs are laid out on the page.  For horizontal scripts like Latin, the inline direction is horizontal and the block direction is vertical.  For vertical scripts it is the opposite. See the [CSS Writing Modes spec][text-flow] for details.)
 
 [text-flow]: https://drafts.csswg.org/css-writing-modes/#text-flow
 
