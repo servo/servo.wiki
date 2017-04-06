@@ -1,10 +1,10 @@
-We use the Rust nightly compilers built by the official Rust team.
+We use Rust compilers built by Rust’s testing infrastructure. Before any pull request is merged into the `master` branch of https://github.com/rust-lang/rust/, the corresponding merge commit (made by `@bors`) is built and tested on multiple platforms. The Rust team preserves these builds and makes them available.
 
 # Updating the Rust compiler version used in Servo
 
-The file `rust-nightly-date` contains the date of the nightly build that we will use in Servo. Once the Rust infrastructure has uploaded a build to a URL (e.g., https://static.rust-lang.org/dist/2015-11-09/index.html), enter that date into the hash file and `mach` will begin using the new binaries.
+Find the SHA1 hash of the Rust commit you want to use (visit https://api.github.com/repos/rust-lang/rust/git/refs/heads/master to find the latest commit available), and update the `rust-commit-hash` file at the root of the servo repository. `mach` will automatically download and use the corresponding Rust build when it is next needed (for example in `./mach fetch` or `./mach build`).
 
-All of our updates are done against a branch named `rustup_DATE`, which should be created using the date when we started performing the Rust upgrade.
+All of our updates are done against a branch named `rustup`, which may not exist when no update is in progress.
 
 # Updating dependencies
 
