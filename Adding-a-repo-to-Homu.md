@@ -8,7 +8,7 @@
   * Secret: `gh-webhook-secret` in `/srv/pillar/homu.sls` on the buildbot master;
   * Events: "Let me select individual events.", and tick "Pull Request", "Push", "Issue Comment", and "Status".
 
-3. Go to http://travis-ci.org and enable Travis for the repository
+3. Go to http://travis-ci.org and enable Travis for the repository. Make sure to enable auto-cancellation for the PR, but leave the auto-cancellation for branches unchanged.
 
 4. Add the following to the `.travis.yml` file:
   ```yaml
