@@ -25,7 +25,6 @@ High-level work plan for staff members:
 - patrick: layout bugs & GPU font rendering
 - alan: session history & navigation
 - nox: document.open/close, investigate build time improvements
-- ms2ger: typed arrays & script settings stack
 - jack: talks, blogging, investigate perf monitoring options
 - shing: supporting Stylo efforts (testing)
 - emily: autolander handoff
