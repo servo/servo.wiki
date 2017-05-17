@@ -14,6 +14,8 @@ After demonstrated competence not only at writing code for a component of Servo,
 
 This verification will involve ensuring that a super-reviewer has ensured the proposed reviewer's reviews are consistent with the expectations of the project.
 
+While review privileges are traditionally project-wide, it is also possible to have specific reviewer privileges for certain repositories. This is controlled using `extra_reviewers` in the Homu config, as opposed to the main reviewers list.
+
 All those with access are expected to abide by and will be held to Mozilla's Commit Access Requirements:
 https://www.mozilla.org/en-US/about/governance/policies/commit/requirements/
 
