@@ -10,6 +10,8 @@ and include a link to the official Salt documentation as well. This wiki page li
 See the main docs for Linux and Windows; OS X instructions are listed here until cleaned up.
 ### OSX
 
+I use Vinagre to VNC into freshly paved macs for these setup steps. The initial username is Administrator.
+
 Install latest Xcode and commandline tools from the Appstore, then verify the license:
 ```console
 sudo xcodebuild -license
