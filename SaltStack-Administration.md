@@ -41,7 +41,7 @@ curl https://raw.githubusercontent.com/servo/saltfs/master/.travis/install_salt.
 curl -O https://raw.githubusercontent.com/saltstack/salt/develop/pkg/darwin/com.saltstack.salt.minion.plist
 ```
 
-Add the following to the .plist file just after the Label section:
+Add the following to the `com.saltstack.salt.minion.plist` file just after the Label section:
 ```
      <key>EnvironmentVariables</key>
     <dict>
