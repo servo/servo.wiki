@@ -10,13 +10,19 @@ and include a link to the official Salt documentation as well. This wiki page li
 See the main docs for Linux and Windows; OS X instructions are listed here until cleaned up.
 ### OSX
 
-I use Vinagre to VNC into freshly paved macs for these setup steps. The initial username is Administrator.
+I use Vinagre to VNC from Ubuntu into freshly paved macs for these setup steps. The initial username is Administrator and the password is noted in the Macstadium support ticket.
 
 Install latest Xcode and commandline tools from the Appstore, then verify the license:
 ```console
 sudo xcodebuild -license
 ```
-If the app store version of xcode is incompatible with the OSX version, manually install it and run `xcodebuild --install` when connected via VNC viewer. The installation command creates pop-ups which must be clicked to successfully install xcode.
+If the app store version of xcode is incompatible with the OSX version: 
+
+* Look up what version of xcode is required for the OSX version
+* Download that version from developer.apple.com/download/more (use search box)
+* When download is complete, double click the .dmg in downloads and follow the drag-and-drop instructions to install
+* If there's a gray :no_entry_sign: on the xcode icon, OS updates are required to run it. Click applications, click the updates tab, and let it reboot and install updates. 
+* Run `xcodebuild --install` when connected via VNC viewer. The installation command creates pop-ups which must be clicked to successfully install xcode.
 
 
 Install brew and git and pip:
