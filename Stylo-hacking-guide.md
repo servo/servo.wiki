@@ -8,7 +8,7 @@ This is a process involving a long build step and some large downloads, so it's 
 
 The Stylo code is in the [mozilla-central](https://hg.mozilla.org/mozilla-central) Mercurial repo, but is not built by default.
 
-First, clone the mozilla-central repo, and checkout the stylo bookmark. It might be beneficial to clone [servo](http://github.com/servo/servo/) as well. If you want to try the more complicated workflow, we
+First, clone the mozilla-central repo. It might be beneficial to clone [servo](http://github.com/servo/servo/) as well. If you want to try the more complicated workflow, we
 use [`git-cinnabar`](https://github.com/glandium/git-cinnabar) (`git clone hg::https://hg.mozilla.org/mozilla-central`)
 with the mercurial repo (which lets you work with mercurial repos using git).
 
