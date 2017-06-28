@@ -1,6 +1,6 @@
 This is a high-level overview of Servo’s style and layout algorithm.  This should be up to date as of Summer of 2016.  It is targeted at people who are interested in contributing to these parts of Servo, and are already somewhat familiar with the CSS specifications.  It includes some comparisons to other implementations, like Gecko, which may be useful if you have experience with those implementations.
 
-**Styling** and **layout** are the steps that transform a **DOM tree** (the in-memory representation of a parsed HTML document) into a **display list** (a sequence of graphics commands that can be used to render the page to the screen or other output device), as specified in the various CSS standards.
+**Styling** and **layout** are the steps that transform a **DOM tree** (the in-memory representation of a parsed HTML document) into a **display list** (a sequence of graphics commands that can be used to render the page to the screen or other output device), using the rules specified in the various CSS standards.
 
 ## Tree Traversals
 
@@ -108,7 +108,7 @@ These are defined in [helpers.mako.rs].
 
 #### Parsing Property Values
 
-Most interesting is the `parse` function.
+Each property module also exports a `parse` function.
 This function gets passed a `cssparser::Parser`
 that represents the next input to be parsed.
 There is a `Parser::next` method that returns the next `Token`
@@ -188,7 +188,7 @@ Servo’s [style::matching] module uses this library to take a DOM element and a
 ### Cascade
 
 After selector matching we call [cascade].
-This function takes the applicable declarations for the current node and the computed values for its parent, and generates the computed values for the current node.  It also has access to a `Context` that contains global information like the viewport size.
+This function takes the *applicable declarations* for the current node and the *computed values* for its parent, and generates the computed values for the current node.  It also has access to a `Context` that contains global information like the viewport size.
 
 If the computed value of property *B* depends on the computed value of property *A*,
 then we need to make sure that *A* is computed first.
