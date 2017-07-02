@@ -18,7 +18,7 @@ To process a node, run the pre-order step on it,
 then spawn tasks to recursively process each of its children.
 Then run the post-order step on the node after all its child tasks have finished.
 
-Servo uses a [work-stealing queue][util::workqueue]
+Servo uses [rayon](https://github.com/nikomatsakis/rayon)
 to execute tasks in parallel.
 The code that uses this queue is in the [style::parallel] and [layout::parallel] modules.
 (There are also `sequential` alternatives to these `parallel` modules,
