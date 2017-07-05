@@ -57,3 +57,7 @@ General information about the project's infrastructure goes in this wiki and sho
 * Servo's [[Crowbot]]
 * [[Removing push notifications from IRC hooks]]
 * IRC [[Bots]] in `#servo` and related channels
+
+# Infra triage notes
+
+* [[infra triage notes]]
