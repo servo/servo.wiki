@@ -1,4 +1,14 @@
-#To enable [[Homu]] on a repo
+# Check the repo's permissions
+
+## settings -> branches -> protected branches
+
+Repos in the Servo organization should have branch protection set so that only @bors-servo may push to the master branch. Check the "include administrators" box as well. 
+
+## settings -> Collaborators & teams -> teams
+
+Give `write` access to the `Robots` team. Give `admin` access to the `Admin-perms` team. Optionally give `read` access to the `cargo publish` team. Optionally give `write` access to the `Developers` team. 
+
+# To enable [[Homu]] on a repo
 
 1. Add the repo in the [homu/cfg.toml](https://github.com/servo/saltfs/blob/master/homu/files/cfg.toml) by adding to the list as ('$owner', '$repo'). If the repo is built with Travis CI, add it to `travis_repos`; if built with Buildbot add it to `buildbot_repos`.
 
