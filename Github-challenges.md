@@ -7,6 +7,7 @@ We (and the [Rust](https://github.com/rust-lang/rust) team) use GitHub today and
 ## Issue tracking
 
 * Issues cannot be assigned to members outside the team of repository owners, making new contributors have a hard time getting involved in their first task.
+* Members without write access cannot assign an issue, close an issue, tag an issue with labels, etc. This means that the  owners and members with write access have to perform all triage ourselves.
 
 ## Notifications
 
