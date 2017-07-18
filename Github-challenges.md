@@ -8,10 +8,6 @@ We (and the [Rust](https://github.com/rust-lang/rust) team) use GitHub today and
 
 * Issues cannot be assigned to members outside the team of repository owners, making new contributors have a hard time getting involved in their first task.
 
-## Branch lockdown
-
-* Administrators always have push to the branch. We'd like to restrict push to *only* our CI robot.
-
 ## Notifications
 
 * E-mails cannot be filtered down from the whole-project firehose. e.g., to say "notifications for anything in the Servo project under the components/DOM directory" or "anything tagged with A-DOM."
