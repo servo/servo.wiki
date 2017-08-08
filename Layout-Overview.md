@@ -297,7 +297,7 @@ The thing that saves us is that most floats are cleared, as we can reset at that
 
 ### Construct display list (top-down) ###
 
-After layout is completed, we use a sequential top-down traversal to compute the final position (or “page position”) for everything, and produce the display lists. These are low-level lists of the CSS items. It constructs a tree of stacking contexts.  The traversal is sequential because it’s so fast there’s no reason to paralellize it.
+After layout is completed, we use a sequential top-down traversal to compute the final position (or “stacking-relative position”) for everything, and produce the display lists. These are low-level lists of the CSS items. It constructs a tree of stacking contexts.  The traversal is sequential because it’s so fast there’s no reason to paralellize it.
 
 Servo currently builds a display list for the whole page, but we’re looking into reducing that to the “display port.” The display port is 16 times the size of the viewport and outside of that we wouldn’t construct items. Basically, it helps for pages like the HTML spec. It’s larger than the viewport so that you don’t have to go back to layout immediately when you scroll. Display list construction is [one file][display_list_builder], taking styles and turning them into items. There are only about 6 display items.
 
