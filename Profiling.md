@@ -71,7 +71,7 @@ All other code is in the `components/profile/` directory.
 
 ## Using OSX Instruments
 
-This option is using the Instruments app on Mac OSX. First, before compiling the release mode, turn on the debug symbols in the Cargo.toml file under the `components/servo/` directory by uncommenting the commented lines under `[profile.release]`.
+This option is using the Instruments app on Mac OSX. First, before compiling the release mode, turn on the debug symbols in the Cargo.toml file under the top level directory by uncommenting the commented lines under `[profile.release]`.
 
 Here are some videos for help with Instruments (they will stream only on Safari):
 * [Using Time Profiler in Instruments](https://developer.apple.com/videos/play/wwdc2016/418/)
