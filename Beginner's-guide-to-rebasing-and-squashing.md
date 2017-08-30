@@ -81,7 +81,7 @@ use std::cmp::{max, PartialEq};
 This means that in the commit `S`, the author wants to add `min` to the `use` line, but in your commit you want to add `PartialEq`. (Lines between the `<<<` and `===` are the version on `servo/servo`; the lines between `===` and `>>>` are your local version.) A way to fix this is to include both, so you can delete all the lines from the `>>>` to `<<<`, and replace them with the correct code:
 
 ```
-use std::cmp::{max, min, ParitalEq};
+use std::cmp::{max, min, PartialEq};
 ```
 
 After you fixed all the conflicts, you can run `git add <the files you edited>`, then `git rebase --continue`. You might need to repeat this action multiple times until every conflict is resolved. (In case you messed up, you can always run `git rebase --abort` to start over).
