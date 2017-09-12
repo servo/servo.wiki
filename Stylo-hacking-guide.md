@@ -54,6 +54,11 @@ parse/serialize it, and how to convert between the ["specified"](https://www.w3.
 contains the code that copies the value for the properties over to the Gecko side. For example, the
 code which handles `column-width` is [here](https://github.com/servo/servo/blob/6bd898626fa65ad1382e101ed9af8a5fcfde19e2/components/style/properties/gecko.mako.rs#L1836).
 
+## Generated files
+
+There are some generated bindings in `components/style/gecko/generated/`. If you think you need to touch those files, **you don't**.
+
+Those files are there so Servo can build Stylo without pulling mozilla-central, but on normal mozilla-central builds, those files are generated at build time, and should be on `obj/dist/rust_bindings/style/`. If you make changes to the servo repo that depend on those changes to build, you'll need to update the `generated/` files on your PR, so that Servo CI passes.
 
 ## Implementing a simple keyword property
 
