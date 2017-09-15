@@ -8,6 +8,7 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [Produce HTTP archive files](HTTP-archive-support-project) based on Servo's network behaviour
 * Implement the [MutationObserver](Mutation-observer-project) API
 * Implement the [OffscreenCanvas](Offscreen-canvas-project) API
+* Implement the [Microdata](Microdata-project) API
 
 #### Non-Rust
 * [Create a service](Cargo-upgrade-service-project) that automatically upgrades Cargo dependencies
