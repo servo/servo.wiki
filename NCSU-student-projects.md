@@ -14,3 +14,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [Create a service](Cargo-upgrade-service-project) that automatically upgrades Cargo dependencies
 * Automatically [report new contributors](Report-new-contributors-project) to all git repositories in a github organization during a given period of time
 * [Track intermittent test failures](Tracking-intermittent-failures-over-time-project) over time
+* Implement [mutation testing](Mutation-testing-project)
