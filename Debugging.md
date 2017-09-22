@@ -7,12 +7,16 @@ Now you can set breakpoints etc. To run browser specify URL, e.g.:
 
     r http://en.wikipedia.org
 
-## Debugging with rr
+### Debugging with rr
 
 There are also mach commands for running Servo under [rr](http://rr-project.org/):
 
     ./mach rr-record
     ./mach rr-replay
+
+### Debugging with Firefox developer tools
+
+See [[Devtools]] for instructions to use Firefox's DOM/CSS inspector and JavaScript console/debugger to debug web content running inside Servo.
 
 ### Debugging task failure
 
@@ -29,18 +33,6 @@ To make X requests synchronous, set `_Xdebug = 1`.  In GDB:
     (gdb) print _Xdebug = 1
 
 The program needs to be running for the symbol to be loaded, so break on `main` or something and do it there.
-
-### Source information
-
-If you build Servo with `../configure --enable-debug` then the binaries will
-include source line information.  So for example you can do
-
-    objdump -Srd build/*/src/components/script/libscript-*.so
-
-and see the assembly interleaved with Rust source from the `script` crate.
-
-To see the `rustc` command lines during build, use `make VERBOSE=1`.
-
 
 ### Finding memory errors with Valgrind
 
