@@ -8,7 +8,7 @@
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe to it first!) introducing your group and asking any necessary questions 
 * implement a simple mutator as a Python script that finds random uses of `&&` in Servo's code base and replaces them by `||`.
 * build the mutated implementation of Servo with `./mach build -r` and run it on the WPT test suite with `./mach test-wpt`: hopefully this produces test failures!
-* automate this process by writing scripts in a new `python/servo/mutation` directory, and calling them from scripts in `/etc/ci`.
+* automate this process by writing scripts in a new `python/servo/mutation` directory, and calling them from scripts in [/etc/ci](https://dxr.mozilla.org/servo/source/etc/ci).
 
 **Subsequent steps**:
 * implement other mutations, such as replacing `if` statements by either `if true` or `if false`, deleting or duplicating statements, reordering statements, changing arithmetic operations, and changing atomic string constants. 
