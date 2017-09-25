@@ -7,7 +7,7 @@
 **Initial steps**:
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe to it first!) introducing your group and asking any necessary questions
 * add the [rust-har library](https://github.com/servo/rust-har) as a [dependency](http://doc.crates.io/specifying-dependencies.html#specifying-dependencies-from-git-repositories) of the [net_traits](https://dxr.mozilla.org/servo/source/components/net_traits) component
-* define an [enum](https://doc.rust-lang.org/book/second-edition/ch06-00-enums.html) that represents either a filename or an [IpcSender](https://doc.servo.org/ipc_channel/ipc/struct.IpcSender.html) that can send a vector of [har::Log] values
+* define an [enum](https://doc.rust-lang.org/book/second-edition/ch06-00-enums.html) that represents either a filename or an [IpcSender](https://doc.servo.org/ipc_channel/ipc/struct.IpcSender.html) that can send a vector of [har::Log](https://github.com/servo/rust-har/blob/fca404c3726b967fc7dd2e613a3cb2532b85cf7f/src/lib.rs#L16) values
 * using the new enum, add a new optional member to [ResourceChannelManager](https://dxr.mozilla.org/servo/source/components/net/resource_thread.rs) that is initialized via create_resource_threads
 * modify the [CoreResourceMsg::Exit](https://doc.servo.org/net_traits/enum.CoreResourceMsg.html) message to contain an optional vector of [har::Page](https://github.com/servo/rust-har/blob/master/src/lib.rs#L108) values
 * add a [command line flag](https://dxr.mozilla.org/servo/source/components/config/opts.rs) that controls whether to store HAR data. The flag should accept a filename argument.
