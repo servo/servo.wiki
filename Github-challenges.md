@@ -3,6 +3,7 @@ We (and the [Rust](https://github.com/rust-lang/rust) team) use GitHub today and
 ## User interface
 
 * We don't like the downvote / frowny emoji and would love to be able to turn it off.
+* Topological order of commits.
 
 ## Issue tracking
 
