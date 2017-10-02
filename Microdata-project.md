@@ -17,3 +17,6 @@
 **Subsequent steps**:
 * implement and test the algorithm to [extract JSON](https://html.spec.whatwg.org/multipage/microdata.html#extracting-json) from microdata.
 * implement and test the algorithm to [extract a vCard](https://html.spec.whatwg.org/multipage/microdata.html#extracting-a-vcard) from microdata.
+* use these algorithms to extract metadata from each page after it finishes loading and send it to the compositor
+* notify any embedding code of the newly-extracted metadata
+* modify the [servoshell](https://github.com/paulrouget/servoshell/) embedding to use the new notification and create a vCard file if available
