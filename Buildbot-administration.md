@@ -125,3 +125,14 @@ to delete logs over 5 days old from the builders that have massive logs:
 Go to the servo/servo page as an administrator and look at the webhooks on settings. For both of the ones tied into build.servo.org, check for any messages that could not be delivered and go ahead and deliver them.
 
 Alternatively, in homu, click on Synchronize. There will be some PRs marked as pending that have no builds going in buildbot. Close or otherwise cancel those PRs and once there is nothing pending, homu will move on to the next one.
+
+# Dealing with "Actual commit differs from expected commit"
+
+The git index state has been corrupted due to a forced homu queue entry. Log in to `servo-master1`, then run:
+
+```
+root@servo-master1:~# salt '[builders]' cmd.run 'find /Users/servo/buildbot/slave -path "*/.git/index.lock"'
+root@servo-master1:~# salt '[builders]' cmd.run 'find /Users/servo/buildbot/slave -path "*/.git/index.lock" -delete'
+```
+
+where `[builders]` is a pattern that will match the affected builders (eg. `servo-mac*`, or `servo-linux1`)
