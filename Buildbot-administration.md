@@ -130,9 +130,16 @@ Alternatively, in homu, click on Synchronize. There will be some PRs marked as p
 
 The git index state has been corrupted due to a forced homu queue entry. Log in to `servo-master1`, then run:
 
+macOS:
 ```
 root@servo-master1:~# salt '[builders]' cmd.run 'find /Users/servo/buildbot/slave -path "*/.git/index.lock"'
 root@servo-master1:~# salt '[builders]' cmd.run 'find /Users/servo/buildbot/slave -path "*/.git/index.lock" -delete'
+```
+
+linux:
+```
+root@servo-master1:~# salt '[builders]' cmd.run 'find /home/servo/buildbot/slave -path "*/.git/index.lock"'
+root@servo-master1:~# salt '[builders]' cmd.run 'find /home/servo/buildbot/slave -path "*/.git/index.lock" -delete'
 ```
 
 where `[builders]` is a pattern that will match the affected builders (eg. `servo-mac*`, or `servo-linux1`)
