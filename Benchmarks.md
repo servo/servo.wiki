@@ -30,6 +30,10 @@ These are some benchmarks other browsers use. Perhaps some of these are reasonab
 * [RoboHornet](http://www.robohornet.org/): lots of DOM api benchmarks
 * [Speedometer](https://www.webkit.org/blog/3395/speedometer-benchmark-for-web-app-responsiveness/)
 
+## Known to work in Servo
+
+* [JetStream](http://browserbench.org/JetStream/) - seems to measure JS engine performance
+
 ## Libraries
 
 * [benchmark.js](http://benchmarkjs.com/)
