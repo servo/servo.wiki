@@ -27,6 +27,7 @@ These are some benchmarks other browsers use. Perhaps some of these are reasonab
 * [WebGL Performance Benchmark](http://luic.github.io/WebGL-Performance-Benchmark/)
 * [renderperf3](http://www.scirra.com/labs/renderperf3/): WebGL benchmark
 * [Speedometer](https://www.webkit.org/blog/3395/speedometer-benchmark-for-web-app-responsiveness/)
+* [Maze](http://sinz.org/Maze/) - layout performance
 
 ## Known to work in Servo
 
