@@ -26,13 +26,13 @@ These are some benchmarks other browsers use. Perhaps some of these are reasonab
 * [CanvasMark](http://www.kevs3d.co.uk/dev/canvasmark/)
 * [WebGL Performance Benchmark](http://luic.github.io/WebGL-Performance-Benchmark/)
 * [renderperf3](http://www.scirra.com/labs/renderperf3/): WebGL benchmark
-* [RoboHornet](http://www.robohornet.org/): lots of DOM api benchmarks
 * [Speedometer](https://www.webkit.org/blog/3395/speedometer-benchmark-for-web-app-responsiveness/)
 
 ## Known to work in Servo
 
 * [JetStream](http://browserbench.org/JetStream/) - seems to measure JS engine performance
 * [Octane](https://developers.google.com/octane/): seems too focused on JS engine, but perhaps PDF.js benchmark is relevant due to it using canvas DOM APIs heavily
+* [RoboHornet](http://www.robohornet.org/): lots of DOM api benchmarks
 
 ## Libraries
 
