@@ -79,7 +79,7 @@ in the user's fully qualified IAM ID, which looks like
 
 # Dealing with troubles
 
-If homu is not picking up changes in state for PRs properly, you should first click the Synchronize button in homu for the repo. If that does not work, homu may be restarted by doing:
+If homu is not picking up changes in state for PRs properly, you should first click the Synchronize button in homu for the repo. If that does not work, homu may be restarted by running this on the buildmaster:
 
 ```console
 # service homu restart
@@ -87,7 +87,7 @@ If homu is not picking up changes in state for PRs properly, you should first cl
 
 If a build is aborted due to a lost client machine, first go to the waterfall view (http://build.servo.org/waterfall), then click on the build that was aborted. Finally, click on the Rebuild button.
 
-If you need to update the buildbot master with new configuration information or reset the builder info, the most graceful way is to do:
+If you need to update the buildbot master with new configuration information or reset the builder info, the most graceful way is to run this on the buildmaster:
 
 ```console
 # su - servo
