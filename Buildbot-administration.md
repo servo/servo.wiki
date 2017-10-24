@@ -108,6 +108,8 @@ Note that if buildbot has crashed for some reason, the PID file it leaves behind
 # rm /home/servo/buildbot/master/twistd.pid
 ```
 
+http://trac.buildbot.net/wiki/RunningBuildbotOnWindows knows as much as we do about setting up Buildbot on Windows hosts.
+
 # Handling low disk space
 
 There is a scheduled job to delete logs over 5 days old each night on each builder,
