@@ -56,7 +56,7 @@ To install Servo on a hardware device, first [set up your device for development
 Run this command to install the Servo package on your device.  Replace `--release` with `--dev` if you are building in debug mode.
 
 ```
-./mach install --release
+./mach install --release --android
 ```
 
 To start Servo, tap the "Servo" icon in your launcher screen, or run this :
