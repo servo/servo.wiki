@@ -14,7 +14,7 @@ These are the things we want to measure, both for clock time and for parallelism
 
 These are some benchmarks other browsers use. Perhaps some of these are reasonable for the above. Most benchmarks seem to be overly focused on JS engine performance.
 
-* [Dromaeo](https://wiki.mozilla.org/Dromaeo): specifically the DOM performance tests
+* [Dromaeo](http://dromaeo.com/): specifically the DOM performance tests
 * [FutureMark's Peacekeeper](http://peacekeeper.futuremark.com): has dom performance tests and other things like WebGL that aren't specifically just JS engine
 * [Kraken](https://blog.mozilla.org/blog/2010/09/14/release-the-kraken-2/): can't find info on what this contains, but claims to be real workloads, so probably not exclusively JS
 * [GUIMark 2](http://www.craftymind.com/guimark2/): graphics related tests
