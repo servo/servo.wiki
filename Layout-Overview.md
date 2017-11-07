@@ -44,7 +44,7 @@ One neat property of Servo’s work queue is that while one thread is still work
 
 Style calculation takes a DOM tree and its associated CSS styles, and determines the [computed values] for each node in the tree.  CSS is (intentionally) specified such that this can be done in a single top-down traversal of the DOM tree.
 
-(In contrast, computing the [used values] requires the full set of layout passes. This is a key difference between what we call “styling” and what we call “layout”: Computed values stay within the style system; used values need the layout system. The poorly-named DOM `Window.getComputedStyle()` method sometimes returns used values and sometimes computed values, but that is unrelated to the terminology used here.)
+In contrast, computing the [used values] requires the full set of layout passes. This is a key difference between what we call “styling” and what we call “layout”: Computed values only require the style system; used values need the layout system. (The poorly-named DOM `Window.getComputedStyle()` method sometimes returns used values and sometimes computed values, but that is unrelated to the terminology used here.)
 
 Servo’s style system is implemented by the [style crate] and its dependencies.
 
