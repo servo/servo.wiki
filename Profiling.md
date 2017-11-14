@@ -9,7 +9,7 @@ Three ways to get profiling information about Servo's runs:
 * [Generating Timelines](#generating-timelines)
 * [Using OSX Instruments](#using-osx-instruments)
 
-##Interval Profiling
+## Interval Profiling
 
 Using the -p option followed by a number (time period in seconds), you can spit out profiling information to the terminal periodically. To do so, run Servo on the desired site (URLs and local file paths are both supported) with profiling enabled:
 ```
