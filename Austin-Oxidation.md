@@ -17,7 +17,7 @@
 - XPCOM bindings
 - IPDL binding generation
 - WebIDL binding generation
-- rust-bindgen shortcomings (C++ -> Rust bindings)
+- rust-bindgen shortcomings
 - cheddar/cbindgen shortcomings
 - Debugging
 - IDE/symbol lookup support
