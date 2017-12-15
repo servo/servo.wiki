@@ -3,7 +3,7 @@
 
 # Oxidation wiki page
 - any problems, changes required?
-- contact njn afterwards if you have comments later
+- contact njn if you have comments later
   
 # Work in progress
 - ttromey: debugging
