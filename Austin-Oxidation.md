@@ -13,7 +13,7 @@
   - Available in Rust 1.24?
 - mystor: XPCOM bindings, nsTArray bindings
   - underway
-- In Q1 a contractor will be adding distributed compilation to sccache
+- In Q1 2018 a contractor will be adding distributed compilation to sccache
 - jwatt: exploring using imglib from Piston
   - Requires full image data to be available before parsing? Would be a problem for Firefox
 - aturon: Looking at stabilizing SIMD
@@ -22,6 +22,7 @@
 - gps(?): Looking at how to handle minor edits of crates vendored into mozilla-central
 - Manish: investigating insufficient codegen unit use in large crates
 - Too many copies of things investigated by a consultant
+- njn: will evaluate perf of Rust vectors and hash tables against Gecko's in Q1 2018 (bug 1425770)
 
 # Prioritize significant blockers remaining
 (All meeting attendees were invited to extend an initial list of items, and then cast a vote for two items on the final list. Sub-bullet points capture additional discussion about each item.)
