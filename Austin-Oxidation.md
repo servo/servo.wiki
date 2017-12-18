@@ -88,7 +88,7 @@
 - We have instructors available to run courses and resources
 - We have lots of training budget that is rarely utilized
 - We have lots of early adoptors who know Rust. Need to address the people who haven't had time, or don't really want to.
-- Have an easy-to-find list of people who you can ask to review rust code alongside a module peer if they don't know it?
+- mystor: Have an easy-to-find list of people who you can ask to review rust code alongside a module peer if they don't know it?
   - "Rust peers"
 - Need to 'say it louder' - enable management to make training opportunities available.
   - dcamp during Firefox plenary: "if it makes sense to write something in Rust, a lack of an engineer who knows Rust shouldn't be an excuse" (approximate quotation)
