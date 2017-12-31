@@ -104,7 +104,7 @@ This page lists technical papers and other documents that relate to past and cur
   * IEEE members
   * IEEE Transactions on Parallel and Distributed Systems, March 2015
 
-* [Similarity-based web browser optimization](http://delivery.acm.org/10.1145/2570000/2567971/p575-wang.pdf?ip=169.234.217.188&id=2567971&acc=ACTIVE%20SERVICE&key=CA367851C7E3CE77%2EE385B6E260950907%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&CFID=804568850&CFTOKEN=79805568&__acm__=1466664056_0298e63e62dbf74a962413739f521a82)
+* [Similarity-based web browser optimization](https://dl.acm.org/citation.cfm?id=2567971)
   * Peking University
   * WWW 2014
 
