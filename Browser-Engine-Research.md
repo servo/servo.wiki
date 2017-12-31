@@ -145,6 +145,7 @@ This page lists technical papers and other documents that relate to past and cur
 * [Browsing web 3.0 in 3.0 watts](http://www.cs.berkeley.edu/~bodik/talks/multicore-workshop-April-2008.pdf)
   * ParLab, University of California, Berkeley
   * A presentation on parallelizing lexing and parsing  (slide 44 onward)
+  * *Document taken down*
 
 * [Parallel Webpage Layout](http://parlab.eecs.berkeley.edu/sites/all/parlab/files/playout.pdf)
   * ParLab, University of California, Berkeley
@@ -152,8 +153,10 @@ This page lists technical papers and other documents that relate to past and cur
 
 * [Measuring Browser Performance](http://download.microsoft.com/download/4/1/E/41E87D81-DA93-4FCF-A8C8-1C098F0B848C/Measuring%20Browser%20Performance.pdf)
   * Microsoft's white paper on benchmarking a browser's performance.
+  * *Document taken down*
 
 * [Chapter 2 of the ParLab-book](http://www.msr-waypoint.net/en-us/um/redmond/about/collaboration/Par-lab-book/Chapter-2.pdf)
   * Ras Bodik (ParLab, University of California, Berkeley)
+  * *Document taken down*
 
 * [Google's patent on MACHINE LEARNING METHOD TO IDENTIFY INDEPENDENT TASKS FOR PARALLEL LAYOUT IN WEB BROWSERS](https://docs.google.com/viewer?url=patentimages.storage.googleapis.com/pdfs/US8510237.pdf)
