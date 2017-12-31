@@ -78,7 +78,7 @@ This page lists technical papers and other documents that relate to past and cur
   * University of Texas, Austin
   * HPCA 2013
 
-* [A study of performance variations in the Mozilla Firefox web browser](http://delivery.acm.org/10.1145/2530000/2525402/p3-larres.pdf?ip=169.234.217.188&id=2525402&acc=PUBLIC&key=CA367851C7E3CE77%2EE385B6E260950907%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&CFID=804568850&CFTOKEN=79805568&__acm__=1466664534_ac8d7658ff673120270c10e7287b5e46)
+* [A study of performance variations in the Mozilla Firefox web browser](https://dl.acm.org/citation.cfm?id=2525402)
   * Victoria University of Wellington
   * ACSC 2013
 
