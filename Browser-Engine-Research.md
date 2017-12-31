@@ -116,7 +116,7 @@ This page lists technical papers and other documents that relate to past and cur
   * AGH University of Science and Technology + Jagiellonian University
   * ICSTCC 2013
 
-* [Smart Caching for Web Browsers](http://delivery.acm.org/10.1145/1780000/1772741/p491-zhang.pdf?ip=169.234.16.99&id=1772741&acc=ACTIVE%20SERVICE&key=CA367851C7E3CE77%2EE385B6E260950907%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&CFID=773108184&CFTOKEN=96473062&__acm__=1461092571_faf3749e491f2a63796ae5bf811efc79)
+* [Smart Caching for Web Browsers](https://dl.acm.org/citation.cfm?id=1772741)
   * University of Science and Technology Hefei, China + Microsoft Research Asia + Hong Kong University of Science and Technology
   * WWW 2010
 
