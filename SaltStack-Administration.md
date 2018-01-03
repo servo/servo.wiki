@@ -77,3 +77,5 @@ And do this to stop mds/mdworker from using another 100% of a cpu:
 ```console
 sudo launchctl unload -w /system/library/launchdaemons/com.apple.metadata.mds.plist 
 ```
+
+Delete any residual files which might be left in `/Users/administrator/Downloads`, as they're implicated in issues with `FileStatsAgent`. 
