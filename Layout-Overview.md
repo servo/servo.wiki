@@ -255,7 +255,7 @@ When blocks iterate over their children, they basically ignore absolute-/fixed-p
 
 During flow construction, each text node initially generates an **unscanned text fragment**. This fragment just contains the raw text content of the node. When a sequence of unscanned text fragments are ready to be added to an inline flow, they are first converted into *scanned text fragments* by [TextRunScanner].
 
-The text scanner turns a sequence of unscanned text fragments and generates a sequence of text runs. A text run is a contiguous string of characters that will all be rendered with the same shaping options (font, script, direction, color...). Several fragments might be combined into one text run if their styles are the same, or a single fragment might be split into multiple text runs if it has substrings with different Unicode scripts or directions.
+The text scanner takes a sequence of unscanned text fragments and generates a sequence of text runs. A text run is a contiguous string of characters that will all be rendered with the same shaping options (font, script, direction, color...). Several fragments might be combined into one text run if their styles are the same, or a single fragment might be split into multiple text runs if it has substrings with different Unicode scripts or directions.
 
 Each text run then generates one or more scanned text fragments. The scanned fragments replace the unscanned fragments in the parent flow. Later, changes to line breaking or text selection might cause these scanned fragments to be split further, or merged with adjacent fragments. Each scanned text fragment has a reference-counted pointer to its text run, and a range of byte offsets within that text run.
 
