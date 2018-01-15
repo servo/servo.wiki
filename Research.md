@@ -6,6 +6,8 @@ This page is intended to capture some of the open problems currently under inves
 
 We propose taking advantage of the parallel hardware available to us today and the increasing number to be available tomorrow, particularly on mobile processors. But, how much of a performance win can we expect to get?
 
+[2016 paper](https://github.com/rzambre/research-docs/blob/master/papers/hipc-16-paper.pdf)
+
 ### What is the page perf breakdown today for top sites?
 
 We'd like to break down top sites. e.g., ala [HOTPAR 12](http://www.cs.illinois.edu/homes/mai4/pubs/adrenaline-hotpar12-paper.pdf), into Javascript, Networking, Windowing/Painting, Parsing, Render, Layout, CSS, and other. This information will allow us to determine which areas of an already-optimized browser still take enough time to be worth attempting to parallelize.
@@ -21,6 +23,8 @@ The general idea is that for any sequential computation, there is a longest chai
 *Under investigation by a groups at the University of California, Irvine and the University of Chicago*
 
 Lots of research has already been done on reducing power consumption in browsers, particularly in the mobile space. The pre-fetch tricks for network access are widespread, and at this point power is split evenly [display, CPU, radio](http://users.eecs.northwestern.edu/~msw978/resources/jsslow.pdf). How can we reduce CPU further?
+
+[2015 writeup](https://blog.servo.org/2015/09/11/timing-energy/)
 
 ### How does the power consumption of multiple cores at low freq. compare to one core full-blast? Mobile vs. desktop?
 
@@ -46,7 +50,7 @@ We have Rust in place for many of our memory safety-related issues, particularly
 
 Concurrent programming separates programs into threads of sequential execution that communicate. While this can decouple blocking interactions and improve responsiveness, it can also lead to difficult to understand deadlocks, starvation, and message ordering problems that affect internal state. Here, we are investigating various forms of Session Types to determine alternative approaches.
 
-
+[2015 paper](http://munksgaard.me/papers/laumann-munksgaard-larsen.pdf)
 
 
 # Interesting papers
