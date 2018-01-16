@@ -69,7 +69,12 @@ Now, as well as serving URL-rewritten content on `localhost`, the wayback server
 
 * Any https content is served using a certificate signed with a key stored in `proxy-certs/pywb-ca.pem`. This certificate must be added as a root certificate for Servo.
 
-The command to run Servo is thus:
+To run Servo with proxychains, first create a `proxychains.conf` file:
+```
+[ProxyList]
+http 127.0.0.1 8080
+```
+then run:
 ```
 proxychains ./mach run -r --certificate-path proxy-certs/pywb-ca.pem https://nytimes.com/
 ```
