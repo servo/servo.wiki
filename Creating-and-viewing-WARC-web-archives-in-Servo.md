@@ -83,3 +83,11 @@ This will view the archived content without any URL rewriting.
 Unfortunately, there is a gotcha: there are two ways content can be proxied via http: using CONNECT or using GET, and proxychains uses CONNECT but pywb only supports GET. Fortunately, for https content, there is just CONNECT, so this technique works for https content (which these days is most of the web).
 
 At some point, Servo may get native support for HTTP proxies, at which point this should become a non-issue, but for now we're stuck only being able to test https content.
+
+#  Recording a web archive as an http proxy
+
+To record an archive while running as an http proxy:
+```
+wayback --proxy archives --live --proxy-record --autoindex
+```
+then run Servo with an http proxy as before.
