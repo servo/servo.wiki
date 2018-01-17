@@ -20,3 +20,7 @@ The majority of the implementation of Servo's supported DOM APIs and JavaScript 
 * Practice splitting one crate into two. Become familiar with using [traits](https://doc.rust-lang.org/book/second-edition/ch10-00-generics.html) to [separate](https://github.com/servo/servo/commit/4b7cb2080e37a8992eb95824753829a36810522f) the declaration of a data structure from the implementation of methods. [Another example.](https://github.com/servo/servo/commit/092507d23cfae6e249a7630190fa7e64b92603e4#diff-c1a4ec4b8617b9ab25a71ada66187521)
 * Become familiar with the usage of [associated types](https://doc.rust-lang.org/book/first-edition/associated-types.html) in traits, which are important for one of the proposed [solutions](https://github.com/servo/servo/issues/1799#issuecomment-266171637).
 * Read some of the generated code that is created by CodegenRust.py in `target/debug/build/script-[hash]/out/Bindings/` and `target/debug/build/script-[hash]/out/Bindings/*.rs` to better understand the kind of dependencies that currently exist in the generated code.
+
+## Important note
+
+[The github issue](https://github.com/servo/servo/issues/1799) contains a lot of speculation and ideas that have never been attempted at this scale. It is entirely possible that during this project we will end up encountering a problem that cannot be solved! This is still a valuable result, and will not count as a failure of the project or the student. If this ends up happening, we will discuss what to do instead for the remaining time in GSoC so the time is still spent productively.
