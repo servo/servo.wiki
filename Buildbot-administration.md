@@ -145,3 +145,7 @@ root@servo-master1:~# salt '[builders]' cmd.run 'find /home/servo/buildbot/slave
 ```
 
 where `[builders]` is a pattern that will match the affected builders (eg. `servo-mac*`, or `servo-linux1`)
+
+# Dealing with excessively long buildbot jobs
+
+In the event that buildbot reports job times that wildly exceed historical job lengths, and the jobs themselves report elapsed times that do not agree with buildbot's times, kill the buildbot process on the affected builder and re-run the command to restart buildbot.
