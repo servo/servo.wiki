@@ -1,4 +1,4 @@
-Contact: [Emilio Cobos Álvarez](emilio@mozilla.com)
+Contact: [Emilio Cobos Álvarez](mailto:emilio@mozilla.com)
 
 The style system generates a set of Structs as the output of the styling process.
 
