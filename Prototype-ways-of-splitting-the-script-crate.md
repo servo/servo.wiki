@@ -15,6 +15,7 @@ The majority of the implementation of Servo's supported DOM APIs and JavaScript 
 
 (Feel free to ask questions in #servo on [irc.mozilla.org](https://wiki.mozilla.org/IRC), or our [mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo)!)
 
+* Try to split our [sample project](https://github.com/jdm/gsoc2018-challenge) to experiment with the techniques you will need to use for this project. Push a branch to github with your changes and include a link with your GSoC application.
 * Learn about the complex dependencies that exist between the code in `components/script/dom` and other pieces in `components/script/`.
 * Learn about the [relationship](https://doc.servo.org/script/dom/index.html#adding-a-new-dom-interface) between the IDL interfaces in `components/script/dom/webidls/` and the Rust implementations in `components/script/dom/`.
 * Practice splitting one crate into two. Become familiar with using [traits](https://doc.rust-lang.org/book/second-edition/ch10-00-generics.html) to [separate](https://github.com/servo/servo/commit/4b7cb2080e37a8992eb95824753829a36810522f) the declaration of a data structure from the implementation of methods. [Another example.](https://github.com/servo/servo/commit/092507d23cfae6e249a7630190fa7e64b92603e4#diff-c1a4ec4b8617b9ab25a71ada66187521)
