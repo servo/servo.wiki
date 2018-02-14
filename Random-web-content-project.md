@@ -2,7 +2,7 @@
 
 **Background information**: Servo is implementing a rendering engine for web content from scratch. We often rely on existing web browsers like Firefox and Chrome to help us determine if Servo is rendering web content correctly. This goal of this project is to create a tool that can randomly generate valid HTML pages, then automatically load them in both Firefox and Servo using the [WebDriver protocol](https://w3c.github.io/webdriver/webdriver-spec.html) and report if both engines render the content identically.
 
-**Tracking issue**: https://github.com/servo/servo/issues/14627 (please ask questions here)
+**Tracking issue**: https://github.com/servo/servo/issues/20052 (please ask questions in that issue)
 
 **Initial steps**:
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe to it first!) introducing your group and asking any necessary questions 
