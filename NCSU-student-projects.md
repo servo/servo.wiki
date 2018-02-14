@@ -7,7 +7,7 @@ For Servo-specific questions (where code is located; system architecture; questi
 #### Rust
 * [Produce HTTP archive files](HTTP-archive-support-project) based on Servo's network behaviour
 * Implement the [OffscreenCanvas](Offscreen-canvas-project) API
-* Implement the [Microdata](Microdata-project) API
+* [Simplify](Canvas-rendering-project) the 2d canvas rendering implementation
 
 #### Non-Rust
-* Implement [mutation testing](Mutation-testing-project)
+* Implement a [web page fuzzer](Random-web-content-project) to automatically find rendering mismatches
