@@ -6,6 +6,8 @@ Servo can make use of web archives for repeatable performance testing against re
 
 This note describes how to record and replay web archives, using Servo as the web engine.
 
+This is used by the [Servo WARC tests](https://github.com/servo/servo-warc-tests) to produce a [dashboard](https://servo.org/dashboards/) of Servo performance on archived web content.
+
 # Installing
 
 The [pywb](https://github.com/ikreymer/pywb) tools support recording and playback of web archives. They can be run using Python 2 or 3, and can be installed using `pip` (inside a virtualenv if preferred):
