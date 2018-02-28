@@ -8,7 +8,7 @@ First, we need the Android SDK and NDK and associated development tools:
 
 To install the NDK and SDK, refer to the guidelines on the website. When you install the SDK, run the UI tool at `tools/android` (on Mac, this would be under /Users/\<username\>/Library/Android/sdk) and update the SDK in order to install a full set of Android libraries. You may use the Android-18 platform. From the commandline, you may also do:
 ```sh
-tools/android update sdk --no-ui --all --filter platform-tools,android-18,build-tools-23.0.3
+tools/bin/sdkmanager platform-tools "platforms;android-18" "build-tools;23.0.3"
 ```
 
 The NDK must be version 12 or 12b. Versions before and after change the layout of the NDK and add or remove files.
@@ -27,7 +27,7 @@ sudo apt-get install curl ia32-libs ant
 
 If you're on Ubuntu, you may need to do:
 ```
-sudo apt-get install curl libc6:i386 ant lib32z1 openjdk-7-jdk
+sudo apt-get install curl libc6:i386 ant lib32z1 openjdk-8-jre-headless
 ```
 
 If you're on OSX, install these packages:
