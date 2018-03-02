@@ -30,6 +30,8 @@ If you're on Ubuntu, you may need to do:
 sudo apt-get install curl libc6:i386 ant lib32z1 openjdk-8-jdk
 ```
 
+You might have to install [cmake 3.5.2](https://cmake.org/files/v3.5/) if you run into Angle compilation errros (see [this issue](https://github.com/servo/servo/issues/20157#issuecomment-369827110)).
+
 If you're on OSX, install these packages:
 ```
 brew install nspr ant
