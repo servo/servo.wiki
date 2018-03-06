@@ -26,7 +26,7 @@ Give `write` access to the `Robots` team. Give `admin` access to the `Admin-perm
     webhooks: http://build.servo.org:54856/travis
   ```
 
-5. Run `salt servo-master state.highstate` on the buildbot master. **Wait for any pending builds to finish.**
+5. **Wait for any pending builds to finish.** Then run `salt servo-master state.highstate` on the buildbot master.
 
 6. Synchronize Homu. The new repo should appear at http://build.servo.org/homu/ now. Click it and then hit synchronize. It will trigger homu to grab data for existing PRs (otherwise it will only see new ones).
 
