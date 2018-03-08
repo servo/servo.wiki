@@ -39,7 +39,7 @@ Work items are grouped by area. Items where we have some historical data from te
 
 * video - Large
 * animated images - Small
-* <audio> - small
+* `<audio>` - small
 * webrtc - XLarge
 * mse - XLarge
 * eme - XLarge
