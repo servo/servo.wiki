@@ -16,4 +16,4 @@ This includes moving a structure that transitively contains an inline `Heap<T>` 
 
 * store `Box<Heap<T>>`
 * box the struct that contains the `Heap<T>`
-* pin the struct that contain the `Heap<T>` in some fashion so it cannot be moved
+* pin the struct that contains the `Heap<T>` so it cannot be moved
