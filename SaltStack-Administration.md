@@ -8,24 +8,30 @@ and include a link to the official Salt documentation as well. This wiki page li
 ## Adding Minions
 
 See the main docs for Linux and Windows; OS X instructions are listed here until cleaned up.
+
 ### OSX
 
 I use Vinagre to VNC from Ubuntu into freshly paved macs for these setup steps. The initial username is Administrator and the password is noted in the Macstadium support ticket.
 
-Install latest Xcode and commandline tools from the Appstore, then verify the license:
+- [ ] Get password from ticket
+
+- [ ] Install latest or compatible Xcode and commandline tools from the Appstore
+  If the app store version of xcode is incompatible with the OSX version: 
+  - [ ]  Look up what version of xcode is required for the OSX version
+  - [ ]  Download that version from developer.apple.com/download/more (use search box)
+  - [ ] When download is complete, double click the .dmg in downloads and follow the drag-and-drop instructions to install
+  - [ ] If there's a gray :no_entry_sign: on the xcode icon, OS updates are required to run it. Click applications, click the updates tab, and let it reboot and install updates. 
+  - [ ]  Run `xcodebuild --install` when connected via VNC viewer. The installation command creates pop-ups which must be clicked to successfully install xcode.
+
+
+- [ ] Verify the license: 
+
 ```console
 sudo xcodebuild -license
 ```
-If the app store version of xcode is incompatible with the OSX version: 
-
-* Look up what version of xcode is required for the OSX version
-* Download that version from developer.apple.com/download/more (use search box)
-* When download is complete, double click the .dmg in downloads and follow the drag-and-drop instructions to install
-* If there's a gray :no_entry_sign: on the xcode icon, OS updates are required to run it. Click applications, click the updates tab, and let it reboot and install updates. 
-* Run `xcodebuild --install` when connected via VNC viewer. The installation command creates pop-ups which must be clicked to successfully install xcode.
 
 
-Install brew and git and pip:
+- [ ] Install brew and git and pip:
 ```console
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew analytics off
@@ -35,13 +41,13 @@ source ~/.bash_profile
 sudo easy_install -s /usr/bin pip
 ```
 
-Download salt files:
+- [ ] Download salt files:
 ```console
 curl https://raw.githubusercontent.com/servo/saltfs/master/.travis/install_salt.sh | sh -s osx
 curl -O https://raw.githubusercontent.com/saltstack/salt/develop/pkg/darwin/com.saltstack.salt.minion.plist
 ```
 
-Add the following to the `com.saltstack.salt.minion.plist` file just after the Label section:
+- [ ] Add the following to the `com.saltstack.salt.minion.plist` file just after the Label section:
 ```
      <key>EnvironmentVariables</key>
     <dict>
@@ -62,20 +68,20 @@ printf 'id: servo-mac10' | sudo tee /etc/salt/minion # replace servo-linux10 wit
 sudo launchctl load -w /Library/LaunchDaemons/com.saltstack.salt.minion.plist
 ```
 
-Set screen resolution to 1280x960 or else reftests will fail randomly
+- [ ] Set screen resolution to 1280x960 or else reftests will fail randomly
 
-Create a standard user named 'Tom Servo', account name servo, give him a password, and log in. 
+- [ ] Create a standard user named 'Tom Servo', account name servo, give him a password, and log in. 
 
-Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
+  - [ ] Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
 
-Do the following to stop coreaudiod from using 100% of a cpu:
+- [ ] Do the following to stop coreaudiod from using 100% of a cpu:
 ```console
 sudo launchctl load -w /system/library/launchdaemons/com.apple.blued.plist
 ```
 
-And do this to stop mds/mdworker from using another 100% of a cpu:
+- [ ] And do this to stop mds/mdworker from using another 100% of a cpu:
 ```console
 sudo launchctl unload -w /system/library/launchdaemons/com.apple.metadata.mds.plist 
 ```
 
-Delete any residual files which might be left in `/Users/administrator/Downloads`, as they're implicated in issues with `FileStatsAgent`. 
+- [ ] Delete any residual files which might be left in `/Users/administrator/Downloads`, as they're implicated in issues with `FileStatsAgent`. 
