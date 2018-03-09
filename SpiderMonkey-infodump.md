@@ -7,3 +7,13 @@ Some JS objects (objects, strings, ids, etc.) are allocated in the nursery. Barr
 - SM value: `*mut JSObject`, `jsid`, `*mut JSString`
 - `Rooted<T>`: stack root for an SM value; the value will be considered rooted for the duration of the container's lifetime
 - `Heap<T>`: heap pointer to SM value; the value will not be GCed _iff_ the container is traced by a trace hook that executes during a GC. It does not root the value merely by existing.
+
+## Dangerous stuff
+
+### `Heap<T>` values must not be moved after being initialized to a non-default value
+
+This includes moving a structure that transitively contains an inline `Heap<T>` (eg. a struct containing a struct that contains a `Heap<T>`). Doing so will invalidate the pointers that were stored in SM's innards during barrier operations for that `Heap<T>` value, which will lead to dangling pointers if the contents of the `Heap<T>` are GCed. To avoid this problem, either:
+
+* store `Box<Heap<T>>`
+* box the struct that contains the `Heap<T>`
+* pin the struct that contain the `Heap<T>` in some fashion so it cannot be moved
