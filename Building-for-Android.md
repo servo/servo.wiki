@@ -93,10 +93,9 @@ If you want reasonable stack backtraces, you should add the flags `-fno-omit-fra
 
 To set up the emulator, use the `android` tool installed with the SDK. Create a default Nexus7 device with an SDCard of size greater than 100MB. After creating it, open the file ~/.android/avd/nexus7.avd/config.ini and change the `hw.dPad` and `hw.mainKeys` configuration files to `yes`.
 
-Installation - note that we install using -s to install to the SDCard, as there is insufficient space in default device images on the main disk:
+Installation:
 ```
-cd target/arm-linux-androideabi/debug
-adb install -s servo.apk
+./mach install --android --release
 ```
 
 Running:
@@ -126,10 +125,9 @@ adb logcat
 First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in servo/support/android/apk/app/src/main/AndroidManifest.xml.
 
 ```
-cd target/arm-linux-androideabi/debug
 ~/android-ndk-r9c/ndk-gdb \
     --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb \
-    --project=support/android/apk/
+    --project=servo/support/android/apk/app/src/main/
     --launch=com.mozilla.servo.MainActivity \
     --verbose
 ```
