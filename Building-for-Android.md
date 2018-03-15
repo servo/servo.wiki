@@ -3,7 +3,7 @@
 
 First, we need the Android SDK and NDK and associated development tools:
 
-- The Android NDK can be downloaded from http://developer.android.com/ndk/downloads/index.html
+- The Android NDK can be downloaded from https://developer.android.com/ndk/downloads/older_releases.html#ndk-12b-downloads
 - The Android SDK can be downloaded from http://developer.android.com/sdk/index.html
 
 To install the NDK and SDK, refer to the guidelines on the website. When you install the SDK, run the UI tool at `tools/android` (on Mac, this would be under /Users/\<username\>/Library/Android/sdk) and update the SDK in order to install a full set of Android libraries. You may use the Android-18 platform. From the commandline, you may also do:
