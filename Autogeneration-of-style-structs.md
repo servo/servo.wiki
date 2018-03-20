@@ -12,6 +12,8 @@ To prototype it, a good idea would be to start with a struct that is small and t
 
 It may be interesting to finally ditch the mako.rs file and use a `toml` manifest that can be read by multiple programs. But the specifics can be discussed further :).
 
+For ease of discussion, and to make hacking on the problem easier, a simplified version of it that doesn't require a Firefox build can be found in [emilio/structs-playground](https://github.com/emilio/structs-playground).
+
 Feel free to ask questions either:
 
  * #servo on [irc.mozilla.org](https://wiki.mozilla.org/IRC), you can ping `emilio`.
