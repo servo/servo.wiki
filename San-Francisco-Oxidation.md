@@ -33,7 +33,7 @@
 - ttromey: debugging
   - rust plugin for lldb, should basically work
   - unblocks further improvements
-  - why lldb? tom already did the work for gdb
+  - bz: why lldb? tom: I already did the work for gdb!
 - nika: XPCOM stuff
   - xpcom bindings to Rust now available
   - nobody using them! even though people requested them
