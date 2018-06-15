@@ -5,7 +5,7 @@
 - Notes from the previous meeting: https://github.com/servo/servo/wiki/Austin-Oxidation
 - Etherpad used for this meeting: https://public.etherpad-mozilla.org/p/oxi
 - Chair: ted
-- Minutes: njn (but please feel free to add notes yourself to this etherpad)
+- Minutes: njn (plus attendees)
 
 # Basic goals of this meeting:
 - Status of ongoing work
