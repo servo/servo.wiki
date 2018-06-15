@@ -63,7 +63,7 @@
 - qdot: Rust system/hardware DOM API work
   - Nice boundary at IPDL level; not hitting much XPCOM
   - writing system level hardware code in Rust
-  - goal is reduce threading errors; emulating hardware never does a great job
+  - goal is reduce threading errors; emulating hardware never does a great job of this
 - xidorn: Rust unit test for Android builds: https://bugzilla.mozilla.org/show_bug.cgi?id=1466580
   - stylo has a bunch of unit tests for testing bindgen
   - doesn't work for android
