@@ -17,12 +17,12 @@
 
 If you're linking to 'multipage', don't include the page in the URL since the page is not stable. e.g.:
 
-* WHATWG
- * `https://html.spec.whatwg.org/multipage/#root-element` instead of
- * `https://html.spec.whatwg.org/multipage/infrastructure.html#root-element`
-* W3C
- * `https://www.w3.org/html/wg/drafts/html/master/#introduction-16` instead of
- * `https://www.w3.org/html/wg/drafts/html/master/rendering.html#introduction-16`
+- WHATWG
+  - `https://html.spec.whatwg.org/multipage/#root-element` **instead of**
+  - `https://html.spec.whatwg.org/multipage/infrastructure.html#root-element`
+- W3C
+  - `https://www.w3.org/html/wg/drafts/html/master/#introduction-16` **instead of**
+  - `https://www.w3.org/html/wg/drafts/html/master/rendering.html#introduction-16`
 
 # Spec links
 
