@@ -141,6 +141,10 @@ If you are not able to get past the "Application Servo (process com.mozilla.serv
 
 The ndk-gdb debugger may complain about `... function not defined` when you try to set breakpoints. Just answer `y` when it asks you to set breakpoints on future library loads. You will be able to catch your breakpoints during execution.
 
+## x86 build
+
+To build a x86 version, follow the above instructions, but replace `--android` with `--target=i686-linux-android`. The x86 emulator will need to support GLES v3 (use AVS from Android Studio v3+).
+
 ## PandaBoard
 
 If you are using a PandaBoard, Servo is known to run on Android with the instructions above using the following build of Android for PandaBoard:
