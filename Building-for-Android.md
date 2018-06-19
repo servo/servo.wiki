@@ -145,6 +145,14 @@ The ndk-gdb debugger may complain about `... function not defined` when you try 
 
 To build a x86 version, follow the above instructions, but replace `--android` with `--target=i686-linux-android`. The x86 emulator will need to support GLES v3 (use AVS from Android Studio v3+).
 
+## WebVR support
+
+- Enable WebVR preference: "dom.webvr.enabled": true
+- ./mach build --release --android --features googlevr
+- ./mach package --release --android --flavor googlevr
+- ./mach install --release --android
+- ./mach run --android https://threejs.org/examples/webvr_rollercoaster.html (warning: the first run loads the default url sometimes after a clean APK install)
+
 ## PandaBoard
 
 If you are using a PandaBoard, Servo is known to run on Android with the instructions above using the following build of Android for PandaBoard:
