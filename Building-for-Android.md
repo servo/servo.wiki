@@ -132,6 +132,12 @@ If you have enabled the `RUST_LOG` environment variable in main.rs, we will redi
 adb logcat
 ```
 
+## Getting meaningful symbols out of crash reports
+
+
+Copy the logcat output that includes the crash information and unresolved symbols to a temporary `log` file.
+Run `ndk-stack -sym target/armv7-linux-androideabi/debug/apk/jniLibs/armeabi-v7a/ -dump log`. It might be necessary to pass `target/armv7-linux-androideabi/debug/apk/obj/local/armeabi-v7a/lib/` for the sym directory instead; one of them will cause usable symbols to appear in stdout. The `ndk-stack` tool is found in the NDK root directory.
+
 ## Debugging on-device
 
 First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in servo/support/android/apk/app/src/main/AndroidManifest.xml.
