@@ -38,7 +38,7 @@ brew analytics off
 brew install git
 echo export PATH='/usr/local/bin:$PATH' >> ~/.bash_profile
 source ~/.bash_profile
-sudo easy_install -s /usr/bin pip
+brew install python@2
 ```
 
 - [ ] Download salt files:
