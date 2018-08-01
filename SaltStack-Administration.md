@@ -18,10 +18,10 @@ I use Vinagre to VNC from Ubuntu into freshly paved macs for these setup steps. 
 - [ ] Install latest or compatible Xcode and commandline tools from the Appstore
   If the app store version of xcode is incompatible with the OSX version: 
   - [ ]  Look up what version of xcode is required for the OSX version
-  - [ ]  Download that version from developer.apple.com/download/more (use search box)
+  - [ ]  Download that version from https://developer.apple.com/download/more (use search box)
   - [ ] When download is complete, double click the .dmg in downloads and follow the drag-and-drop instructions to install
   - [ ] If there's a gray :no_entry_sign: on the xcode icon, OS updates are required to run it. Click applications, click the updates tab, and let it reboot and install updates. 
-  - [ ]  Run `xcodebuild --install` when connected via VNC viewer. The installation command creates pop-ups which must be clicked to successfully install xcode.
+  - [ ]  Run `sudo xcode-select --install` when connected via VNC viewer. The installation command creates pop-ups which must be clicked to successfully install xcode.
 
 
 - [ ] Verify the license: 
