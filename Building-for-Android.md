@@ -136,7 +136,7 @@ adb logcat
 
 
 Copy the logcat output that includes the crash information and unresolved symbols to a temporary `log` file.
-Run `ndk-stack -sym target/armv7-linux-androideabi/debug/apk/jniLibs/armeabi-v7a/ -dump log`. It might be necessary to pass `target/armv7-linux-androideabi/debug/apk/obj/local/armeabi-v7a/lib/` for the sym directory instead; one of them will cause usable symbols to appear in stdout. The `ndk-stack` tool is found in the NDK root directory.
+Run `ndk-stack -sym target/armv7-linux-androideabi/debug/apk/obj/local/armeabi-v7a/lib/ -dump log`. This should resolve any symbols from libsimpleservo.so that appear in the output. The `ndk-stack` tool is found in the NDK root directory.
 
 ## Debugging on-device
 
