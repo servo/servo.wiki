@@ -2,6 +2,10 @@
 
 We use SaltStack to configure our build master and the slaves. The sources are at: https://github.com/servo/saltfs/ . See the [in-tree docs](https://github.com/servo/saltfs/blob/master/docs/salt.md) and the [[SaltStack Administration]] page for more information.
 
+## Services hidden behind nginx
+
+Logs can be found for services like intermittent-tracker and intermittent-failure-tracker in /var/log/upstart. These services can be controlled via `initctl restart [servicename]`, while nginx is controlled with `service nginx restart`.
+
 
 ## Homu (previously Bors)
 
