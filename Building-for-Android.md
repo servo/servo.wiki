@@ -188,3 +188,19 @@ default resource path : /sdcard/servo (in android)
 default font configuration : /sdcard/servo/.fcconfig (in android)
 default fallback font : Roboto
 ```
+
+## Working on the user interface without building Servo
+
+We provide nightly builds of a servo library for android, so it's not necessary to do a full build to work on the user interface.
+
+- Download the latest AAR: https://download.servo.org/nightly/android/servo-latest.aar (this is an armv7 build)
+- In your local copy of Servo, create a file `support/android/apk/user.properties` and specify the path to the AAR you just downloaded: `servoViewLocal=/tmp/servo-latest.aar`
+- open `support/android/apk` with Android Studio
+- *important*: in the project list, you should see 2 projects: `servoapp` and `servoview-local`. If you see `servoapp` and `servoview` that means Android Studio didn't correctly read the settings. Re-sync gradle or restart Android Studio
+- select the build variant `mainArmv7Debug` or `mainArmv7Release`
+- plug your phone
+- press the Play button
+
+Alternatively, you can generate the APK with the command line: `./gradlew :servoapp:assembleMainArmv7Release`
+
+The relevant files to tweak the UI are: MainActivity.java and activity_main.xml
