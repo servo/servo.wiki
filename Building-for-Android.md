@@ -201,6 +201,16 @@ We provide nightly builds of a servo library for android, so it's not necessary 
 - plug your phone
 - press the Play button
 
-Alternatively, you can generate the APK with the command line: `./gradlew :servoapp:assembleMainArmv7Release`
+Alternatively, you can generate the APK with the command line:
+
+```sh
+wget https://download.servo.org/nightly/android/servo-latest.aar -O /tmp/servo-latest.aar
+cd SERVO_REPO/support/android/apk
+echo 'servoViewLocal=/tmp/servo-latest.aar' > user.properties
+./gradlew clean
+./gradlew :servoapp:assembleMainArmv7Release
+cd ../../..
+adb install -r target/armv7-linux-androideabi/release/servoapp.apk
+```
 
 The relevant files to tweak the UI are: MainActivity.java and activity_main.xml
