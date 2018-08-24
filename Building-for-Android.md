@@ -13,14 +13,12 @@ After that, in some sub-commands the `--android` flag is short for `--target arm
 ```sh
 # Replace "--release" with "--dev" to create an unoptimized debug build.
 ./mach build --release --android
-./mach package --release --android
 ```
 
 For running in an emulator however, you’ll likely want to build for Android x86 instead:
 
 ```sh
 ./mach build --release --target i686-linux-android
-./mach package --release --target i686-linux-android
 ```
 
 ## Set up toolchain manually
