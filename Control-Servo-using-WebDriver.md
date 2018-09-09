@@ -1,7 +1,7 @@
 First, run an instance of Servo with the webdriver server enabled on a particular port (and optionally a particular resolution):
 
 ```
-$ ./mach run --webdriver 7002 --resolution 400x300
+$ ./mach run --webdriver=7002 --resolution=400x300
 ```
 
 From another terminal window, use curl or wget to interact with the webdriver web server inside of Servo (requires that the [jq](https://stedolan.github.io/jq/) utility is installed):
