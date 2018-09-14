@@ -10,3 +10,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * Implement missing webdriver commands (get basic CI working first)
 * Something for devtools?
 * Something for android? (keyboard support?)
+* streaming webassembly?
