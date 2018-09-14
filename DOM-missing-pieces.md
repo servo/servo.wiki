@@ -19,6 +19,7 @@ Major features:
 * Random HTML elements
 * SVG
 * MathML
+* Streaming WebAssembly
 * webperf?
 * Security features from webappsec?
 
