@@ -1,25 +1,24 @@
 Major features:
 * Document unload
 * Cross-origin tainting
-* MessageChannel/MessagePort
+* MessageChannel/MessagePort (https://github.com/servo/servo/pull/16622)
 * Remaining 2d canvas APIs
-* `<select>`
+* `<select>` (https://github.com/servo/servo/issues/3551)
 * Sequential focus navigation
-* IndexedDB
-* Transferable objects
-* CSP
-* iframe sandbox
-* iframe srcdoc
+* IndexedDB (https://github.com/servo/servo/issues/6963)
+* OffscreenCanvas (https://github.com/servo/servo/issues/14627)
+* Transferable objects (https://github.com/servo/servo/issues/16095)
+* CSP (https://github.com/servo/servo/issues/4577)
+* iframe sandbox 
+* iframe srcdoc (https://github.com/servo/servo/issues/4767)
 * ReadableStream (https://github.com/servo/servo/issues/21482)
-* Cross-origin wrappers
-* https://github.com/annevk/html-cross-origin-objects
-* Cache
-* Selection
+* Cross-origin wrappers (https://github.com/annevk/html-cross-origin-objects)
+* Cache (https://w3c.github.io/ServiceWorker/#cache)
+* Selection (https://github.com/servo/servo/issues/7492)
 * <script type=module> (https://bugzilla.mozilla.org/show_bug.cgi?id=1240072)
-* Random HTML elements
-* SVG
-* MathML
-* Streaming WebAssembly
+* SVG (https://github.com/servo/servo/issues/12973)
+* MathML (https://github.com/servo/servo/issues/2165)
+* Streaming WebAssembly (https://github.com/servo/servo/issues/21476)
 * webperf?
 * Security features from webappsec?
 
