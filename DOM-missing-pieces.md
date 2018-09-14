@@ -4,7 +4,7 @@ Major features:
 * MessageChannel/MessagePort (https://github.com/servo/servo/pull/16622)
 * Remaining 2d canvas APIs
 * `<select>` (https://github.com/servo/servo/issues/3551)
-* Sequential focus navigation
+* Sequential focus navigation (https://github.com/servo/servo/issues/3982)
 * IndexedDB (https://github.com/servo/servo/issues/6963)
 * OffscreenCanvas (https://github.com/servo/servo/issues/14627)
 * Transferable objects (https://github.com/servo/servo/issues/16095)
