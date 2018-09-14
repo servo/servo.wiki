@@ -13,4 +13,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * streaming webassembly (https://github.com/servo/servo/issues/21476)
 * character encoding (https://github.com/servo/servo/issues/6414)
 * support cloning more objects besides blob (file, arraybuffer, filelist) (https://github.com/servo/servo/issues/21715)
-* webaudio nodes (StereoPanner > oscillator modes > IIR & DynamicsCompressor)
+* webaudio nodes (StereoPanner > oscillator modes > IIR & DynamicsCompressor, maybe WaveShaperNode?)
