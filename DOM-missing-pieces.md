@@ -3,13 +3,14 @@ Major features:
 * Cross-origin tainting
 * MessageChannel/MessagePort
 * Remaining 2d canvas APIs
-* <select>
+* `<select>`
 * Sequential focus navigation
 * IndexedDB
 * Transferable objects
 * CSP
 * iframe sandbox
 * iframe srcdoc
+* ReadableStream
 * Cross-origin wrappers
 * https://github.com/annevk/html-cross-origin-objects
 * Cache
