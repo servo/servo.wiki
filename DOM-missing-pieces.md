@@ -14,8 +14,7 @@ Major features:
 * https://github.com/annevk/html-cross-origin-objects
 * Cache
 * Selection
-* <script type=module>
-* https://bugzilla.mozilla.org/show_bug.cgi?id=1240072
+* <script type=module> (https://bugzilla.mozilla.org/show_bug.cgi?id=1240072)
 * Random HTML elements
 * SVG
 * MathML
