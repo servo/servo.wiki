@@ -10,7 +10,7 @@ Major features:
 * CSP
 * iframe sandbox
 * iframe srcdoc
-* ReadableStream
+* ReadableStream (https://github.com/servo/servo/issues/21482)
 * Cross-origin wrappers
 * https://github.com/annevk/html-cross-origin-objects
 * Cache
