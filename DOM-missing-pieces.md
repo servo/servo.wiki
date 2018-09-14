@@ -1,16 +1,8 @@
 Major features:
-* Navigation
-* Session history
 * Document unload
 * Cross-origin tainting
 * MessageChannel/MessagePort
-* Safe typed arrays
-* HTMLMediaElement
-* Image loading model
-* Responsive images
 * Remaining 2d canvas APIs
-* Remaining 3d WebGL APIs
-* WebAudio
 * <select>
 * Sequential focus navigation
 * IndexedDB
