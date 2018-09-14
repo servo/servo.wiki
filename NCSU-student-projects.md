@@ -10,5 +10,6 @@ For Servo-specific questions (where code is located; system architecture; questi
 * Implement missing webdriver commands (get basic CI working first)
 * Something for devtools?
 * Something for android? (keyboard support?)
-* streaming webassembly? (https://github.com/servo/servo/issues/21476)
-* character encoding? (https://github.com/servo/servo/issues/6414)
+* streaming webassembly (https://github.com/servo/servo/issues/21476)
+* character encoding (https://github.com/servo/servo/issues/6414)
+* support cloning more objects besides blob (file, arraybuffer, filelist) (https://github.com/servo/servo/issues/21715)
