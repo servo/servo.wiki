@@ -19,6 +19,11 @@ Major features:
 * SVG (https://github.com/servo/servo/issues/12973)
 * MathML (https://github.com/servo/servo/issues/2165)
 * Streaming WebAssembly (https://github.com/servo/servo/issues/21476)
+* window getter (https://github.com/servo/servo/pull/19904)
+* form getter (https://github.com/servo/servo/issues/16479)
+* SharedWorker (https://github.com/servo/servo/issues/7458)
+* ServiceWorker (https://github.com/servo/servo/issues/11091)
+* document encoding (https://github.com/servo/servo/issues/6414)
 * webperf?
 * Security features from webappsec?
 
