@@ -24,6 +24,7 @@ Major features:
 * SharedWorker (https://github.com/servo/servo/issues/7458)
 * ServiceWorker (https://github.com/servo/servo/issues/11091)
 * document encoding (https://github.com/servo/servo/issues/6414)
+* SharedArrayBuffer
 * webperf?
 * Security features from webappsec?
 
