@@ -85,3 +85,17 @@ sudo launchctl unload -w /system/library/launchdaemons/com.apple.metadata.mds.pl
 ```
 
 - [ ] Delete any residual files which might be left in `/Users/administrator/Downloads`, as they're implicated in issues with `FileStatsAgent`. 
+
+- [ ] add `servo` user to /etc/sudoers
+- [ ] reset ownership of homebrew:
+```console
+chown -R servo /usr/local/Cellar
+chown -R servo /usr/local/Homebrew
+chown -R servo /usr/local/var/homebrew
+```
+- [ ] install java
+```console
+su - servo
+brew tap caskroom/versions
+brew cask install java8
+```
