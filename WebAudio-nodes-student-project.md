@@ -4,10 +4,10 @@
 
 **Tracking issue**: (please ask questions in these issues)
 * https://github.com/servo/servo/issues/21803 (ConstantSourceNode)
-
 * https://github.com/servo/servo/issues/21797 (StereoPannerNode)
 * https://github.com/servo/media/issues/42 (oscillator node types)
 * https://github.com/servo/servo/issues/21798 (IIRFilterNode)
+
 
 **Useful references**:
 * [Setup](https://github.com/servo/media#servo-media) for modifying the standalone media backend implementation
@@ -19,6 +19,7 @@
 * [Documentation](https://doc.servo.org/script/dom/index.html#adding-a-new-dom-interface) for introducing new WebIDL-based DOM interfaces to Servo
 * [Documentation](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#overriding-dependencies) for integrating a version of `servo-media` that contains your local changes into your local Servo build
 
+
 **Initial steps**:
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe to it first!) introducing your group and asking any necessary questions
 * create a new example program for the media crate that exercises the different oscillator types. There will be no difference in sound yet.
@@ -26,6 +27,7 @@
 * implement the missing ConstantSource node type in a new `constant_source.rs` file that produces a constant tone based a stored value that can be modified (use the [GainNode](https://github.com/servo/media/blob/master/audio/src/gain_node.rs) implementation as a model)
 * create the DOM interface for ConstantSourceNode and implement the [`createConstantSource`](https://github.com/servo/servo/blob/master/components/script/dom/webidls/BaseAudioContext.webidl#L34) API for [BaseAudioContext](https://github.com/servo/servo/blob/master/components/script/dom/baseaudiocontext.rs)
 * connect the DOM interface to the underlying backend node by [processing](https://github.com/servo/media/blob/3292937b8bec7daed12b2f1b5739eb293610f5a2/audio/src/render_thread.rs#L131-L152) the unimplemented message type.
+
 
 **Subsequent steps**:
 * implement the backend for StereoPannerNode in the media crate by creating a new node implementation using [`PannerNode`](https://github.com/servo/media/blob/master/audio/src/panner_node.rs) as a guide. The processing algorithm is described in the [specification](https://webaudio.github.io/web-audio-api/#stereopanner-algorithm). Create a runnable example based on [the example](https://github.com/servo/media/blob/master/examples/panner.rs) for PannerNode.
