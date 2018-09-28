@@ -40,12 +40,11 @@ make
 sudo make install
 ```
 
-* Clone and init gst-build (1.14)
+* Clone and init gst-build
 ```
 cd
 git clone https://github.com/GStreamer/gst-build.git
 cd gst-build
-git checkout -b 1.14 origin/1.14
 mkdir build
 meson build --prefix=/root/gstreamer
 ```
@@ -54,14 +53,12 @@ meson build --prefix=/root/gstreamer
 
     * On <= 1.14:
     ```
-    cd ~/gst-build/build
-    meson configure -Ddisable_gst_plugins_ugly=true -Ddisable_introspection=true -Ddisable_gst_devtools=true -Ddisable_gst_editing_services=true -Ddisable_rtsp_server=true -Ddisable_gst_omx=true -Ddisable_gstreamer_vaapi=true -Ddisable_gstreamer_sharp=true
+    meson configure -Ddisable_gst_plugins_ugly=true -Ddisable_introspection=true -Ddisable_gst_devtools=true -Ddisable_gst_editing_services=true -Ddisable_rtsp_server=true -Ddisable_gst_omx=true -Ddisable_gstreamer_vaapi=true -Ddisable_gstreamer_sharp=true build
     ```
 
     * On > 1.14
     ```
-    cd ~/gst-build/build
-    meson configure -Dbad=enabled -Dugly=disabled -Dlibav=enabled -Dintrospection=disabled -Dgtk_doc=disabled -Dexamples=disabled
+    meson configure -Dbad=enabled -Dugly=disabled -Dlibav=enabled -Dintrospection=disabled -Dgtk_doc=disabled -Dexamples=disabled build
     ```
 * Build GStreamer
 ```
