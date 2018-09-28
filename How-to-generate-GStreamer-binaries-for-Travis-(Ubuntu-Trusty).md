@@ -45,6 +45,7 @@ sudo make install
 cd
 git clone https://github.com/GStreamer/gst-build.git
 cd gst-build
+rm -rf subprojects/dssim.wrap (there's probably a cleaner way to disable this)
 mkdir build
 meson build --prefix=/root/gstreamer
 ```
