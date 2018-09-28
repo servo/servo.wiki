@@ -54,7 +54,7 @@ meson build --prefix=/root/gstreamer
 
     * On <= 1.14:
     ```
-    cd build
+    cd ~/gst-build/build
     meson configure -Ddisable_gst_plugins_ugly=true -Ddisable_introspection=true -Ddisable_gst_devtools=true -Ddisable_gst_editing_services=true -Ddisable_rtsp_server=true -Ddisable_gst_omx=true -Ddisable_gstreamer_vaapi=true -Ddisable_gstreamer_sharp=true
     ```
 
