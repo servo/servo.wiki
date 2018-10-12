@@ -52,7 +52,7 @@ This page is a loose collection of ideas for a forthcoming layout revamp. It sho
 
   - Layout races will be bugs but not UB.
 
-  - Make some nice helpers for this.
+  - Make some nice helpers for this. (`LayoutCell<T: AtomicRepr>` where we know `T` can be represented as an atomic. This can also panic in debug mode when we have some kinds of races)
 
 * Inline layout should be a separate crate ("pilcrow").
 
