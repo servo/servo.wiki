@@ -36,6 +36,10 @@ This page is a loose collection of ideas for a forthcoming layout revamp. It sho
 
 * Write sequential-looking code with opportunistic parallelism.
 
+* Make layout code simple, elegant, and easy to read.
+
+  - Goal: As nice as WeasyPrint.
+
 * Focus on correctness.
 
 ## Details
