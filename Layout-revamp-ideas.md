@@ -8,11 +8,15 @@ This page is a loose collection of ideas for a forthcoming layout revamp. It sho
 
 * Unsafe. Layout objects are not a tree due to back pointers to containing blocks and so forth.
 
-* Three-pass design makes things hard to reason about. Layout just doesn't work that way.
+* Three-pass design makes things hard to reason about. Layout just doesn't always work that way, particularly when floats are involved.
 
 * Parallelism around floats is impossible to reason about.
 
   - Floats are basically completely broken in general.
+
+  - Width speculation for floats next to block formatting contexts is a totally broken approach.
+
+  - It's not that floats are impossible to parallelize; it's that they're hard to *cleanly* parallelize in a way that keeps layout maintainable.
 
 * Margin collapse is an unholy abomination.
 
@@ -54,12 +58,24 @@ This page is a loose collection of ideas for a forthcoming layout revamp. It sho
 
   - Make some nice helpers for this. (`LayoutCell<T: AtomicRepr>` where we know `T` can be represented as an atomic. This can also panic in debug mode when we have some kinds of races)
 
-* Inline layout should be a separate crate ("pilcrow").
+* Inline layout should be a separate crate (`pilcrow`).
 
   - Rest of Rust community can be able to use it.
 
   - Goes well with `font-kit`.
 
+  - Similar to Pango or Apple Core Text, but able to handle CSS floats in their full generality.
+
+* Start out with just parallelizing text shaping and block formatting context layout. That might be enough.
+
+  - Initial goal: Lay out sidebar and main content in parallel.
+
 ## Timeline
 
-* Inline layout comes first.
+* The inline layout library comes first.
+
+## Unknowns
+
+* How should we parallelize frame construction? Should we parallelize frame construction?
+
+* Should we consider using Facebook's Yoga to quickly get flexbox off the ground? There are Rust bindings already.
