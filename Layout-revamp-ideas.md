@@ -46,7 +46,7 @@ This page is a loose collection of ideas for a forthcoming layout revamp. It sho
 
 * All layout functions should be async.
 
-* Need to figure out how to effectively use Rayon to distribute async functions over multiple CPUs.
+* Need to figure out how to effectively distribute async functions over multiple CPUs. Rayon may have something to help, or we can use futures-cpupool.
 
 * Values that are computed in parallel should be atomics with relaxed ordering.
 
