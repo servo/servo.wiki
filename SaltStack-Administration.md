@@ -13,6 +13,8 @@ See the main docs for Linux and Windows; OS X instructions are listed here until
 
 I use Vinagre to VNC from Ubuntu into freshly paved macs for these setup steps. The initial username is Administrator and the password is noted in the Macstadium support ticket.
 
+- [ ] Ensure the new minion's IP address is present in the S3 bucket policy for the servo-deps bucket.
+
 - [ ] Get password from ticket
 
 - [ ] Install latest or compatible Xcode and commandline tools from the Appstore
