@@ -13,6 +13,9 @@ These steps assume the use of [Android Studio](https://developer.android.com/stu
 1. follow the appropriate [build steps](https://github.com/MozillaReality/FirefoxReality/#setup-instructions) for the target platform
 1. choose the `Build APK` menu option to start the build
 
+
+If you wish to have WebVR support, flip the `dom.webvr.enabled` pref, and build servo with `./mach build --android --features googlevr` or `--features oculusvr`. Once the build completes, run `./mach package --android -f googlevr` or `-f oculusvr`
+
 # Installing and running a local Firefox Reality build
 
 1. choose the `Build APK` menu option to start the build
