@@ -18,3 +18,11 @@ These steps assume the use of [Android Studio](https://developer.android.com/stu
 1. choose the `Build APK` menu option to start the build
 1. run `adb install -r <path/to/FirefoxReality>/app/build/outputs/apk/[flavor]/debug/*.apk` (where `[flavor]` is likely one of `oculusvrServoArm` or `googlevrServoArm` based on the build flavor selected for the target platform)
 1. run `adb shell am start -a android.intent.action.VIEW -d "[URL]" org.mozilla.vrbrowser/org.mozilla.vrbrowser.VRBrowserActivity` to launch with a particular `[URL]` value as the home page; this will launch using the gecko backend, so be sure to switch to Servo mode in the app before testing Servo behaviour.
+
+# Testing new Servo changes
+
+1. edit Servo files
+1. run `./mach build --android`
+1. rebuild Firefox Reality
+1. reinstall Firefox Reality
+1. launch Firefox Reality
