@@ -1,6 +1,6 @@
 # Implement support for several missing WebAudio node types
 
-**Background information**: Major browsers support [the WebAudio standard](https://www.html5rocks.com/en/tutorials/webaudio/intro/) which can be used to create complex media playback applications from low-level building blocks. Servo is a new, experimental browser that supports some of these building blocks (called audio nodes); the goal of this project is to to improve compatibility with web content that relies on the WebAudio API by implementing missing pieces of incomplete node types (OscillatorNode) along with entire missing nodes (ConstantSourceNode, StereoPannerNode, IIRFilterNode).
+**Background information**: Major browsers support [the WebAudio standard](https://www.html5rocks.com/en/tutorials/webaudio/intro/) which can be used to create complex media playback applications from low-level building blocks. Servo is a new, experimental browser that supports some of these building blocks (called audio nodes); the goal of this project is to improve compatibility with web content that relies on the WebAudio API by implementing missing pieces of incomplete node types (OscillatorNode) along with entire missing nodes (ConstantSourceNode, StereoPannerNode, IIRFilterNode).
 
 **Tracking issue**: (please ask questions in these issues)
 * https://github.com/servo/servo/issues/21803 (ConstantSourceNode)
