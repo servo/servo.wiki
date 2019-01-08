@@ -73,3 +73,10 @@ ninja -C build install
 ```
 
 This will install GStreamer at `/root/gstreamer`
+
+* Copy required ffmpeg libs into GStreamer's installation libs directory
+
+```
+cp /usr/local/lib/libav*.so /root/gstreamer/lib/x86_64-linux-gnu/
+cp /usr/local/lib/libsw*.so /root/gstreamer/lib/x86_64-linux-gnu/
+```
