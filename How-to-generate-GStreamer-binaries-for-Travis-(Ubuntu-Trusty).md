@@ -79,6 +79,6 @@ This will install GStreamer at `/root/gstreamer`
 ```
 cp /usr/local/lib/libav*.so /root/gstreamer/lib/x86_64-linux-gnu/
 cp /usr/local/lib/libsw*.so /root/gstreamer/lib/x86_64-linux-gnu/
-ln -s /root/gstreamer/lib/x86_64-linux-gnu/libswresample.so /root/gstreamer/lib/x86_64-linux-gnu/libswresample.so.3
-ln -s /root/gstreamer/lib/x86_64-linux-gnu/libswscale.so /root/gstreamer/lib/x86_64-linux-gnu/libswscale.so.5
+mv /root/gstreamer/lib/x86_64-linux-gnu/libswresample.so /root/gstreamer/lib/x86_64-linux-gnu/libswresample.so.3
+mv /root/gstreamer/lib/x86_64-linux-gnu/libswscale.so /root/gstreamer/lib/x86_64-linux-gnu/libswscale.so.5
 ```
