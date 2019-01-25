@@ -1,1 +1,24 @@
-_more details forthcoming_
+Contact: [Josh Bowman-Matthews](mailto:jdm@mozilla.com)
+
+Servo supports a minimal subset of the [Webdriver protocol](https://w3c.github.io/webdriver/). We want to extend this support and pass the [conformance tests](https://github.com/web-platform-tests/wpt/tree/master/webdriver) to demonstrate our implementation's correctness. Additionally, we want to support running Webdriver-based automated tests like the [WebBluetooth test suite](https://github.com/web-platform-tests/wpt/tree/master/bluetooth).
+
+## Project breakdown
+
+* Modify the existing webdriver support so that the automated wdspec tests can run without intermittently hitting [this error](https://github.com/servo/servo/issues/22619)
+* Identify key reasons for test failure in wdspec tests, starting with the simplest, fundamental tests and working towards more complicated ones
+* Following [this tutorial](https://web-platform-tests.org/writing-tests/testdriver-tutorial.html), implement a testdriver.js backend for Servo
+* If time allows, investigate running more automated tests inside the webdriver-based test harness
+
+Reference:
+
+* [Previous attempt](https://github.com/servo/servo/pull/21370) at enabling automated wdspec tests
+
+Current implementation:
+* [Webdriver server](https://github.com/servo/servo/blob/master/components/webdriver_server/lib.rs) that runs as part of Servo
+* Webdriver-enabled [test harness](https://github.com/servo/servo/blob/master/tests/wpt/web-platform-tests/tools/wptrunner/wptrunner/browsers/servodriver.py) which [runs Servo](https://github.com/servo/servo/blob/master/tests/wpt/web-platform-tests/tools/wptrunner/wptrunner/executors/executorservodriver.py)
+
+## Suggestions for preparation
+
+(Feel free to ask questions in #servo on [irc.mozilla.org](https://wiki.mozilla.org/IRC), or our [mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo)!)
+
+* Gain experience using Rust by [solving an easy issue](https://starters.servo.org). Please leave a comment saying that you're working on it.
