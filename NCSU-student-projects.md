@@ -6,3 +6,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 
 #### Projects
 * Implement [WebAudio](WebAudio-JS-interfaces-student-project) node support
+* Refactor [bluetooth support](Refactor-bluetooth-support-student-project) for better maintainability
