@@ -22,3 +22,4 @@ Current implementation:
 (Feel free to ask questions in #servo on [irc.mozilla.org](https://wiki.mozilla.org/IRC), or our [mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo)!)
 
 * Gain experience using Rust by [solving an easy issue](https://starters.servo.org). Please leave a comment saying that you're working on it.
+* Experiment with [using webdriver](https://github.com/servo/servo/wiki/Control-Servo-using-WebDriver) to control Servo
