@@ -2,6 +2,8 @@ Contact: [Josh Bowman-Matthews](mailto:jdm@mozilla.com)
 
 Servo supports a minimal subset of the [Webdriver protocol](https://w3c.github.io/webdriver/). We want to extend this support and pass the [conformance tests](https://github.com/web-platform-tests/wpt/tree/master/webdriver) to demonstrate our implementation's correctness. Additionally, we want to support running Webdriver-based automated tests like the [WebBluetooth test suite](https://github.com/web-platform-tests/wpt/tree/master/bluetooth).
 
+If there are parts of this project description that are confusing, please contact Josh with questions.
+
 ## Project breakdown
 
 * Modify the [existing webdriver](https://github.com/servo/servo/blob/master/components/webdriver_server/lib.rs) support so that the automated conformance tests can run without intermittently hitting [this error](https://github.com/servo/servo/issues/22619)
