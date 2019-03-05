@@ -42,5 +42,6 @@ To help prepare your application, please think about these questions:
 * what is a WebDriver conformance test? why does Servo want to run them, and what will the results mean?
 * what is testdriver.js? how is it related to WebDriver and Servo?
 * what programming languages will be useful for each of the parts of the project? why?
+* what parts of the project will require learning new technologies/frameworks? what parts of the project make use of familiar technology?
 
 An effective project application includes a proposed timeline that breaks down the project into pieces of work that are expected to take 1-2 weeks to complete. This breakdown will demonstrate that you have thought about the work involved in the project, and reflects your estimate for how long the work will take based on your personal experience.
