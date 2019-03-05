@@ -24,3 +24,16 @@ Current implementation:
 * Gain experience using Rust by [solving an easy issue](https://starters.servo.org). Please leave a comment saying that you're working on it.
 * Experiment with [using webdriver](https://github.com/servo/servo/wiki/Control-Servo-using-WebDriver) to control Servo
 * Try implementing a handler for one of the [missing WebDriver APIs](https://doc.servo.org/webdriver/command/enum.WebDriverCommand.html) in [Servo's server](https://github.com/servo/servo/blob/cc131be2e0f48924ffc8cdfc017fc23c361f1140/components/webdriver_server/lib.rs#L1173-L1224)
+
+## Expectations for project applications
+
+The most effective project applications demonstrate the following:
+* the applicant understands the problem that is being solved
+* the applicant has relevant technical experience that will help solve the problem
+* the applicant has thought about the work that will be required to solve the problem
+
+To help prepare your application, please think about these questions:
+* what is Servo? what is WebDriver? what is the relationship between Servo and WebDriver?
+* what is a WebDriver conformance test? why does Servo want to run them, and what will the results mean?
+* what is testdriver.js? how is it related to WebDriver and Servo?
+* what programming languages will be useful for each of the parts of the project? why?
