@@ -2,6 +2,8 @@ Contact: [Josh Bowman-Matthews](mailto:jdm@mozilla.com)
 
 Servo supports a minimal subset of the [Webdriver protocol](https://w3c.github.io/webdriver/). We want to extend this support and pass the [conformance tests](https://github.com/web-platform-tests/wpt/tree/master/webdriver) to demonstrate our implementation's correctness. Additionally, we want to support running Webdriver-based automated tests like the [WebBluetooth test suite](https://github.com/web-platform-tests/wpt/tree/master/bluetooth).
 
+This project will require reading and writing code in all of Rust, Python, and JavaScript. It is expected that any project applicants are comfortable writing code in at least one of those, and comfortable reading at least one other. For example, applicants that are curious about Rust but have never used it, but are comfortable using Python and JavaScript are welcome to apply.
+
 If there are parts of this project description that are confusing, please contact Josh with questions.
 
 ## Project breakdown
