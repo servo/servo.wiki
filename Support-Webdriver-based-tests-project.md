@@ -32,10 +32,10 @@ Current implementation:
 
 ## Expectations for project applications
 
-Effective project applications demonstrate the following:
-* the applicant understands the problem that is being solved
-* the applicant has relevant technical experience that will help solve the problem
-* the applicant has thought about the work that will be required to solve the problem
+Your project application should demonstrate the following:
+* you understand the problem that is being solved
+* you have relevant technical experience that will help solve the problem
+* you have thought about how to solve the problem and what work will be required
 
 To help prepare your application, please think about these questions:
 * what is Servo? what is WebDriver? what is the relationship between Servo and WebDriver?
@@ -43,4 +43,4 @@ To help prepare your application, please think about these questions:
 * what is testdriver.js? how is it related to WebDriver and Servo?
 * what programming languages will be useful for each of the parts of the project? why?
 
-An effective project application will include a proposed timeline that breaks down the project into 1-2 week pieces of work. This breakdown will demonstrate that the applicant has thought about the work involved in the project, and reflects their estimate for how long the work will take based on their personal experience.
+An effective project application includes a proposed timeline that breaks down the project into pieces of work that are expected to take 1-2 weeks to complete. This breakdown will demonstrate that you have thought about the work involved in the project, and reflects your estimate for how long the work will take based on your personal experience.
