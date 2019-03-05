@@ -7,7 +7,7 @@ Servo supports a minimal subset of the [Webdriver protocol](https://w3c.github.i
 * Modify the [existing webdriver](https://github.com/servo/servo/blob/master/components/webdriver_server/lib.rs) support so that the automated conformance tests can run without intermittently hitting [this error](https://github.com/servo/servo/issues/22619)
 * Identify key reasons for test failure in conformance tests, starting with the [simplest](https://github.com/web-platform-tests/wpt/tree/master/webdriver/tests/new_session), fundamental tests and working towards [more complicated](https://github.com/web-platform-tests/wpt/tree/master/webdriver/tests/element_click) ones
 * Following [this tutorial](https://web-platform-tests.org/writing-tests/testdriver-tutorial.html), implement a [testdriver.js](https://web-platform-tests.org/writing-tests/testdriver.html) backend for Servo
-* If time allows, investigate running more automated tests inside the webdriver-based test harness
+* If time allows, investigate running [more](https://github.com/servo/servo/blob/cc131be2e0f48924ffc8cdfc017fc23c361f1140/etc/ci/buildbot_steps.yml#L102-L103) automated tests inside the [webdriver-based](https://github.com/servo/servo/blob/master/tests/wpt/web-platform-tests/tools/wptrunner/wptrunner/browsers/servodriver.py) test harness
 
 Reference:
 
