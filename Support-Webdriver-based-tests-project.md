@@ -25,6 +25,7 @@ Current implementation:
 
 (Feel free to ask questions in #servo on [irc.mozilla.org](https://wiki.mozilla.org/IRC), or our [mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo)!)
 
+* [Compile](https://github.com/servo/servo#setting-up-your-environment) Servo. This can be a resource-intensive and complicated process on some machines and operating systems; if Servo will not compile in your environment it is best to find another GSoC project instead.
 * Gain experience using Rust by [solving an easy issue](https://starters.servo.org). Please leave a comment saying that you're working on it.
 * Experiment with [using webdriver](https://github.com/servo/servo/wiki/Control-Servo-using-WebDriver) to control Servo
 * Try implementing a handler for one of the [missing WebDriver APIs](https://doc.servo.org/webdriver/command/enum.WebDriverCommand.html) in [Servo's server](https://github.com/servo/servo/blob/cc131be2e0f48924ffc8cdfc017fc23c361f1140/components/webdriver_server/lib.rs#L1173-L1224)
