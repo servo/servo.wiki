@@ -1,4 +1,4 @@
-Contact: [Josh Bowman-Matthews](mailto:jdm@mozilla.com)
+Contact: [Josh Bowman-Matthews](mailto:jdm@mozilla.com) (jdm on [IRC](https://wiki.mozilla.org/IRC) in #servo)
 
 Servo supports a minimal subset of the [Webdriver protocol](https://w3c.github.io/webdriver/). We want to extend this support and pass the [conformance tests](https://github.com/web-platform-tests/wpt/tree/master/webdriver) to demonstrate our implementation's correctness. Additionally, we want to support running Webdriver-based automated tests like the [WebBluetooth test suite](https://github.com/web-platform-tests/wpt/tree/master/bluetooth), which require complex browser control and automated interactions that WebDriver provides.
 
