@@ -8,6 +8,7 @@ Three ways to get profiling information about Servo's runs:
 * [TSV Profiling](#tsv-profiling)
 * [Generating Timelines](#generating-timelines)
 * [Using OSX Instruments](#using-osx-instruments)
+* [Using Magic Leap NVIDIA Nsight](#using-magic-leap-nvidia-nsight)
 
 ## Interval Profiling
 
@@ -80,6 +81,22 @@ Here are some videos for help with Instruments (they will stream only on Safari)
   * Threads, virtual memory, and locking
 * [Core Data Performance Optimization and Debugging](https://developer.apple.com/videos/play/wwdc2013/211/)
 * [Learning Instruments](https://developer.apple.com/videos/play/wwdc2012/409/)
+
+## Using Magic Leap NVIDIA NSight
+
+To profile the Magic Leap build of Servo, create a release build with debug symbols by setting `debug=true` in the `[profile.release]` section of Servo's `Cargo.toml` (see the [Cargo Reference](https://doc.rust-lang.org/cargo/reference/manifest.html#the-profile-sections) for more details).
+
+Install the NVIDIA Nsight tool using the Magic Leap Package Manager:
+
+![Magic Leap package manager](https://user-images.githubusercontent.com/403333/55097767-88107680-508a-11e9-92cd-b153ca422e51.png)
+
+Create a new project to profile Servo, including setting the `Symbol locations` to the target directory of the Servo build:
+
+![Profiler configuration](https://user-images.githubusercontent.com/403333/55097955-e4739600-508a-11e9-9799-be3cfb94a55f.png)
+
+Then start the profiler, it should produce reports which show all of the threads and their activity:
+
+![Profiling report](https://user-images.githubusercontent.com/403333/55097836-abd3bc80-508a-11e9-9dfd-53cabdb6862b.png)
 
 ## Comparing Servo Layout to Gecko
 
