@@ -7,6 +7,7 @@ Three ways to get profiling information about Servo's runs:
 * [Interval Profiling](#interval-profiling)
 * [TSV Profiling](#tsv-profiling)
 * [Generating Timelines](#generating-timelines)
+* [Built-in sampling profiler](#sampling-profiler)
 * [Using OSX Instruments](#using-osx-instruments)
 * [Using Magic Leap NVIDIA Nsight](#using-magic-leap-nvidia-nsight)
 
@@ -69,6 +70,19 @@ Add the `--profiler-trace-path /timeline/output/path.html` flag to output the pr
 The JS, CSS, and HTML for the timeline comes from [fitzgen/servo-trace-dump](https://github.com/fitzgen/servo-trace-dump/) and there is a script in that repo for updating servo's copy.
 
 All other code is in the `components/profile/` directory.
+
+## Sampling profiler
+
+Servo includes a sampling profiler which generates profiles that can be opened in the [Gecko profiling tools](https://perf-html.io/). To use them:
+
+1. Run Servo, loading the page you wish to profile
+2. Press Ctrl+P (or Cmd+P on macOS) to start the profiler (the console should show "Enabling profiler")
+3. Press Ctrl+P (or Cmd+P on macOS) to stop the profiler (the console should show "Stopping profiler")
+4. Keep Servo running until the symbol resolution is complete (the console should show a final "Resolving N/N")
+5. Run `python etc/profilicate.py samples.json >gecko_samples.json` to transform the profile into a format that the Gecko profiler understands
+6. Load `gecko_samples.json` into https://perf-html.io/
+
+To control the output filename, set the `PROFILE_OUTPUT` environment variable. To control the sampling rate (default 10ms), set the `SAMPLING_RATE` environment variable.
 
 ## Using OSX Instruments
 
