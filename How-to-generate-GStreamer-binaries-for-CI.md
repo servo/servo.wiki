@@ -5,7 +5,7 @@ Servo Travis builds run on Ubuntu Trusty, which has [very old GStreamer packages
 The debootstrap's variant used is `buildd` because it installs the `build-essential` package.
 
 ``` sh
-$ sudo mkdir /srv/chroot/gst-trusty64
+$ sudo mkdir -p /srv/chroot/gst-trusty64
 $ sudo debootstrap --arch=amd64 --variant=buildd trusty ./gst-trusty64/ http://archive.ubuntu.com/ubuntu
 $ sudo vim /etc/schroot/chroot.d
 ```
