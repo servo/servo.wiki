@@ -6,6 +6,7 @@ The debootstrap's variant used is `buildd` because it installs the `build-essent
 
 ``` sh
 $ sudo mkdir -p /srv/chroot/gst-trusty64
+$ cd /srv/chroot/gst-trusty64
 $ sudo debootstrap --arch=amd64 --variant=buildd trusty ./gst-trusty64/ http://archive.ubuntu.com/ubuntu
 $ sudo vim /etc/schroot/chroot.d
 ```
