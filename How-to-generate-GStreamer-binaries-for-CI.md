@@ -126,10 +126,22 @@ We will install the last available version of [meson](http://mesonbuild.com/) in
 
 ```sh
 (gst)$ cd ~
-(gst)$ ~/.pyenv/verion/3.5.0/pip3 install --user meson
+(gst)$ ~/.pyenv/versions/3.5.0/bin/pip3 install --user meson
 (gst)$ export PATH=${HOME}/.local/bin:${PATH}
 ```
 
+## Install libnice 1.14.1
+
+(needed for webrtc)
+
+```sh
+(gst)$ cd ~
+(gst)$ wget https://nice.freedesktop.org/releases/libnice-0.1.14.tar.gz
+(gst)$ tar -zxvf libnice-0.1.14.tar.gz
+(gst)$ cd libnice-0.1.14
+(gst)$ ./configure --prefix=/opt/gst
+(gst)$ make -j8 install
+```
 ## build GStreamer 1.14
 
 `PKG_CONFIG_PATH` is exported to expose the compiled versions of ffmpeg and glib. Notice that the libraries are installed in `/opt/lib` in order to avoid the dispersion of pkg-config files.
