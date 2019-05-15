@@ -82,7 +82,7 @@ Finally we create our installation prefix. In this case `/opt/gst` to avoid the 
 (gst)# exit
 ```
 
-## compile ffmpeg 3.2
+## compile ffmpeg 4.1
 
 Now, let's login again, this time as the unprivileged <user>, to build the bundle, starting with ffmpeg. Notice the usage of `ccache` and the out-of-source building just as recommendations.
 
@@ -90,7 +90,7 @@ Now, let's login again, this time as the unprivileged <user>, to build the bundl
 $ schroot --chroot gst
 (gst)$ git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg
 (gst)$ cd ffmpeg
-(gst)$ git checkout -b work n3.2.12
+(gst)$ git checkout -b work n4.1.1
 (gst)$ mkdir build
 (gst)$ cd build
 (gst)$ ../configure --disable-static --enable-shared \
@@ -130,19 +130,7 @@ We will install the last available version of [meson](http://mesonbuild.com/) in
 (gst)$ export PATH=${HOME}/.local/bin:${PATH}
 ```
 
-## Install libnice 1.14.1
-
-(needed for webrtc)
-
-```sh
-(gst)$ cd ~
-(gst)$ wget https://nice.freedesktop.org/releases/libnice-0.1.14.tar.gz
-(gst)$ tar -zxvf libnice-0.1.14.tar.gz
-(gst)$ cd libnice-0.1.14
-(gst)$ ./configure --prefix=/opt/gst
-(gst)$ make -j8 install
-```
-## build GStreamer 1.14
+## build GStreamer 1.16
 
 `PKG_CONFIG_PATH` is exported to expose the compiled versions of ffmpeg and glib. Notice that the libraries are installed in `/opt/lib` in order to avoid the dispersion of pkg-config files.
 
@@ -151,16 +139,14 @@ We will install the last available version of [meson](http://mesonbuild.com/) in
 (gst)$ export PKG_CONFIG_PATH=/opt/gst/lib/pkgconfig/
 (gst)$ git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
 (gst)$ cd gst-build
-(gst)$ git checkout -b work origin/1.14
-(gst)$ meson -Denable_python=false \
--Ddisable_gst_libav=false -Ddisable_gst_plugins_ugly=true \
--Ddisable_gst_plugins_bad=false -Ddisable_gst_devtools=true \
--Ddisable_gst_editing_services=true -Ddisable_rtsp_server=true \
--Ddisable_gst_omx=true -Ddisable_gstreamer_vaapi=true \
--Ddisable_gstreamer_sharp=true -Ddisable_introspection=true \
---prefix=/opt/gst build --libdir=lib
+(gst)$ git checkout -b work origin/1.16
+(gst)$ meson -Dpython=disabled -Dlibav=enabled -Dugly=disabled -Dbad=enabled -Ddevtools=disabled -Drtsp_server=disabled -Domx=disabled -Dvaapi=disabled -Dsharp=disabled -Dintrospection=disabled -Dgst-plugins-bad:iqa=disabled -Dgst-editing-services=disabled -Dlibnice=enabled -Dgst-plugins-bad:webrtc=enabled -Dlibnice:crypto-library=openssl -Dlibnice:tests=disabled --prefix=/opt/gst build --libdir=lib
+(gst)$ cd subprojects/gst-plugins-base && git cherry-pick 5f19e83f14bf29a31b76684181396080aa228113 ; cd ~/gst-build
 (gst)$ ninja -C build install
 ```
+
+The cherry-pick is to include a fix that is supposed to be backported soon. You only need to do it once, further reconfigures will not require redoing the cherry-pick.
+
 
 ## test!
 
@@ -177,7 +163,7 @@ And the list of available elemente shall be shown.
 
 ```sh
 (gst)$ cd ~/
-(gst)$ tar zpcvf gstreamer-1.14-x86_64-linux-gnu.tar.gz -C /opt ./gst
+(gst)$ tar zpcvf gstreamer-1.16-x86_64-linux-gnu.tar.gz -C /opt ./gst
 ```
 
 ## update your .travis.yml
