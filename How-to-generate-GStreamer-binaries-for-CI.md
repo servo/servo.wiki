@@ -1,13 +1,13 @@
-Servo Travis builds run on Ubuntu Trusty, which has [very old GStreamer packages](https://packages.ubuntu.com/trusty/libgstreamer1.0-0) (1.2, while we need at least 1.14), so we need to build a more recent version of these packages for this platform. To do so, the recommended process (on Linux) is the following:
+Servo Travis builds run on Ubuntu Xenial, which has [very old GStreamer packages](https://packages.ubuntu.com/xenial/libgstreamer1.0-0) (1.8, while we need at least 1.14), so we need to build a more recent version of these packages for this platform. To do so, the recommended process (on Linux) is the following:
 
 [schroot](https://wiki.debian.org/Schroot) is used to handle [chroot environments](https://en.wikipedia.org/wiki/Chroot), it does the bind mounting of `/proc`, `/sys` and all that repetitive stuff that seals the isolation of the chrooted environment.
 
 The debootstrap's variant used is `buildd` because it installs the `build-essential` package.
 
 ``` sh
-$ sudo mkdir -p /srv/chroot/gst-trusty64
-$ cd /srv/chroot/gst-trusty64
-$ sudo debootstrap --arch=amd64 --variant=buildd trusty ./gst-trusty64/ http://archive.ubuntu.com/ubuntu
+$ sudo mkdir -p /srv/chroot/gst-xenial64
+$ cd /srv/chroot/gst-xenial64
+$ sudo debootstrap --arch=amd64 --variant=buildd xenial ./gst-xenial64/ http://archive.ubuntu.com/ubuntu
 $ sudo vim /etc/schroot/chroot.d
 ```
 
@@ -15,8 +15,8 @@ This is the used schroot configuration. Please, adapt it to your needs.
 
 ```
 [gst]
-description=Ubuntu Trusty 64-bit for GStreamer
-directory=/srv/chroot/gst-trusty64
+description=Ubuntu Xenial 64-bit for GStreamer
+directory=/srv/chroot/gst-xenial64
 type=directory
 users=<user>
 root-users=<user>
@@ -147,6 +147,7 @@ We will install the last available version of [meson](http://mesonbuild.com/) in
 
 The cherry-pick is to include a fix that is supposed to be backported soon. You only need to do it once, further reconfigures will not require redoing the cherry-pick.
 
+You _may_ get an error about `os.terminal_size(fallback)` throwing a ValueError.  Just edit `~/.pyenv/versions/3.5.0/lib/python3.5/shutil.py` and add a `, ValueError` to the except block after that. This is https://bugs.python.org/issue24966
 
 ## test!
 
