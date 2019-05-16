@@ -190,6 +190,8 @@ These are the packages you shall add to run this generated GStreamer bundle:
 * liborc-0.4-dev
 * pulseaudio
 * pulseaudio-utils
+* libvpx3
+* librtmp1
 
 And this is the `before_install` and `before_script` targets:
 
