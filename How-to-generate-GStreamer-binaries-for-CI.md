@@ -53,7 +53,7 @@ We will get into the chroot environment as super user in order to add the requir
 * glib compilation requires: autotools-dev gnome-pkg-tools libtool libffi-dev libelf-dev libpcre3-dev desktop-file-utils libselinux1-dev libgamin-dev dbus dbus-x11 shared-mime-info libxml2-utils
 * Python compilation requires: libssl-dev libreadline-dev libsqlite3-dev
 * GStreamer compilation requires: bison flex yasm python3-pip libasound2-dev libbz2-dev libcap-dev libdrm-dev libegl1-mesa-dev libfaad-dev libgl1-mesa-dev libgles2-mesa-dev libgmp-dev libgsl0-dev libjpeg-dev libmms-dev libmpg123-dev libogg-dev libopus-dev liborc-0.4-dev libpango1.0-dev libpng-dev libpulse-dev librtmp-dev libtheora-dev libtwolame-dev libvorbis-dev libvpx-dev libwebp-dev pkg-config unzip zlib1g-dev
-* And for general build environment: language-pack-en ccache git curl ninja
+* And for general build environment: language-pack-en ccache git curl ninja-build
 
 ```sh
 $ schroot --user root --chroot gst
