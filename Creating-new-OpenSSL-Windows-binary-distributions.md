@@ -1,6 +1,5 @@
 1. Install [vcpkg](https://docs.microsoft.com/en-us/cpp/build/vcpkg?view=vs-2017) on a machine with MSVC 2017 installed
-1. Run:
-```
+1. Run: ```
 vcpkg install openssl-windows:x86-windows openssl-windows:x64-windows openssl-windows:arm64-windows
 vcpkg export openssl-windows:x86-windows --zip
 vcpkg export openssl-windows:x64-windows --zip
