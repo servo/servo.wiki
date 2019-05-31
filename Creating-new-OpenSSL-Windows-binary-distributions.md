@@ -2,9 +2,7 @@
 * Run:
 ```
 vcpkg install openssl-windows:x86-windows openssl-windows:x64-windows openssl-windows:arm64-windows
-vcpkg export openssl-windows:x86-windows --zip
-vcpkg export openssl-windows:x64-windows --zip
-vcpkg export openssl-windows:arm64-windows --zip
+vcpkg export openssl-windows:x86-windows openssl-windows:x64-windows openssl-windows:arm64-windows --zip
 ```
 * Combine the three exported zip files' contents into a new zip with top-level `x86-windows`, `x64-windows`, and `arm64-windows` directories
-* Upload the new combined zip file to the msvc-deps s3 bucket
+* Upload the new reduced zip file to the msvc-deps s3 bucket
