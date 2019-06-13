@@ -6,6 +6,15 @@ After cloning the repository and [installing dependencies common to all targets]
 ./mach bootstrap-android
 ```
 
+In order to run the `sdkmanager` that installs the NDK, you need to have Java 8 installed, otherwise you will get an error like:
+
+```sh
+$ ./mach bootstrap-android
+Exception in thread "main" java.lang.NoClassDefFoundError: javax/xml/bind/annotation/XmlSchema
+```
+
+To install Java 8 on MacOS, run `brew cask install adoptopenjdk8`.
+
 ## Build Servo
 
 After that, in some sub-commands the `--android` flag is short for `--target armv7-linux-androideabi`
