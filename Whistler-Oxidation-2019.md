@@ -2,7 +2,7 @@
 - Oxidation meeting, Whistler 2019 All Hands
 - 10am, June 19, 2019
 - Oxidation wiki: https://wiki.mozilla.org/Oxidation
-- Keep this up-to-date, plz!
+  - Keep this up-to-date, plz!
 - Notes from the previous meeting: https://github.com/servo/servo/wiki/Orlando-Oxidation-2018
 - Chair: erahm
 - Notes: lina, plus other attendees
