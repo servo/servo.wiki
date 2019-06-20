@@ -66,6 +66,7 @@
   - Hard to verify if it's actually safe!
   - njn: LLVM generates code violating valgrind's assumptions
     - I will talk to jseward to see if anything has improved, might be no good answers
+      - Update: jseward has a plan, but it's a non-trivial amount of work and may take some time
 
 # Questions
 - lina: Do we have a policy for vendoring non-Mozilla crates?
