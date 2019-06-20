@@ -3,6 +3,7 @@ Discussions:
 * [History traversal](https://paper.dropbox.com/doc/History-traversal--AfV9_PVx5wSFtwm7S1KGluo5Ag-7h2O6uQRPyECQgumun0Hu)
 * [Service workers](https://paper.dropbox.com/doc/ServiceWorkers-QJTMxwO8XOULM1MTyNDYE)
 * [Layout 2.0](https://paper.dropbox.com/doc/Bootcamp-constellation-HceZ2CXFgVeM7vfMWIhf8)
+* [Contenteditable](https://paper.dropbox.com/doc/Content-editable--AfYgsVRAlXJFF0aYMJ2My3AgAg-yDB7J0HDfIXPD6QUb14T6)
 
 Bootcamps:
 * [WebXR](https://paper.dropbox.com/doc/WebXR-DvADh3U3Ka1gLN0g2R9jt)
@@ -11,3 +12,5 @@ Bootcamps:
 * [Constellation](https://paper.dropbox.com/doc/Bootcamp-constellation-HceZ2CXFgVeM7vfMWIhf8)
 * Shadow DOM/media controls
 * WebGL
+* [HTTP cache](https://paper.dropbox.com/doc/HTTP-cache--AfZcVfYaXae32S4NJwdwK0noAg-odsNnkQA7ts0v2fsDWrvJ)
+* [Media](https://paper.dropbox.com/doc/Media-bootcamp--AfbkLu_kmrpLoGUapR5D6XWnAg-XY3DQ5CSDGe8XGHVmJhwA)
