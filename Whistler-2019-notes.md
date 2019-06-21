@@ -5,6 +5,7 @@ Discussions:
 * [Layout 2.0](https://paper.dropbox.com/doc/Bootcamp-constellation-HceZ2CXFgVeM7vfMWIhf8)
 * [Contenteditable](https://paper.dropbox.com/doc/Content-editable--AfYgsVRAlXJFF0aYMJ2My3AgAg-yDB7J0HDfIXPD6QUb14T6)
 * [Style computation](https://paper.dropbox.com/doc/Style-on-the-DOM-thread--AfcAVTsYJsUA28oGJwFupXsvAg-P78cDkdzQnXIk2eTl57Yz)
+* [Message ports](https://paper.dropbox.com/doc/MessagePort--AfciUesIzjFtUIntIOUjMdDtAg-SylyJHIwVZlxums3fMlb0)
 
 Bootcamps:
 * [WebXR](https://paper.dropbox.com/doc/WebXR-DvADh3U3Ka1gLN0g2R9jt)
