@@ -4,6 +4,7 @@ Discussions:
 * [Service workers](https://paper.dropbox.com/doc/ServiceWorkers-QJTMxwO8XOULM1MTyNDYE)
 * [Layout 2.0](https://paper.dropbox.com/doc/Bootcamp-constellation-HceZ2CXFgVeM7vfMWIhf8)
 * [Contenteditable](https://paper.dropbox.com/doc/Content-editable--AfYgsVRAlXJFF0aYMJ2My3AgAg-yDB7J0HDfIXPD6QUb14T6)
+* [Style computation](https://paper.dropbox.com/doc/Style-on-the-DOM-thread--AfcAVTsYJsUA28oGJwFupXsvAg-P78cDkdzQnXIk2eTl57Yz)
 
 Bootcamps:
 * [WebXR](https://paper.dropbox.com/doc/WebXR-DvADh3U3Ka1gLN0g2R9jt)
