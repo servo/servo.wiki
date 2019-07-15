@@ -3,6 +3,7 @@ To set up the required build pieces:
 1. (optional) Install the [HoloLens 2 emulator](https://docs.microsoft.com/en-us/windows/mixed-reality/using-the-hololens-emulator)
 1. Open `support/hololens/ServoApp.sln` in Visual Studio 2017
 1. click on _restore nugets packages_ under the context menu of "Solution" (in the right panel). This will automatically download Angle which comes with libEGL.dll, necessary to build servo.
+1. Start a build of the Visual Studio project - this is expected to fail, but it ensures that the ANGLE libraries are set up correctly for later.
 1. Ensure that the `LIB` environment variable contains the path to your GStreamer development libraries (eg. `C:\gstreamer\1.0\x86_64\lib`)
 
 To make a debug build:
