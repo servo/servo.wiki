@@ -20,6 +20,7 @@ To make a release build:
 
 To make a Windows arm64 build:
 1. Open a terminal to the root of the Servo repository.
+1. run `set PKG_CONFIG_ALLOW_CROSS=1`
 1. `python mach build --uwp --win-arm64`
 1. When the build is complete, select the "ARM64" build configuration in Visual Studio.
 1. Press the "> Remote machine" button to build and then launch the UWP app on a remote device.
