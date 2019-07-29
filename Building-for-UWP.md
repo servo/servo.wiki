@@ -1,10 +1,10 @@
 To set up the required build pieces:
+1. Follow the [instructions](https://github.com/servo/servo/#on-windows-msvc) for setting up a Windows Servo build.
 1. Install [Windows 10 SDK, version 1809 (10.0.17763.0)](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive)
 1. (optional) Install the [HoloLens 2 emulator](https://docs.microsoft.com/en-us/windows/mixed-reality/using-the-hololens-emulator)
 1. Open `support/hololens/ServoApp.sln` in Visual Studio 2017
 1. click on _restore nugets packages_ under the context menu of "Solution" (in the right panel). This will automatically download Angle which comes with libEGL.dll, necessary to build servo.
 1. Start a build of the Visual Studio project - this is expected to fail, but it ensures that the ANGLE libraries are set up correctly for later.
-1. Ensure that the `LIB` environment variable contains the path to your GStreamer development libraries (eg. `C:\gstreamer\1.0\x86_64\lib`)
 
 To make a debug build:
 1. Open a terminal to the root of the Servo repository.
@@ -18,3 +18,8 @@ To make a release build:
 1. When the build is complete, select the "Release" and "x64" build configurations in Visual Studio.
 1. Press the "> Local Machine" button to build and launch the UWP app.
 
+To make a Windows arm64 build:
+1. Open a terminal to the root of the Servo repository.
+1. `python mach build --uwp --win-arm64`
+1. When the build is complete, select the "ARM64" build configuration in Visual Studio.
+1. Press the "> Remote machine" button to build and then launch the UWP app on a remote device.
