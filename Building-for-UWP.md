@@ -27,7 +27,7 @@ To make a Windows arm64 build:
 1. Press the "> Remote machine" button to build and then launch the UWP app on a remote device.
 
 To make a build with a debug version of ANGLE for investigating GL issues:
-1. Clone https://github.com/servo/ms-angle/
+1. Clone https://github.com/servo/ms-angle/ and switch to the `servo-master` branch
 1. Build the solution in ms-angle/winrt/10/src/angle.sln for the appropriate platform
 1. Remove the ANGLE Nuget package from ServoApp.sln
 1. Add EGL.dll and GLESv2.dll from ms-angle/winrt/10/src/Debug_[arm64|x64] to the appropriate ServoApp build configuration and ensure they are packaged (Properties -> Content: True)
