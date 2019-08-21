@@ -7,4 +7,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 #### Projects
 * Implement asynchronous WebAssembly compilation (https://github.com/servo/servo/issues/21476)
 * Implement missing OffscreenCanvas APIs
-* Implement named form getter & named window getter
+* Implement named form getter & named window getter (https://github.com/servo/servo/issues/16479, https://github.com/servo/servo/pull/21869)
