@@ -6,6 +6,7 @@ To set up the required build pieces:
 1. Open `support/hololens/ServoApp.sln` in Visual Studio 2017
 1. click on _restore nugets packages_ under the context menu of "Solution" (in the right panel). This will automatically download Angle which comes with libEGL.dll, necessary to build servo.
 1. Start a build of the Visual Studio project - this is expected to fail, but it ensures that the ANGLE libraries are set up correctly for later.
+1. Activate [Developer Mode](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development?OCID=WinClient_Ver1703_Settings_DevMode) (Settings -> For developers -> Developer mode) if it is not already active.
 
 To make a debug build:
 1. Open a terminal to the root of the Servo repository.
