@@ -8,4 +8,3 @@ For Servo-specific questions (where code is located; system architecture; questi
 * Implement [asynchronous WebAssembly compilation](https://github.com/servo/servo/wiki/Asynchronous-WebAssembly-compilation-project)
 * Implement missing [OffscreenCanvas APIs](https://github.com/servo/servo/wiki/Offscreen-canvas-improvements-project)
 * Implement named form getter & named window getter (https://github.com/servo/servo/issues/16479, https://github.com/servo/servo/pull/21869)
-* Extract IPC from webrender (https://github.com/servo/servo/issues/20172)
