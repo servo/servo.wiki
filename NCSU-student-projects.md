@@ -7,4 +7,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 #### Projects
 * Implement [asynchronous WebAssembly compilation](https://github.com/servo/servo/wiki/Asynchronous-WebAssembly-compilation-project)
 * Implement missing [OffscreenCanvas APIs](https://github.com/servo/servo/wiki/Offscreen-canvas-improvements-project)
-* Implement named form getter (https://github.com/servo/servo/issues/16479) and srcdoc iframes (https://github.com/servo/servo/issues/24274)
+* Implement [missing DOM features](https://github.com/servo/servo/wiki/Missing-DOM-features-project) (form getters and srcdoc iframes)
