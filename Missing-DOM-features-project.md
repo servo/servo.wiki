@@ -24,5 +24,21 @@
 **Subsequent steps**:
 * uncomment the [named getter](https://github.com/servo/servo/blob/f63b404e0cbf30380c4043700861110d06e548bb/components/script/dom/webidls/HTMLFormElement.webidl#L30) from HTMLFormElement.webidl
 * add the missing `NamedGetter` and `SupportedPropertyNames` methods to [HTMLFormElement](https://github.com/servo/servo/blob/f63b404e0cbf30380c4043700861110d06e548bb/components/script/dom/htmlformelement.rs#L113)
+* implement `SupportedPropertyNames` according to [the specification](https://html.spec.whatwg.org/multipage/forms.html#the-form-element:supported-property-names):
+  * create an enum to represent the `id`, `name,` and `past` states for the sourced names
+  * create a vector of `(SourcedName, DomRoot<HTMLElement>)` by iterating over `self.controls` and checking the element type and calling methods like `HTMLElement::is_listed_element`
+  * sort and filter elements from the vector as described in the spec using `Node::CompareDocumentPosition`
+  * return a new vector of unique names
+* implement a live NodeList for form element collections:
+  * create an enum representing the kind of live RadioNodeList - `Listed` or `Img`
+  * add a `FormControls` variant to [NodeListType](https://github.com/servo/servo/blob/f63b404e0cbf30380c4043700861110d06e548bb/components/script/dom/nodelist.rs#L17) which contains a `Dom<HTMLFormElement>`, the new enum, and a DOMString
+  * add a method to `HTMLFormElement` that returns a `Ref<Vec<Dom<Element>>>` and exposes its `self.controls`
+  * implement the NodeList API for the new NodeListType variant using the new HTMLFormElement API to iterate over and filter matching elements from the form element's controls
 * implement `NamedGetter` according to [the specification]:
-  * `self.controls` is a list of elements that have `self` as their form owner
+  * add a `past names map` member (`HashMap<DOMString, Dom<HTMLElement>`) to HTMLFormElement
+  * create RadioNodeList objects according to the specification
+  * update the past names map according to the specification
+* verify the results of the tests:
+  * `./mach test-wpt tests/wpt/web-platform-tests/html/semantics/forms/the-form-element/form-elements-nameditem-01.html`
+  * `./mach test-wpt tests/wpt/web-platform-tests/html/semantics/forms/the-form-element/form-elements-nameditem-02.html`
+  * `./mach test-wpt tests/wpt/web-platform-tests/html/semantics/forms/the-form-element/form-nameditem.html`
