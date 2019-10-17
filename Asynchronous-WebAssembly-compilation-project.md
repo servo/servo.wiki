@@ -31,5 +31,5 @@
   * create an `extern "C"` function in script_runtime.rs that matches [DispatchToEventLoopCallback](https://github.com/servo/mozjs/blob/b2f83932fe9d361face14efd03f2465b9262e687/mozjs/js/public/Promise.h#L546-L547) that casts the closure argument to a boxed network task source, wraps the runnable pointer in the new struct, and uses the network task source to queue a task that calls the run method of the wrapper
   * call InitDispatchToEventLoop in new_rt_and_cx_with_parent passing the new function and the boxed network task source as the closure argument
 /blob/b2f83932fe9d361face14efd03f2465b9262e687/mozjs/js/src/jsapi.h#L2475) in new-rt_and_cx_with_parent passing the new function
-* add a stream consumer wrapper field to Response, and call the streamComplete method in Response::finish
+* add a stream consumer wrapper field to Response, and call the streamEnd method in Response::finish
 * add a stream_chunk method to Response and call it from FetchContext::process_response_chunk; this should invoke the consumeChunk method of the stream consumer wrapper if it exists.
