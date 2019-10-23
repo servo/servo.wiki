@@ -10,7 +10,7 @@ Discussions:
 Bootcamps:
 * [WebXR](https://paper.dropbox.com/doc/WebXR-DvADh3U3Ka1gLN0g2R9jt)
 * [Taskcluster](https://paper.dropbox.com/doc/Taskcluster-2UMMe1G4cDGcGozZptboD)
-* [Embedding](https://paper.dropbox.com/doc/Embedding-3514hdRLwnNCtXeYZkcf5)
+* [Embedding](https://paper.dropbox.com/doc/Embedding-3514hdRLwnNCtXeYZkcf5) (and [slides](https://joshmatthews.net/embedding.pdf))
 * [Constellation](https://paper.dropbox.com/doc/Bootcamp-constellation-HceZ2CXFgVeM7vfMWIhf8)
 * Shadow DOM/media controls
 * WebGL
