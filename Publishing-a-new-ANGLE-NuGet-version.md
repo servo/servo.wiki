@@ -1,5 +1,5 @@
 1. Clone https://github.com/servo/ms-angle/ and checkout the `servo-nuget` branch
-1. Rebase against a particular revision of https://github.com/google/angle/
+1. Rebase against a particular revision of https://github.com/google/angle/, run `gclient sync` on the unmodified upstream HEAD commit before rebasing
 1. Based on https://chromium.googlesource.com/angle/angle/+/master/doc/DevSetup.md:
 1. `gn args out/Release-x64` [1]
 1. `gn args out/Release-arm64` [2]
