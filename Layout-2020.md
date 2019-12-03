@@ -70,7 +70,7 @@ In no particular order:
   * [x] `display: contents`
   * [x] Abstracting `::before` and `::after` pseudo-elements v.s. DOM elements
 * [x] Basic box model: margins, borders, padding
-* [ ] `min/max-width/height`
+* [x] `min/max-width/height`
 * [x] Intrinsic sizing
 * [ ] Writing modes
   * [x] Write layout code in [flow-relative](https://drafts.csswg.org/css-writing-modes/#flow-relative) directions and dimensions instead of [physical](https://drafts.csswg.org/css-writing-modes/#physical)
