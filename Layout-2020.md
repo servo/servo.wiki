@@ -71,7 +71,7 @@ In no particular order:
   * [x] Abstracting `::before` and `::after` pseudo-elements v.s. DOM elements
 * [x] Basic box model: margins, borders, padding
 * [ ] `min/max-width/height`
-* [ ] Intrinsic sizing
+* [x] Intrinsic sizing
 * [ ] Writing modes
   * [x] Write layout code in [flow-relative](https://drafts.csswg.org/css-writing-modes/#flow-relative) directions and dimensions instead of [physical](https://drafts.csswg.org/css-writing-modes/#physical)
   * [ ] [Orthogonal flows](https://drafts.csswg.org/css-writing-modes/#orthogonal-flows)
@@ -86,14 +86,15 @@ In no particular order:
   * [ ] Better handling of line break opportunities
   * [ ] (Control for) white-space collapsing
   * [ ] Baselines and `vertical-align`
-  * [ ] Inline-level independent formatting contexts such as `inline-block`
+  * [x] Inline-level independent formatting contexts such as `inline-block`
   * [ ] Margin collapsing
   * [ ] Floats and clearing
 * [x] `position: absolute`
 * [ ] `position: fixed`
 * [ ] Generated content (`::before`, `::after`, `display: list-item`, …)
 * [ ] Replaced elements/boxes (such as `<img>`)
-  * [ ] Construct replaced boxes as appropriate, for various HTML element types
+  * [x] Construct replaced boxes for `<img>`
+  * [ ] For other HTML element types as appropriate
   * [ ] Layout support (sizing is different)
 * [ ] Tables
 * [ ] Flexbox
