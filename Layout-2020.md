@@ -24,6 +24,10 @@ In no particular order:
 
 # Tracking
 
+Label for issues and PRs: [A-layout/2020](https://github.com/servo/servo/labels/A-layout%2F2020)
+
+[GitHub “Project”](https://github.com/servo/servo/projects/22)
+
 **Disclaimer**: the lists below are not exhaustive.
 
 In no particular order:
