@@ -99,6 +99,6 @@ In no particular order:
 * [ ] Replaced elements/boxes (such as `<img>`)
   * [x] Construct replaced boxes for `<img>`
   * [ ] For other HTML element types as appropriate
-  * [ ] Layout support (sizing is different)
+  * [x] Layout support (sizing is different)
 * [ ] Tables
 * [ ] Flexbox
