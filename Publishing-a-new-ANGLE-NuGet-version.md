@@ -1,4 +1,4 @@
-1. Clone https://github.com/servo/ms-angle/ and checkout the `servo-nuget` branch
+1. Clone https://github.com/servo/ms-angle/ and checkout the `appcontainer2` branch
 1. Rebase against a particular revision of https://github.com/google/angle/, run `gclient sync`
 1. Based on https://chromium.googlesource.com/angle/angle/+/master/doc/DevSetup.md:
 1. `gn args out/Release-x64` [1]
