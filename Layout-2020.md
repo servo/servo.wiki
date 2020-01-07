@@ -24,13 +24,13 @@ In no particular order:
 
 # Using
 
-The choice of layout engine is done at build time, either on the command-line:
+The choice of layout engine is done at build time, either on the command line:
 
 ```
 ./mach build --with-layout-2020
 ```
 
-… or in the `.servobuild` configuration file: copy it from `servobuild.example` then in the `[build]` section add `layout-2020 = true`.
+… or in the `.servobuild` configuration file: copy it from `servobuild.example` then in the `[build]` section add `layout-2020 = true`. In this case you can opt out on the command line with `--with-layout-2013`.
 
 # Running web-platform-tests
 
