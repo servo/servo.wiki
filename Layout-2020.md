@@ -22,6 +22,32 @@ In no particular order:
 
 * Write new tests for WPT while writing new code, if we find that that code isn’t well covered already.
 
+# Using
+
+The choice of layout engine is done at build time, either on the command-line:
+
+```
+./mach build --with-layout-2020
+```
+
+… or in the `.servobuild` configuration file: copy it from `servobuild.example` then in the `[build]` section add `layout-2020 = true`.
+
+# Running web-platform-tests
+
+On your machine, after building:
+
+```
+./mach test-wpt --layout-2020
+```
+
+(As of this writing there is no corresponding `.servobuild` configuration.)
+
+On Try servers, in a pull request:
+
+```
+@bors-servo try=wpt-2020
+```
+
 # Tracking
 
 Label for issues and PRs: [A-layout/2020](https://github.com/servo/servo/labels/A-layout%2F2020)
