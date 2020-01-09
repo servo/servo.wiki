@@ -4,7 +4,7 @@ For any project, if you are encountering general language-related problems (e.g.
 
 For Servo-specific questions (where code is located; system architecture; questions about the projects; etc.) the [#servo IRC channel](https://wiki.mozilla.org/IRC) and the [dev-servo mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo) are excellent places to seek more help. Ensure that you have [subscribed](https://lists.mozilla.org/listinfo/dev-servo) to the mailing list before attempting to send messages to it, or they may be caught by the spam filter. Please read our guide to [contributing](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for best practices in using Git and making pull requests to the project.
 
-#### Projects
-* Implement [asynchronous WebAssembly compilation](https://github.com/servo/servo/wiki/Asynchronous-WebAssembly-compilation-project)
-* Implement missing [OffscreenCanvas APIs](https://github.com/servo/servo/wiki/Offscreen-canvas-improvements-project)
-* Implement [missing DOM features](https://github.com/servo/servo/wiki/Missing-DOM-features-project)
+#### Project ideas
+* Implement 2d canvas text APIs
+* Implement named window getter and [named properties object](https://heycam.github.io/webidl/#dfn-named-properties-object)
+* Implement image bitmap, offscreen canvas control transfers, committing, and blobs
