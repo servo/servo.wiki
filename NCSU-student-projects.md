@@ -5,6 +5,6 @@ For any project, if you are encountering general language-related problems (e.g.
 For Servo-specific questions (where code is located; system architecture; questions about the projects; etc.) the [#servo IRC channel](https://wiki.mozilla.org/IRC) and the [dev-servo mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo) are excellent places to seek more help. Ensure that you have [subscribed](https://lists.mozilla.org/listinfo/dev-servo) to the mailing list before attempting to send messages to it, or they may be caught by the spam filter. Please read our guide to [contributing](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for best practices in using Git and making pull requests to the project.
 
 #### Project ideas
-* Implement 2d canvas text APIs
+* Implement [2d canvas text APIs](https://github.com/servo/servo/issues/11681#issuecomment-567075207)
 * Implement named window getter and [named properties object](https://heycam.github.io/webidl/#dfn-named-properties-object)
 * Implement image bitmap, offscreen canvas control transfers, committing, and blobs
