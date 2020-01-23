@@ -9,6 +9,6 @@ For Servo-specific questions (where code is located; system architecture; questi
 * Implement image bitmap, offscreen canvas control transfers, committing, and blobs
 * Implement headless mode on Windows via ANGLE
 * Implement subset of [webrtc peer connections](https://w3c.github.io/webrtc-pc/#dom-rtcpeerconnection)
-* Implement support for [dynamic module imports](https://github.com/servo/servo/issues/25439) and/or [worker modules](https://github.com/servo/servo/issues/23308)
+* Implement support for [dynamic module imports](https://github.com/servo/servo/issues/25439) and/or [worker modules](https://github.com/servo/servo/issues/23308) (check with cybai)
 * Implement [HRTF](https://github.com/servo/media/issues/328)
 * Extend JS realm static checks to ToJSValConvertible and other high-value users
