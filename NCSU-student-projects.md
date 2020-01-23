@@ -6,6 +6,5 @@ For Servo-specific questions (where code is located; system architecture; questi
 
 #### Project ideas
 * Implement [2d canvas text APIs](https://github.com/servo/servo/issues/11681#issuecomment-567075207)
-* Implement named window getter and [named properties object](https://heycam.github.io/webidl/#dfn-named-properties-object)
 * Implement image bitmap, offscreen canvas control transfers, committing, and blobs
 * Implement headless mode on Windows via ANGLE
