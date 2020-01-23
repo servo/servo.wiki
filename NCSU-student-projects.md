@@ -12,3 +12,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * Implement support for [dynamic module imports](https://github.com/servo/servo/issues/25439) and/or [worker modules](https://github.com/servo/servo/issues/23308) (check with cybai)
 * Implement [HRTF](https://github.com/servo/media/issues/328)
 * Extend JS realm static checks to ToJSValConvertible and other high-value users
+* support non-utf8 [document encodings](https://github.com/servo/servo/issues/6414)
