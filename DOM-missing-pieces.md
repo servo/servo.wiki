@@ -41,6 +41,7 @@ Major features:
 * WebRTC
   * peer connections
   * ??? many other pieces
+* audit uses of DOM objects' associated realm vs. incumbent global's realm
 
 DOM-adjacent features:
 * accessibility
