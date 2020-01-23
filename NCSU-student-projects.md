@@ -8,3 +8,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * Implement [2d canvas text APIs](https://github.com/servo/servo/issues/11681#issuecomment-567075207)
 * Implement image bitmap, offscreen canvas control transfers, committing, and blobs
 * Implement headless mode on Windows via ANGLE
+* Implement subset of [webrtc peer connections](https://w3c.github.io/webrtc-pc/#dom-rtcpeerconnection)
