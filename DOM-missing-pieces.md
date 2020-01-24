@@ -67,6 +67,7 @@ DOM-adjacent features:
 * accessibility
 * multiprocess
   * media acceleration
+  * webgl
   * limiting process access to cross-origin data
 * network
   * TLS changes
