@@ -1,5 +1,4 @@
 Major features:
-* Document unload
 * 2d canvas
   * text APIs
   * dashing
@@ -12,7 +11,6 @@ Major features:
   * `<select>` (https://github.com/servo/servo/issues/3551)
   * input type=range
   * native widgets
-* scroll bars
 * Sequential focus navigation (https://github.com/servo/servo/issues/3982)
 * IndexedDB (https://github.com/servo/servo/issues/6963)
 * OffscreenCanvas (https://github.com/servo/servo/issues/14627)
@@ -26,6 +24,8 @@ Major features:
 * Cross-origin wrappers (https://github.com/annevk/html-cross-origin-objects)
 * SharedWorker (https://github.com/servo/servo/issues/7458)
 * ServiceWorker (https://github.com/servo/servo/issues/11091)
+  * push API
+  * cache API
 * Selection (https://github.com/servo/servo/issues/7492)
 * module scripts
   * dynamic module imports
@@ -38,10 +38,30 @@ Major features:
 * SharedArrayBuffer
 * WebGL 2
   * large parts of it
+* webgl 1
+  * completeness; cross-platform
+  * remove dependency on GL compat mode
 * WebRTC
   * peer connections
   * ??? many other pieces
 * audit uses of DOM objects' associated realm vs. incumbent global's realm
+* geolocation
+* media
+  * EME
+  * MSE
+  * webvtt
+* webaudio
+  * script processor nodes
+  * delay
+  * iir filter
+  * wave shaper
+  * convolver
+  * dynamics compressor
+  * periodic wave
+  * performance optimization
+  * media stream source/destination
+* contenteditable
+* webauthn
 
 DOM-adjacent features:
 * accessibility
@@ -50,6 +70,7 @@ DOM-adjacent features:
 * network
   * TLS changes
   * nail down cookie implementation
+  * persistent cache
 * devtools
   * layout inspector integration
   * cleaning up network monitoring data
@@ -57,3 +78,5 @@ DOM-adjacent features:
   * style editor integration
   * storage viewer
   * performance tool integration
+* profile persistence
+* scroll bars
