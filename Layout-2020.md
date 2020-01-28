@@ -88,12 +88,8 @@ In no particular order:
   * [x] Enough to paint something
   * [ ] The rest of them
 * [x] Interact with the `script` crate for accessing the DOM during flow constructions
-* [ ] Interact with the network stack and cache for accessing images and other resources
-* [ ] Interact with WebRender to emit display lists
-  * [x] Solid rectangles (`background-color`)
-  * [x] Fonts and glyphs
-  * [ ] Construct other display items kinds
-  * [ ] Provide register with WR out-of-band resources of various kinds
+* [x] Interact with the network stack and cache for accessing images and other resources
+* [x] Interact with WebRender to emit display lists
 * [ ] When we judge the overall quality and level of support good enough: flip the default
 * [ ] Later: remove 2013 code and compile-time flags
 
@@ -101,7 +97,7 @@ In no particular order:
 
 * [x] Compile both layout engines on CI, gating PR merges
 * [x] Maintain separate web-platform-tests metadata (set of tests to run and their expected results) for both layout engines
-* [ ] Run web-platform-tests on CI for both layout engines, gating PR merges
+* [x] Run web-platform-tests on CI for both layout engines, gating PR merges
 * [ ] Grow the set of tests that run for 2020 (it’ll start small) to cover as much of CSS as 2013, as corresponding features are implemented
 
 ## Text
@@ -144,8 +140,8 @@ In no particular order:
 * [ ] `position: fixed`
 * [ ] Generated content (`::before`, `::after`, `display: list-item`, …)
 * [ ] Replaced elements/boxes (such as `<img>`)
+  * [x] Layout support (sizing is different)
   * [x] Construct replaced boxes for `<img>`
   * [ ] For other HTML element types as appropriate
-  * [x] Layout support (sizing is different)
 * [ ] Tables
 * [ ] Flexbox
