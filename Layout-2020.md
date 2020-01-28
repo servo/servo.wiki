@@ -32,9 +32,11 @@ The choice of layout engine is done at build time, either on the command line:
 
 … or in the `.servobuild` configuration file: copy it from `servobuild.example` then in the `[build]` section add `layout-2020 = true`. In this case you can opt out on the command line with `--with-layout-2013`.
 
-# Running web-platform-tests
+# web-platform-tests
 
-On Try servers, in a pull request:
+When implementing new features, enable corresponding tests in `tests/wpt/include-layout-2020.ini`.
+
+To run tests on Try servers, comment in a in a pull request:
 
 ```
 @bors-servo try=wpt-2020
@@ -46,7 +48,7 @@ Or on your own machine, first (re)build with a configuration matching the one us
 ./mach build --with-layout-2020 --with-debug-assertions --release
 ```
 
-(Release mode is optional, but tests run very slow on a build compiled without optimizations.) This configuration can be made the default with `.servobuild`:
+Release mode is optional, but tests run very slow on a build compiled without optimizations. This configuration can be made the default with `.servobuild`:
 
 ```
 [build]
@@ -58,13 +60,12 @@ layout-2020 = true
 Then run:
 
 ```
-./mach test-wpt --layout-2020 --release 
-```
-
-As of this writing there is no corresponding `.servobuild` configuration. To update expectations:
-
-```
 ./mach test-wpt --layout-2020 --release --log-raw /tmp/servo.log
+```
+
+As of this writing there is no corresponding `.servobuild` configuration. To make the latest results become the expected results:
+
+```
 ./mach update-wpt --layout-2020 /tmp/servo.log
 ```
 
