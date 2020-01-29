@@ -21,7 +21,7 @@ Major features:
   * ??? some subset is implemented
 * iframe sandbox 
 * ReadableStream (https://github.com/servo/servo/issues/21482)
-* Cross-origin wrappers (https://github.com/annevk/html-cross-origin-objects)
+* Cross-origin wrappers (https://github.com/annevk/html-cross-origin-objects) (*)
 * SharedWorker (https://github.com/servo/servo/issues/7458)
 * ServiceWorker (https://github.com/servo/servo/issues/11091) (*)
   * push API
