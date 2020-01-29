@@ -84,4 +84,3 @@ DOM-adjacent features:
 * scroll bars
 * password management
 * firefox accounts
-* content blocking
