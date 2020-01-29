@@ -82,5 +82,4 @@ DOM-adjacent features:
   * performance tool integration
 * profile persistence
 * scroll bars
-* password management
 * firefox accounts
