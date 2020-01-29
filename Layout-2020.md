@@ -125,7 +125,7 @@ In no particular order:
 * [ ] Fragmentation
   * [ ] Simple(r) cases where a break is at a single point of the tree
   * [ ] [Parallel flows](https://drafts.csswg.org/css-break/#parallel-flows)
-* [ ] Paint ordering and stacking contexts
+* [ ] Paint ordering, `z-index`, and stacking contexts
 * [ ] Flow layout (a.k.a. blocks and inlines)
   * [x] Construct anonymous block boxes as needed
   * [x] Block-in-inline splits
@@ -145,3 +145,5 @@ In no particular order:
   * [ ] For other HTML element types as appropriate
 * [ ] Tables
 * [ ] Flexbox
+* [ ] Transforms
+* [ ] Transitions and animations
