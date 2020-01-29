@@ -12,7 +12,7 @@ Major features:
   * input type=range
   * native widgets
 * Sequential focus navigation (https://github.com/servo/servo/issues/3982)
-* IndexedDB (https://github.com/servo/servo/issues/6963)
+* IndexedDB (https://github.com/servo/servo/issues/6963) (*)
 * OffscreenCanvas (https://github.com/servo/servo/issues/14627)
   * transferring control
   * committing
@@ -23,7 +23,7 @@ Major features:
 * ReadableStream (https://github.com/servo/servo/issues/21482)
 * Cross-origin wrappers (https://github.com/annevk/html-cross-origin-objects)
 * SharedWorker (https://github.com/servo/servo/issues/7458)
-* ServiceWorker (https://github.com/servo/servo/issues/11091)
+* ServiceWorker (https://github.com/servo/servo/issues/11091) (*)
   * push API
   * cache API
 * Selection (https://github.com/servo/servo/issues/7492)
@@ -59,7 +59,7 @@ Major features:
   * periodic wave
   * performance optimization
   * media stream source/destination
-* contenteditable
+* contenteditable (*)
 * webauthn
 * dom permissions
 
