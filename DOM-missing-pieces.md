@@ -61,6 +61,7 @@ Major features:
   * media stream source/destination
 * contenteditable
 * webauthn
+* dom permissions
 
 DOM-adjacent features:
 * accessibility
