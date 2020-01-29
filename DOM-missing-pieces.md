@@ -46,7 +46,7 @@ Major features:
 * audit uses of DOM objects' associated realm vs. incumbent global's realm
 * geolocation
 * media
-  * EME
+  * EME (*)
   * MSE
   * webvtt
 * webaudio
