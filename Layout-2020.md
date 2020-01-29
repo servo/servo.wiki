@@ -144,6 +144,8 @@ In no particular order:
   * [x] Construct replaced boxes for `<img>`
   * [ ] For other HTML element types as appropriate
 * [ ] Tables
+* [ ] Multicol
 * [ ] Flexbox
+* [ ] Grid
 * [ ] Transforms
 * [ ] Transitions and animations
