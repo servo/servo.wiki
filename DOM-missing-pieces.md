@@ -10,6 +10,7 @@ Major features:
 * forms
   * `<select>` (https://github.com/servo/servo/issues/3551)
   * input type=range
+  * fancy inputs: date, colour, etc.
   * native widgets
 * Sequential focus navigation (https://github.com/servo/servo/issues/3982)
 * IndexedDB (https://github.com/servo/servo/issues/6963) (*)
