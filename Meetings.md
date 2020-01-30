@@ -1,10 +1,4 @@
-## Schedule
-
-We used to have a Servo project meeting every Monday.  We no longer have regular full-team meetings, as the size of the team has grown beyond the point where are useful.
-
-Contributors outside the core Servo team generally don't join the video call, but can follow along as we write minutes in Etherpad.  The Etherpad link will be sent to the IRC channel and the minutes will appear here afterward.
-
-## Meetings
+## Historical record of meetings
 
 * [[Hawaii-Rooting]]
 * [[London-Oxidation]]
