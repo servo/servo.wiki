@@ -60,6 +60,7 @@ Major features:
   * periodic wave
   * performance optimization
   * media stream source/destination
+  * cycle handling
 * contenteditable (*)
 * webauthn
 * dom permissions
