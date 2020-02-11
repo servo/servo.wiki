@@ -1,17 +1,49 @@
-Major features:
+# Mobile web compat
+
 * 2d canvas
   * text APIs
   * dashing
-  * path2d
-  * focus
-* shadow DOM
-  * slots (https://github.com/servo/servo/issues/23590)
-  * event retargetting (https://github.com/servo/servo/issues/23591)
 * forms
   * `<select>` (https://github.com/servo/servo/issues/3551)
+* SVG (https://github.com/servo/servo/issues/12973)
+* window getter (https://github.com/servo/servo/pull/19904)
+* document encoding (https://github.com/servo/servo/issues/6414)
+
+# WebXR experiences
+
+* WebGL 2
+  * large parts of it
+* webgl 1
+  * completeness; cross-platform
+  * remove dependency on GL compat mode
+* WebRTC
+  * peer connections
+  * ??? many other pieces
+* webaudio
+  * delay
+  * performance optimization
+  * media stream source/destination
+  * cycle handling
+* module scripts
+  * dynamic module imports
+  * worker modules
+* media hardware acceleration
+* dom permissions
+
+
+# Desktop browser equivalent
+
+Major features:
+* 2d canvas
+  * path2d
+  * focus
+* forms
   * input type=range
   * fancy inputs: date, colour, etc.
   * native widgets
+* shadow DOM
+  * slots (https://github.com/servo/servo/issues/23590)
+  * event retargetting (https://github.com/servo/servo/issues/23591)
 * Sequential focus navigation (https://github.com/servo/servo/issues/3982)
 * IndexedDB (https://github.com/servo/servo/issues/6963) (*)
 * OffscreenCanvas (https://github.com/servo/servo/issues/14627)
@@ -28,22 +60,8 @@ Major features:
   * push API
   * cache API
 * Selection (https://github.com/servo/servo/issues/7492)
-* module scripts
-  * dynamic module imports
-  * worker modules
-* SVG (https://github.com/servo/servo/issues/12973)
-* window getter (https://github.com/servo/servo/pull/19904)
-* document encoding (https://github.com/servo/servo/issues/6414)
 * OverrideBuiltins (https://heycam.github.io/webidl/#OverrideBuiltins)
 * SharedArrayBuffer
-* WebGL 2
-  * large parts of it
-* webgl 1
-  * completeness; cross-platform
-  * remove dependency on GL compat mode
-* WebRTC
-  * peer connections
-  * ??? many other pieces
 * audit uses of DOM objects' associated realm vs. incumbent global's realm
 * geolocation
 * media
@@ -52,18 +70,13 @@ Major features:
   * webvtt
 * webaudio
   * script processor nodes
-  * delay
   * iir filter
   * wave shaper
   * convolver
   * dynamics compressor
   * periodic wave
-  * performance optimization
-  * media stream source/destination
-  * cycle handling
 * contenteditable (*)
 * webauthn
-* dom permissions
 
 DOM-adjacent features:
 * accessibility
