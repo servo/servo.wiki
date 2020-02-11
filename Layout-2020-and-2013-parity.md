@@ -1,8 +1,9 @@
+(*) = large work item
+
 ## Text
 
 * [x] Basic rendering
 * [ ] [Font selection and fallback](https://drafts.csswg.org/css-fonts/#font-matching-algorithm): consider [Skribo](https://github.com/linebender/skribo) + [font-kit](https://github.com/servo/font-kit)
-* [ ] Better shaping through more correct use of Harfbuzz
 * [ ] `@font-face`
 * [ ] Bidi (depending on locales we care about)
 
@@ -25,7 +26,7 @@
   * [ ] Baselines and `vertical-align`
   * [x] Inline-level independent formatting contexts such as `inline-block`
   * [ ] Margin collapsing
-  * [ ] Floats and clearing
+  * [ ] Floats and clearing (*)
 * [x] `position: absolute`
 * [ ] `position: fixed`
 * [ ] Generated content (`::before`, `::after`, `display: list-item`, …)
@@ -33,7 +34,8 @@
   * [x] Layout support (sizing is different)
   * [x] Construct replaced boxes for `<img>`
   * [ ] For other HTML element types as appropriate
-* [ ] Tables (some, but not necessarily a full implementation required)
-* [ ] Flexbox
+* [ ] Tables (some, but not necessarily a full implementation required) (*)
+* [ ] Flexbox (*)
 * [ ] Transforms
 * [ ] Transitions and animations (consider skipping intermediate transition states and going directly to end keyframe)
+* [ ] Incremental layout (*)
