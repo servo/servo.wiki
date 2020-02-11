@@ -1,3 +1,5 @@
+(*) = large amount of work
+
 # Mobile web compat
 
 * 2d canvas
@@ -8,7 +10,8 @@
 * SVG (https://github.com/servo/servo/issues/12973)
 * window getter (https://github.com/servo/servo/pull/19904)
 * document encoding (https://github.com/servo/servo/issues/6414)
-* OverrideBuiltins (https://heycam.github.io/webidl/#OverrideBuiltins)
+* (unsure) OverrideBuiltins (https://heycam.github.io/webidl/#OverrideBuiltins)
+* (unsure) Cross-origin wrappers (https://github.com/annevk/html-cross-origin-objects) (*)
 
 # WebXR experiences
 
@@ -56,7 +59,6 @@ Major features:
   * ??? some subset is implemented
 * iframe sandbox 
 * ReadableStream (https://github.com/servo/servo/issues/21482)
-* Cross-origin wrappers (https://github.com/annevk/html-cross-origin-objects) (*)
 * SharedWorker (https://github.com/servo/servo/issues/7458)
 * ServiceWorker (https://github.com/servo/servo/issues/11091) (*)
   * push API
