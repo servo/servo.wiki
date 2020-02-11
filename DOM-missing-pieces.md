@@ -12,6 +12,8 @@
 * document encoding (https://github.com/servo/servo/issues/6414)
 * (unsure) OverrideBuiltins (https://heycam.github.io/webidl/#OverrideBuiltins)
 * (unsure) Cross-origin wrappers (https://github.com/annevk/html-cross-origin-objects) (*)
+* about:blank origin (https://github.com/servo/servo/issues/25607)
+* javascript url handling (https://github.com/servo/servo/issues/24901)
 
 # WebXR experiences
 
