@@ -16,6 +16,11 @@
 * webgl 1
   * completeness; cross-platform
   * remove dependency on GL compat mode
+* OffscreenCanvas (https://github.com/servo/servo/issues/14627)
+  * transferring control
+  * committing
+  * blobs
+  * webgl offscreen canvas
 * WebRTC
   * peer connections
   * ??? many other pieces
@@ -46,10 +51,6 @@ Major features:
   * event retargetting (https://github.com/servo/servo/issues/23591)
 * Sequential focus navigation (https://github.com/servo/servo/issues/3982)
 * IndexedDB (https://github.com/servo/servo/issues/6963) (*)
-* OffscreenCanvas (https://github.com/servo/servo/issues/14627)
-  * transferring control
-  * committing
-  * blobs
 * CSP (https://github.com/servo/servo/issues/4577)
   * ??? some subset is implemented
 * iframe sandbox 
