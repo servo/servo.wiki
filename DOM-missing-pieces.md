@@ -7,7 +7,8 @@
   * dashing
 * forms
   * `<select>` (https://github.com/servo/servo/issues/3551)
-* SVG (https://github.com/servo/servo/issues/12973)
+  * embedder widgets
+* SVG (https://github.com/servo/servo/issues/12973) (*)
 * window getter (https://github.com/servo/servo/pull/19904)
 * document encoding (https://github.com/servo/servo/issues/6414)
 * (unsure) OverrideBuiltins (https://heycam.github.io/webidl/#OverrideBuiltins)
