@@ -36,6 +36,9 @@
   * [ ] For other HTML element types as appropriate
 * [ ] Tables (some, but not necessarily a full implementation required) (*)
 * [ ] Flexbox (*)
+* [ ] Incremental layout (*)
+
+P2:
+
 * [ ] Transforms
 * [ ] Transitions and animations (consider skipping intermediate transition states and going directly to end keyframe)
-* [ ] Incremental layout (*)
