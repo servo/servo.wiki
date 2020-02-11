@@ -8,6 +8,7 @@
 * SVG (https://github.com/servo/servo/issues/12973)
 * window getter (https://github.com/servo/servo/pull/19904)
 * document encoding (https://github.com/servo/servo/issues/6414)
+* OverrideBuiltins (https://heycam.github.io/webidl/#OverrideBuiltins)
 
 # WebXR experiences
 
@@ -61,7 +62,6 @@ Major features:
   * push API
   * cache API
 * Selection (https://github.com/servo/servo/issues/7492)
-* OverrideBuiltins (https://heycam.github.io/webidl/#OverrideBuiltins)
 * SharedArrayBuffer
 * audit uses of DOM objects' associated realm vs. incumbent global's realm
 * geolocation
