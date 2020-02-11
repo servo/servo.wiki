@@ -3,10 +3,8 @@
 * [x] Basic rendering
 * [ ] [Font selection and fallback](https://drafts.csswg.org/css-fonts/#font-matching-algorithm): consider [Skribo](https://github.com/linebender/skribo) + [font-kit](https://github.com/servo/font-kit)
 * [ ] Better shaping through more correct use of Harfbuzz
-* [ ] Maybe evaluate YesLogic’s [allsorts](https://github.com/yeslogic/allsorts) as an alternative to HarfBuzz?
 * [ ] `@font-face`
-* [ ] Bidi
-* [ ] Vertical text
+* [ ] Bidi (depending on locales we care about)
 
 ## CSS features
 
@@ -17,12 +15,6 @@
 * [x] Basic box model: margins, borders, padding
 * [x] `min/max-width/height`
 * [x] Intrinsic sizing
-* [ ] Writing modes
-  * [x] Write layout code in [flow-relative](https://drafts.csswg.org/css-writing-modes/#flow-relative) directions and dimensions instead of [physical](https://drafts.csswg.org/css-writing-modes/#physical)
-  * [ ] [Orthogonal flows](https://drafts.csswg.org/css-writing-modes/#orthogonal-flows)
-* [ ] Fragmentation
-  * [ ] Simple(r) cases where a break is at a single point of the tree
-  * [ ] [Parallel flows](https://drafts.csswg.org/css-break/#parallel-flows)
 * [ ] Paint ordering, `z-index`, and stacking contexts
 * [ ] Flow layout (a.k.a. blocks and inlines)
   * [x] Construct anonymous block boxes as needed
@@ -41,9 +33,7 @@
   * [x] Layout support (sizing is different)
   * [x] Construct replaced boxes for `<img>`
   * [ ] For other HTML element types as appropriate
-* [ ] Tables
-* [ ] Multicol
+* [ ] Tables (some, but not necessarily a full implementation required)
 * [ ] Flexbox
-* [ ] Grid
 * [ ] Transforms
-* [ ] Transitions and animations
+* [ ] Transitions and animations (consider skipping intermediate transition states and going directly to end keyframe)
