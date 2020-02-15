@@ -14,5 +14,6 @@
 * add and implement the `createImageBitmap` method that takes no extra x/y/w/h parameters in `component/script/dom/webidls/Window.webidl`, handling the HTMLCanvasElement and OffscreenCanvas types from the possible image sources
 
 **Subsequent steps**:
-* implement several remaining image source types (HTMLImageElement, ImageData, ImageBitmap, HTMLVideoElement)
+* implement several remaining image source types (HTMLImageElement, ImageData, ImageBitmap)
 * implement the `createImageBitmap` overload that accepts x/y/w/h parameters
+* implement support for ImageBitmaps as canvas image sources in `components/script/canvas_state.rs`
