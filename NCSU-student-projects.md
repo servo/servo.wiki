@@ -11,6 +11,6 @@ For Servo-specific questions (where code is located; system architecture; questi
 #### Project ideas
 * Implement offscreen canvas blobs, control transfers, and committing
 * Implement headless mode on Windows via ANGLE
-* Implement subset of [webrtc peer connections](https://w3c.github.io/webrtc-pc/#dom-rtcpeerconnection)
+* Implement subset of [webrtc data channels](https://w3c.github.io/webrtc-pc/#dom-rtcdatachannel)
 * Implement support for [dynamic module imports](https://github.com/servo/servo/issues/25439) and/or [worker modules](https://github.com/servo/servo/issues/23308) (check with cybai)
 * support non-utf8 [document encodings](https://github.com/servo/servo/issues/6414)
