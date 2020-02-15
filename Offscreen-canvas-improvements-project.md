@@ -1,5 +1,3 @@
-# Implement JS support for several missing WebAudio node types
-
 **Background information**: Major browsers support [the OffscreenCanvas standard](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas) which can be used to create drawing canvases that are not tied to a HTML canvas element visible on the page. Servo is a new, experimental browser that supports some of the offscreen canvas API; the goal of this project is fix several bugs known to cause significant test failures as well as add some missing features.
 
 **Tracking issue**: (please ask questions in these issues)
