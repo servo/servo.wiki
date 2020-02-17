@@ -1,5 +1,4 @@
 **Background information**: Major browsers support parsing HTML content that does not provide an HTTP `Content-Encoding` header but declares it inline in the page in a `<meta>` element instead. This causes the bytes of the page to be reinterpreted in the requested [character encoding](https://en.wikipedia.org/wiki/Character_encoding). The goal of this project is to implement support for this delayed encoding interpretation in Servo as well, which will increase the [number of passing tests](https://github.com/servo/servo/issues/24898) and improve compatibility with existing web content that relies on this feature.
-https://html.spec.whatwg.org/multipage/parsing.html#encoding-sniffing-algorithm
 
 **Tracking issue**: (please ask questions in these issues)
 * https://github.com/servo/html5ever/issues/18
