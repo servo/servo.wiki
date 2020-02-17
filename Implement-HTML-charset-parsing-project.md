@@ -11,7 +11,7 @@
 **Initial steps**:
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list (be sure to subscribe to it first!) introducing your group and asking any necessary questions
 * create a new `prescan.rs` module in the [html5ever repository](https://github.com/servo/html5ever/tree/master/html5ever/src) and implement the [byte stream prescanning algorithm](https://html.spec.whatwg.org/multipage/parsing.html#prescan-a-byte-stream-to-determine-its-encoding).
-  * add a new public function which accepts a [`&[u8]`](https://doc.rust-lang.org/std/primitive.slice.html) argument and returns `Result<&'static Encoding, AbortReason>` where AbortReason is an [enum](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html) representing  `not enough bytes` or `no encoding detected within the first 1024 characters`.
+  * add a new public function which accepts a [`&[u8]`](https://doc.rust-lang.org/std/primitive.slice.html) argument and returns `Result<&'static Encoding, AbortReason>` where AbortReason is an [enum](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html) representing  `not enough bytes` or `no encoding detected within the first 1024 bytes`.
   * use [Encoding::for_label](https://docs.rs/encoding_rs/0.8.22/encoding_rs/struct.Encoding.html#method.for_label) to convert a named charset into an Encoding value
 * add [unit tests](https://doc.rust-lang.org/book/ch11-01-writing-tests.html) that cover success and failure cases for the algorithm (use `cargo test prescan` to run tests defined in the new `prescan.rs` module)
 
