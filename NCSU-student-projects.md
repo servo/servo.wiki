@@ -7,10 +7,10 @@ For Servo-specific questions (where code is located; system architecture; questi
 ### Projects
 
 * Implement the [ImageBitmap](https://github.com/servo/servo/wiki/Implement-ImageBitmap-project) web API
+* Implement [charset prescanning](https://github.com/servo/servo/wiki/Implement-HTML-charset-parsing-project) for the HTML parser
 
 #### Project ideas
 * Implement offscreen canvas blobs, control transfers, and committing
 * Implement headless mode on Windows via ANGLE
 * Implement subset of [webrtc data channels](https://w3c.github.io/webrtc-pc/#dom-rtcdatachannel)
 * Implement support for [dynamic module imports](https://github.com/servo/servo/issues/25439) and/or [worker modules](https://github.com/servo/servo/issues/23308) (check with cybai)
-* support non-utf8 [document encodings](https://github.com/servo/servo/issues/6414)
