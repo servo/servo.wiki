@@ -8,6 +8,7 @@ For Servo-specific questions (where code is located; system architecture; questi
 
 * Implement the [ImageBitmap](https://github.com/servo/servo/wiki/Implement-ImageBitmap-project) web API
 * Implement [charset prescanning](https://github.com/servo/servo/wiki/Implement-HTML-charset-parsing-project) for the HTML parser
+* Implement support for [WebWorker module scripts](https://github.com/servo/servo/wiki/Implement-worker-modules)
 
 #### Project ideas
 * Implement offscreen canvas blobs, control transfers, and committing
