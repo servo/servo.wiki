@@ -19,7 +19,9 @@
 # WebXR experiences
 
 * WebGL 2
-  * large parts of it
+  * teximage
+  * compressed textures
+  * ???
 * webgl 1
   * completeness; cross-platform
   * remove dependency on GL compat mode
