@@ -19,9 +19,13 @@
 # WebXR experiences
 
 * WebGL 2
-  * teximage
+  * teximage/texsubimage
   * compressed textures
-  * ???
+  * vertex array objects
+  * UBO indexed parameters
+  * multiple render targets
+  * vertex attributes
+  * framebuffer/renderbuffer/texstorage
 * webgl 1
   * completeness; cross-platform
   * remove dependency on GL compat mode
