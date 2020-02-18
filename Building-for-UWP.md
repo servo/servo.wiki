@@ -28,12 +28,7 @@ To make a Windows arm64 build:
 1. Press the "> Remote machine" button to build and then launch the UWP app on a remote device.
 
 To make a build with a debug version of ANGLE for investigating GL issues:
-1. Clone https://github.com/servo/ms-angle/ and switch to the `servo-master` branch
-1. Build the solution in ms-angle/winrt/10/src/angle.sln for the appropriate platform
-1. Remove the ANGLE Nuget package from ServoApp.sln
-1. Add EGL.dll and GLESv2.dll from ms-angle/winrt/10/src/Debug_[arm64|x64] to the appropriate ServoApp build configuration and ensure they are packaged (Properties -> Content: True)
-1. Add ms-angle/include to "Additional Include Directories" in the solution "C/C++ -> General" properties
-1. Add ms-angle/winrt/10/src/Debug_[arm64|x64]/lib to "Additional Library Directories" in the solution "Linker -> General" properties
-1. Add `libEGL.lib;libGLESv2.lib` to "Additional Dependencies" in the solution "Linker -> Input" properties
-1. Modify Servo's `python/servo/build_commands.py` to add ms-angle/winrt/10/src/Debug_[arm64|x64]/lib to the LIB environment variable instead of the path that includes ANGLE.WindowsStore.Servo
-1. Perform the appropriate build for Servo and ServoApp per earlier instructions
+1. Follow https://github.com/servo/servo/wiki/Publishing-a-new-ANGLE-NuGet-version without publishing any new package
+1. Make Debug releases by changing the appropriate flags in the gn setup
+1. Remove the ANGLE nuget package that's current installed for Servo, and add a new package location which points at the local ANGLE source directory.
+1. Install the new package from the local package location.
