@@ -27,3 +27,11 @@ target_cpu = "arm64"
 is_clang = false
 is_debug = false
 ```
+
+
+### Creating a debug package
+
+```
+nuget  pack nuget/angle.nuspec -Properties Configuration=Debug -Suffix debug
+then refer to $configuration$ in the .nuspec file.
+```
