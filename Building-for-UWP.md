@@ -28,7 +28,12 @@ To make a Windows arm64 build:
 1. Press the "> Remote machine" button to build and then launch the UWP app on a remote device.
 
 To make a build with a debug version of ANGLE for investigating GL issues:
-1. Follow https://github.com/servo/servo/wiki/Publishing-a-new-ANGLE-NuGet-version without publishing any new package
-1. Make Debug releases by changing the appropriate flags in the gn setup
-1. Remove the ANGLE nuget package that's current installed for Servo, and add a new package location which points at the local ANGLE source directory.
-1. Install the new package from the local package location.
+1. Open the NuGet Package manager, select "Include prereleases", and select the appropriate -debug package of ANGLE.WindowsStore.Servo:
+![NuGet Package Manager](https://user-images.githubusercontent.com/403333/75180951-d0a13b80-5702-11ea-846e-babb3cf70f8d.png)
+1. Configure Visual Studio to allow code other than Just My Code to be debugged:
+![Debug Options](https://user-images.githubusercontent.com/403333/75180084-16f59b00-5701-11ea-90ac-7089aef1b51a.png)
+1. Start a debugging session, open the Modules window (Debug | Windows | Modules), find the entry for libEGL, and select "Load Symbols":
+![Debug Modules Window](https://user-images.githubusercontent.com/403333/75180392-ba46b000-5701-11ea-9944-7c514f1542a4.png)
+1. The symbols can be found in the folder `packages\ANGLE.WindowsStore.Servo.VERSION\bin\UAP\ARCH`, and the source (for step debugging) can be found in `packages\ANGLE.WindowsStore.Servo.VERSION\src`.
+
+See [Publishing a new Nuget ANGLE version](https://github.com/servo/servo/wiki/Publishing-a-new-ANGLE-NuGet-version) for how the nuget debug package is created.
