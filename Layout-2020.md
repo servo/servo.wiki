@@ -110,7 +110,7 @@ In no particular order:
 * [x] Compile both layout engines on CI, gating PR merges
 * [x] Maintain separate web-platform-tests metadata (set of tests to run and their expected results) for both layout engines
 * [x] Run web-platform-tests on CI for both layout engines, gating PR merges
-* [ ] Grow the set of tests that run for 2020 (it’ll start small) to cover as much of CSS as 2013, as corresponding features are implemented
+* [x] Grow the set of tests that run for 2020 (it’ll start small) to cover as much of CSS as 2013, as corresponding features are implemented
 
 ## Text
 
@@ -149,7 +149,7 @@ In no particular order:
   * [ ] Margin collapsing
   * [ ] Floats and clearing
 * [x] `position: absolute`
-* [ ] `position: fixed`
+* [x] `position: fixed`
 * [ ] Generated content (`::before`, `::after`, `display: list-item`, …)
 * [ ] Replaced elements/boxes (such as `<img>`)
   * [x] Layout support (sizing is different)
