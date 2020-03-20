@@ -87,6 +87,8 @@ Label for issues and PRs: [A-layout/2020](https://github.com/servo/servo/labels/
 
 [GitHub “Project”](https://github.com/servo/servo/projects/22)
 
+[WPT reftests regressions report](https://community-tc.services.mozilla.com/api/index/v1/task/project.servo.layout-2020-regressions-report/artifacts/public/regressions.html)
+
 **Disclaimer**: the lists below are not exhaustive.
 
 In no particular order:
