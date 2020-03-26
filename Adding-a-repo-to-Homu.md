@@ -4,9 +4,9 @@
 
 Repos in the Servo organization should have branch protection set so that only @bors-servo may push to the master branch. Check the "include administrators" box as well. 
 
-## settings -> Collaborators & teams -> teams
+## settings -> manage access -> invite teams or people
 
-Give `write` access to the `Robots` team. Give `admin` access to the `Admin-perms` team. Optionally give `read` access to the `cargo publish` team. Optionally give `write` access to the `Developers` team. 
+Give `write` access to the `servo/robots` team. Give `admin` access to the `Admin-perms` team. Optionally give `read` access to the `cargo publish` team. Optionally give `write` access to the `Developers` team. 
 
 # To enable [[Homu]] on a repo
 
