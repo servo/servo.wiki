@@ -1,4 +1,4 @@
-Welcome to Servo! We're going to implement a very small new API in Servo that can be accessed by web content through JavaScript. [Jeena Lee](http://jeenalee.com/), a former Rails Girls Summer of Code participant with Servo, has written up a [thorough guide](https://gist.github.com/jdm/cca7e1d6984d508ca78860b66bcac7ee) describing how to implement the imaginary [Doge](https://jeenalee.github.io/doge-standard/) web standard.
+Welcome to Servo! We're going to implement a very small new API in Servo that can be accessed by web content through JavaScript. [Jeena Lee](http://jeenalee.com/), a former Rails Girls Summer of Code participant with Servo, has written a [thorough guide](https://gist.github.com/jdm/cca7e1d6984d508ca78860b66bcac7ee) describing how to implement the imaginary [Doge](https://jeenalee.github.io/doge-standard/) web standard.
 
 As part of applying to be a RGSoC candidate for Servo, please consider making time to:
 * follow the guide and implement the Doge API as described
