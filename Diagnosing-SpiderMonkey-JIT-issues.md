@@ -3,10 +3,7 @@ When a profile shows significant time every frame being spent in JIT compilation
 1. Build with `--features jitspew`.
 1. Add cargo features for `jitspew` to ports/libsimpleservo/{api,capi}, components/servo, and components/script that enable js/jitspew
 1. Build with `--features jitspew`
-1. For UWP:
-* add a `SetEnvironmentVariable(L"IONFLAGS", L"");` to the start of `Servo::Servo()` in support/hololens/ServoApp/ServoControl/Servo.cpp
-1. For desktop platforms:
-* set the IONFLAGS environment variable when running with `mach run`
+1. Set the IONFLAGS environment variable when running Servo (for UWP, add a `SetEnvironmentVariable(L"IONFLAGS", L"");` to the start of `Servo::Servo()` in support/hololens/ServoApp/ServoControl/Servo.cpp)
 1. Useful IONFLAGS values:
 * `scripts` - print a message every time IonMonkey starts compiling a script. Useful to determine if the JIT is actually thrashing a bunch when performance is poor.
 * `bailouts,osi` - print messages that point out specific JITted functions that get invalidated at runtime. These end up trigger recompilations if they keep being run, and contain line and column numbers.
