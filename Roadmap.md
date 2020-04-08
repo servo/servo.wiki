@@ -6,7 +6,7 @@ Our long-term plan is to:
 Our 2020 goals for Servo - especially the Mozilla staff - are [aligned with](https://blog.servo.org/2018/03/09/servo-and-mixed-reality/) the Mixed Reality efforts at Mozilla:
  * Release a public Firefox Reality application to the Windows Store that is built on Servo and works with any Windows Mixed Reality headset, focused on delivering high quality immersive web experiences
  * Contribute to relevant standards such as as [WebXR](https://github.com/immersive-web/), based on implementation experience on new platforms
- * Achieving competitive performance and compatibility of new and existing mixed reality web content
+ * Achieve competitive performance and compatibility with new and existing mixed reality web content
 
 There are also existing areas that we will continue to work on:
  * Ship [WebRender](https://wiki.mozilla.org/Quantum#Quantum_Render) in Firefox
