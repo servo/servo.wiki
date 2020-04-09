@@ -1,0 +1,9 @@
+* https://hubs.mozilla.com/
+* http://account.microsoft.com
+* https://servo.org/hl-home/
+* https://joshmatthews.net/webxr-particles/
+* https://threejs.org/examples/
+* https://www.babylonjs.com/
+* https://aframe.io/examples/
+* https://threejs.org/examples/webxr_vr_lorenzattractor.html (example of fullscreen three.js content)
+* https://playground.babylonjs.com/full.html#LPTLZM (example of fullscreen BB.js playground content)
