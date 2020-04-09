@@ -5,5 +5,6 @@
 * https://threejs.org/examples/
 * https://www.babylonjs.com/
 * https://aframe.io/examples/
+* http://webglsamples.org/WebGL2Samples/
 * https://threejs.org/examples/webxr_vr_lorenzattractor.html (example of fullscreen three.js content)
 * https://playground.babylonjs.com/full.html#LPTLZM (example of fullscreen BB.js playground content)
