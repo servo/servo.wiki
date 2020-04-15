@@ -22,7 +22,7 @@
 1. Open a terminal to the root of the Servo repository.
 1. `python mach build -r --uwp --win-arm64`
 1. When the build is complete, select the "Release" and "ARM64" build configuration in Visual Studio.
-1. Press the "> Remote machine" button to build and then launch the UWP app on a remote device.
+1. Press the "> Device" button to build and then launch the UWP app on a connected device.
 
 ### Make a build with a debug version of ANGLE for investigating GL issues
 1. Open the NuGet Package manager, select "Include prereleases", and select the appropriate -debug package of ANGLE.WindowsStore.Servo:
