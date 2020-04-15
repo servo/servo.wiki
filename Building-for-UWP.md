@@ -1,5 +1,6 @@
 ### Set up the required build pieces
 1. Install [Python 2](https://www.python.org/downloads/release/python-2716/) and [Python 3](https://www.python.org/downloads/release/python-374/)
+1. Set up virtualenv for Python 2 by running `path\to\python2.exe -m pip install virtualenv`
 1. Set the `PYTHON3` environment variable to point to a python3 executable.
 1. Install [Windows 10 SDK, version 1809 (10.0.17763.0)](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive) and Visual Studio 2019
 1. (optional) Install the [HoloLens 2 emulator](https://docs.microsoft.com/en-us/windows/mixed-reality/using-the-hololens-emulator)
@@ -8,19 +9,19 @@
 
 ### Make a debug build
 1. Open a terminal to the root of the Servo repository.
-1. `python mach build -d --uwp`
+1. `path\to\python2.exe mach build -d --uwp`
 1. When the build is complete, select the "Debug" and "x64" build configurations in Visual Studio.
 1. Press the "> Local Machine" button to build and launch the UWP app.
 
 ### Make a release build
 1. Open a terminal to the root of the Servo repository.
-1. `python mach build -r --uwp`
+1. `path\to\python2.exe mach build -r --uwp`
 1. When the build is complete, select the "Release" and "x64" build configurations in Visual Studio.
 1. Press the "> Local Machine" button to build and launch the UWP app.
 
 ### Make a Windows arm64 build
 1. Open a terminal to the root of the Servo repository.
-1. `python mach build -r --uwp --win-arm64`
+1. `path\to\python2.exe mach build -r --uwp --win-arm64`
 1. When the build is complete, select the "Release" and "ARM64" build configuration in Visual Studio.
 1. Press the "> Device" button to build and then launch the UWP app on a connected device.
 
