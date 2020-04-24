@@ -6,6 +6,7 @@
 # Testing
 
 * App behaviours:
+  * launching without openxr runtime installed
   * scrolling
   * entering URLs
   * going back and forwards in history
