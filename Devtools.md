@@ -19,9 +19,9 @@ Follow the [steps on MDN](https://developer.mozilla.org/en-US/docs/Tools/about:d
 1. In desktop Firefox, go to `about:debugging` and add `localhost:[port]` as a new remote target
 1. Connect to the new target, and accept the new devtools connection in the Firefox Reality window
 
-### Running Firefox Reality in the HoloLens emulator
+### Running Firefox Reality in a HoloLens (device or emulator)
 
 1. Launch Firefox Reality, press the devtools button to get the port number
-1. Launch the emulator's device portal to get the device IP address
+1. Launch the HoloLens' device portal to get the device IP address
 1. In desktop Firefox, to go `about:debugging` and add `[ip]:[port]` as a new remote target
-1. Connect to the new target, and accept the new devtools connection in the Firefox Reality window in the emulator
+1. Connect to the new target, and accept the new devtools connection in the Firefox Reality window on the device
