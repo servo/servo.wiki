@@ -8,8 +8,20 @@ You can use the `--devtools` option to have Servo open a Devtools port for you. 
 
 ## Connecting from Firefox
 
-Follow the [step on MDN](https://developer.mozilla.org/en-US/docs/Tools/Remote_Debugging/Firefox_for_Android#On_the_desktop_2) to enable remote debugging, then follow the [next step on MDN](https://developer.mozilla.org/en-US/docs/Tools/Remote_Debugging/Firefox_for_Android#On_the_desktop_4) to connect to Servo like a remote device.
+Follow the [steps on MDN](https://developer.mozilla.org/en-US/docs/Tools/about:debugging) to connect to Servo like a remote device.
 
-## Connecting via WebIDE
+## Connecting to Firefox Reality
 
-@TODO https://developer.mozilla.org/en-US/docs/Tools/WebIDE/Setting_up_runtimes#Remote_runtime
+### Running Firefox Reality on desktop Windows:
+
+1. Run a command prompt as administrator, then run `checknetisolation loopbackexempt -is -n=MozillaFoundation.FirefoxReality_k8h5m1m6r2tyc` (this disables server loopback isolation)
+1. Launch Firefox Reality, press the devtools button to get the port number
+1. In desktop Firefox, go to `about:debugging` and add `localhost:[port]` as a new remote target
+1. Connect to the new target, and accept the new devtools connection in the Firefox Reality window
+
+### Running Firefox Reality in the HoloLens emulator
+
+1. Launch Firefox Reality, press the devtools button to get the port number
+1. Launch the emulator's device portal to get the device IP address
+1. In desktop Firefox, to go `about:debugging` and add `[ip]:[port]` as a new remote target
+1. Connect to the new target, and accept the new devtools connection in the Firefox Reality window in the emulator
