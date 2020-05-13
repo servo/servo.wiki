@@ -16,7 +16,7 @@ Give `write` access to the `servo/robots` team. Give `admin` access to the `Admi
   * Payload URL: `http://build.servo.org:54856/github`;
   * Content type: `application/json`;
   * Secret: `gh-webhook-secret` in `/srv/pillar/homu.sls` on the buildbot master;
-  * Events: "Let me select individual events.", and tick "Pull Request", "Push", "Issue Comment", "Check Runs", "Check Suites", and "Status".
+  * Events: "Let me select individual events.", and tick "Pull Request", "Pull Request Reviews", "Push", "Issue Comment", "Check Runs", "Check Suites", and "Status".
 
 3. Go to http://travis-ci.org and enable Travis for the repository. Make sure to enable auto-cancellation for the PR, but leave the auto-cancellation for branches unchanged.
 
