@@ -162,4 +162,4 @@ In no particular order:
 * [ ] Flexbox
 * [ ] Grid
 * [x] Transforms
-* [ ] Transitions and animations
+* [x] Transitions and animations
