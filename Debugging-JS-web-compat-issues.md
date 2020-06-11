@@ -7,6 +7,7 @@
 * RUST_LOG=net::http_loader, then compare the output against the network monitor for the same site in Firefox
 * RUST_LOG=ws,net::websocket_loader, then look for unexpected websocket failures
 * use `--userscripts=resources/user-agent-js` and modify `resources/user-agent-js/00.example.js` to add polyfills or stubs for missing web APIs
+* add `onunhandledrejection = function(e) { console.error(e.reason); }` to a user script
 
 ## Preferences to bypass some missing APIs
 
