@@ -8,6 +8,7 @@
 * RUST_LOG=ws,net::websocket_loader, then look for unexpected websocket failures
 * use `--userscripts=resources/user-agent-js` and modify `resources/user-agent-js/00.example.js` to add polyfills or stubs for missing web APIs
 * add `onunhandledrejection = function(e) { console.error(e.reason); }` to a user script
+* if in lldb in a C++ spidermonkey stack frame, use `call DumpBacktrace(cx)` to see the current JS backtrace in stdout
 
 ## Preferences to bypass some missing APIs
 
