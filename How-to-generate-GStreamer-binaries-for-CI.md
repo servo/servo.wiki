@@ -98,20 +98,20 @@ $ schroot --chroot gst
 (gst)$ PATH=/usr/lib/ccache/:${PATH} make -j8 install
 ```
 
-## compile glib 2.48
+## compile glib 2.54
 
 ```sh
 (gst)$ cd ~
 (gst)$ git clone https://gitlab.gnome.org/GNOME/glib.git
 (gst)$ cd glib
-(gst)$ git checkout -b work origin/glib-2-48
+(gst)$ git checkout -b work origin/glib-2-54
 (gst)$ mkdir mybuild
 (gst)$ cd mybuild
 (gst)$ ../autogen.sh --prefix=/opt/gst
 (gst)$ PATH=/usr/lib/ccache/:${PATH} make -j8 install
 ```
 
-## install Python 3.5
+## install Python 3.5.2
 
 [Pyenv](https://github.com/pyenv/pyenv) is a project that allows the automation of installing and executing, in the user home directory, multiple versions of Python.
 
@@ -130,7 +130,7 @@ We will install the last available version of [meson](http://mesonbuild.com/) in
 (gst)$ export PATH=${HOME}/.local/bin:${PATH}
 ```
 
-## build GStreamer 1.16
+## build GStreamer 1.16.2
 
 `PKG_CONFIG_PATH` is exported to expose the compiled versions of ffmpeg and glib. Notice that the libraries are installed in `/opt/lib` in order to avoid the dispersion of pkg-config files.
 
@@ -140,6 +140,7 @@ We will install the last available version of [meson](http://mesonbuild.com/) in
 (gst)$ git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
 (gst)$ cd gst-build
 (gst)$ git checkout -b work origin/1.16
+(gst)$ git checkout 1.16.2
 (gst)$ meson -Dpython=disabled -Dlibav=enabled -Dugly=disabled -Dbad=enabled -Ddevtools=disabled -Drtsp_server=disabled -Domx=disabled -Dvaapi=disabled -Dsharp=disabled -Dintrospection=disabled -Dgst-plugins-bad:iqa=disabled -Dges=disabled -Dlibnice=enabled -Dgst-plugins-bad:webrtc=enabled -Dlibnice:crypto-library=openssl -Dlibnice:tests=disabled --prefix=/opt/gst build --libdir=lib
 (gst)$ cd subprojects/gst-plugins-base && git cherry-pick 5f19e83f14bf29a31b76684181396080aa228113 ; cd ~/gst-build
 (gst)$ ninja -C build install
