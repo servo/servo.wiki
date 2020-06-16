@@ -117,7 +117,7 @@ $ schroot --chroot gst
 
 ```sh
 (gst)$ curl -L https://github.com/pyenv/pyenv-installer/raw/master/bin/pyenv-installer | bash
-(gst)$ ~/.pyenv/bin/pyenv install 3.5.0
+(gst)$ ~/.pyenv/bin/pyenv install 3.5.2
 ```
 
 ## Install meson 0.50
@@ -126,7 +126,7 @@ We will install the last available version of [meson](http://mesonbuild.com/) in
 
 ```sh
 (gst)$ cd ~
-(gst)$ ~/.pyenv/versions/3.5.0/bin/pip3 install --user meson
+(gst)$ ~/.pyenv/versions/3.5.2/bin/pip3 install --user meson
 (gst)$ export PATH=${HOME}/.local/bin:${PATH}
 ```
 
