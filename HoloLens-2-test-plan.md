@@ -14,6 +14,8 @@
   * devtools button produces popup 
   * badssl.com produces usable cert error page
   * in-app devtools console is usable
+  * desktop keyboard events work
+  * on-screen keyboard events work
 
 * Demos:
   * Fluid rendering on all demos
