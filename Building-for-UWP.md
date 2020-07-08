@@ -3,8 +3,7 @@
 1. Set up virtualenv for Python 2 by running `path\to\python2.exe -m pip install virtualenv`
 1. Set the `PYTHON3` environment variable to point to a python3 executable.
 1. Install [Windows 10 SDK, version 1809 (10.0.17763.0)](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive) and Visual Studio 2019
-* download https://aka.ms/vs/16/release/vs_buildtools.exe
-* from a powershell terminal, run [this command](https://github.com/servo/taskcluster-config/blob/818d3db243c886185c1744aade4d4323bfbb27b3/config/windows-first-boot.ps1#L77-L94) 
+* from a powershell terminal, run [these commands](https://github.com/servo/taskcluster-config/blob/818d3db243c886185c1744aade4d4323bfbb27b3/config/windows-first-boot.ps1#L76-L94) 
 6. (optional) Install the [HoloLens 2 emulator](https://docs.microsoft.com/en-us/windows/mixed-reality/using-the-hololens-emulator)
 1. Open `support/hololens/ServoApp.sln` in Visual Studio 2019
 1. Activate [Developer Mode](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development?OCID=WinClient_Ver1703_Settings_DevMode) (Settings -> For developers -> Developer mode) if it is not already active.
