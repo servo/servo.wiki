@@ -19,7 +19,7 @@
 1. When the build is complete, select the "Release" and "x64" build configurations in Visual Studio.
 1. Press the "> Local Machine" button to build and launch the UWP app.
 
-### (Option 3) Make a release Windows arm64 build
+### (Option 3) Make a release Windows arm64 build for HoloLens 2
 1. Open a terminal to the root of the Servo repository.
 1. `path\to\python2.exe mach build -r --uwp --win-arm64`
 1. When the build is complete, select the "Release" and "ARM64" build configuration in Visual Studio.
