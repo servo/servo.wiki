@@ -7,25 +7,25 @@
 1. Open `support/hololens/ServoApp.sln` in Visual Studio 2019
 1. Activate [Developer Mode](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development?OCID=WinClient_Ver1703_Settings_DevMode) (Settings -> For developers -> Developer mode) if it is not already active.
 
-### Make a debug build
+### (Option 1) Make a debug build
 1. Open a terminal to the root of the Servo repository.
 1. `path\to\python2.exe mach build -d --uwp`
 1. When the build is complete, select the "Debug" and "x64" build configurations in Visual Studio.
 1. Press the "> Local Machine" button to build and launch the UWP app.
 
-### Make a release build
+### (Option 2) Make a release build
 1. Open a terminal to the root of the Servo repository.
 1. `path\to\python2.exe mach build -r --uwp`
 1. When the build is complete, select the "Release" and "x64" build configurations in Visual Studio.
 1. Press the "> Local Machine" button to build and launch the UWP app.
 
-### Make a Windows arm64 build
+### (Option 3) Make a release Windows arm64 build
 1. Open a terminal to the root of the Servo repository.
 1. `path\to\python2.exe mach build -r --uwp --win-arm64`
 1. When the build is complete, select the "Release" and "ARM64" build configuration in Visual Studio.
 1. Press the "> Device" button to build and then launch the UWP app on a connected device.
 
-### Make a build with a debug version of ANGLE for investigating GL issues
+### (Sidebar) Make a build with a debug version of ANGLE for investigating GL issues
 1. Open the NuGet Package manager, select "Include prereleases", and select the appropriate -debug package of ANGLE.WindowsStore.Servo:
 ![NuGet Package Manager](https://user-images.githubusercontent.com/403333/75180951-d0a13b80-5702-11ea-846e-babb3cf70f8d.png)
 1. Configure Visual Studio to allow code other than Just My Code to be debugged:
