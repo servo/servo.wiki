@@ -8,19 +8,19 @@
 1. Open `support/hololens/ServoApp.sln` in Visual Studio 2019
 1. Activate [Developer Mode](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development?OCID=WinClient_Ver1703_Settings_DevMode) (Settings -> For developers -> Developer mode) if it is not already active.
 
-### (Option 1) Make a debug build
+### (Option 1) Make a debug desktop build
 1. Open a terminal to the root of the Servo repository.
 1. `path\to\python2.exe mach build -d --uwp`
 1. When the build is complete, select the "Debug" and "x64" build configurations in Visual Studio.
 1. Press the "> Local Machine" button to build and launch the UWP app.
 
-### (Option 2) Make a release build
+### (Option 2) Make a release desktop build
 1. Open a terminal to the root of the Servo repository.
 1. `path\to\python2.exe mach build -r --uwp`
 1. When the build is complete, select the "Release" and "x64" build configurations in Visual Studio.
 1. Press the "> Local Machine" button to build and launch the UWP app.
 
-### (Option 3) Make a release Windows arm64 build for HoloLens 2
+### (Option 3) Make a release arm64 build for HoloLens 2
 1. Open a terminal to the root of the Servo repository.
 1. `path\to\python2.exe mach build -r --uwp --win-arm64`
 1. When the build is complete, select the "Release" and "ARM64" build configuration in Visual Studio.
