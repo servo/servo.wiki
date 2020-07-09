@@ -8,8 +8,10 @@
 1. `gn args out/Debug-x86` [2] but with `is_debug = true`
 1. `gn args out/Debug-arm64` [2] but with `is_debug = true`
 1. `autoninja -C out/Release-x64`
+1. `autoninja -C out/Release-x86`
 1. `autoninja -C out/Release-arm64`
 1. `autoninja -C out/Debug-x64`
+1. `autoninja -C out/Debug-x86`
 1. `autoninja -C out/Debug-arm64`
 1. Increment the version number in `nuget/angle.nuspec`
 1. `nuget pack nuget/angle.nuspec -Properties Configuration=Release`
