@@ -11,11 +11,11 @@
   * entering URLs
   * going back and forwards in history
   * homepage button
-  * devtools button produces popup 
   * badssl.com produces usable cert error page
   * in-app devtools console is usable
   * desktop keyboard events work
   * on-screen keyboard events work
+  * fxr: protocol handler works
 
 * Demos:
   * Fluid rendering on all demos
