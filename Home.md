@@ -6,7 +6,6 @@
 * [[Roadmap]] - work in progress and milestones
 * [[Research]] - open questions
 * [[Remaining work]] - list of all major implementation projects remaining in Servo
-* [[Student projects]] - projects open to anyone, but designed to be appropriate for academic credit
 
 ## Development topics
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
