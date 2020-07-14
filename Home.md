@@ -20,15 +20,12 @@
 * [[Testing]]
 * [[Devtools]] - using Firefox's Devtools to troubleshoot pages in Servo
 * [[Tools]]
-* [[Building for Android]]
-* [[Building on ARM desktop Linux]]
 * [[Coding standards]]
 * [[Relevant-spec-links]] - List of the web specifications to use as references while implementing servo
 * [[Videos and presentations]] - About servo and some general background on browser implementation
 * [[General implementation and design notes]] - Key research and important topics for learning about browser implementation
-* [IRC](http://chat.mibbit.com/?server=irc.mozilla.org&channel=%23servo) - #servo on irc.mozilla.org ([Logs](http://logs.glob.uno/?c=mozilla%23servo))
+* [Matrix](https://chat.mozilla.org/#/room/#servo:mozilla.org)
 * [[DOM documentation]]
-* [[Compositor Layer Design]]
 * [[Incremental flow tree construction]]
 * [[Layout Overview]]
 * [[Tag label names and definitions]]
@@ -38,7 +35,6 @@
 
 * [[Infrastructure]]
 * [Bors's queue](http://build.servo.org/homu/queue/servo)
-* [Buildbot waterfall](http://build.servo.org/waterfall), [[Buildbot administration]]
 
 ## Random notes
 
