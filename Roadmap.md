@@ -12,6 +12,6 @@ There are also existing areas that we will continue to work on:
  * Ship [WebRender](https://wiki.mozilla.org/Quantum#Quantum_Render) in Firefox
  * Integrate [PathFinder](https://github.com/pcwalton/pathfinder/) into WebRender
  * Validate ongoing long-term experiments in the DOM implementation
- * Explore new implementations for layout that are performance and maintainable
+ * Explore new implementations for layout that are performant and maintainable
 
 Ongoing activities are best followed at the [projects](https://github.com/servo/servo/projects) pages, which will hold the backlog of work and related tasks.
