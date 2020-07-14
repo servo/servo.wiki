@@ -22,7 +22,6 @@
 * [[General implementation and design notes]] - Key research and important topics for learning about browser implementation
 * [Matrix](https://chat.mozilla.org/#/room/#servo:mozilla.org)
 * [[DOM documentation]]
-* [[Incremental flow tree construction]]
 * [[Layout Overview]]
 * [[Tag label names and definitions]]
 * [[Code review]]
