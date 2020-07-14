@@ -35,10 +35,3 @@
 
 * [[Governance]]
 * [[Expectations for reviewers|Reviewer]]
-* [[Github challenges]]
-
-## Older information
-
-[[Using Rust Spidermonkey Prototype]]  
-[[Using WebWorker Prototype]]  
-[[Priority of CSS Properties]]
