@@ -152,7 +152,9 @@ In no particular order:
   * [ ] Floats and clearing
 * [x] `position: absolute`
 * [x] `position: fixed`
-* [ ] Generated content (`::before`, `::after`, `display: list-item`, …)
+* [x] Generated content (`::before`, `::after`, `display: list-item`, …)
+  * [ ] Counters and ordered lists
+  * [ ] Quotes
 * [ ] Replaced elements/boxes (such as `<img>`)
   * [x] Layout support (sizing is different)
   * [x] Construct replaced boxes for `<img>`
