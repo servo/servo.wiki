@@ -1,5 +1,4 @@
 First, ensure that you are building Servo in release (optimized) mode with optimal debugging symbols:
-```
 In Cargo.toml:
 ```
 [profile.release]
