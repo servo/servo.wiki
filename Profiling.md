@@ -1,15 +1,26 @@
-First, ensure that you are building Servo in release (optimized) mode:
+First, ensure that you are building Servo in release (optimized) mode with optimal debugging symbols:
+In .servobuild:
 ```
- ./mach build --release
+rustflags = "-C force-frame-pointers=yes"
+```
+In Cargo.toml:
+```
+[profile.release]
+debug = true
+lto = false
+```
+```
+ ./mach build --release --profilemozjs
 ```
 
-Three ways to get profiling information about Servo's runs:
+Several ways to get profiling information about Servo's runs:
 * [Interval Profiling](#interval-profiling)
 * [TSV Profiling](#tsv-profiling)
 * [Generating Timelines](#generating-timelines)
 * [Built-in sampling profiler](#sampling-profiler)
 * [Using OSX Instruments](#using-osx-instruments)
 * [Using Magic Leap NVIDIA Nsight](#using-magic-leap-nvidia-nsight)
+* [Debugging JIT performance issues](https://github.com/servo/servo/wiki/Diagnosing-SpiderMonkey-JIT-issues)
 
 ## Interval Profiling
 
