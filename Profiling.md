@@ -1,7 +1,4 @@
 First, ensure that you are building Servo in release (optimized) mode with optimal debugging symbols:
-In .servobuild:
-```
-rustflags = "-C force-frame-pointers=yes"
 ```
 In Cargo.toml:
 ```
@@ -10,7 +7,7 @@ debug = true
 lto = false
 ```
 ```
- ./mach build --release --profilemozjs
+ ./mach build --release --with-frame-pointers
 ```
 
 Several ways to get profiling information about Servo's runs:
