@@ -16,7 +16,7 @@ In no particular order:
 
 * Prefer Rust `enum`s over inheritance or dynamic dispatch. Try to model in the Rust type system what tree structures are possible or impossible in CSS. (For example: direct children of an inline box are all inline-level boxes.)
 
-* Don’t mandate parallelism at every level of the tree(s), opportunistically parallelize some loops with `rayon`. This is hopefully enough to usually saturate available cores and maintain speedups. When floats are involved, disable parallelism for that block formatting context and pass around an `Option<&mut FloatRelatedStuff>`. Parallelism can be resumed within inner formatting contexts, if any.
+* Don’t mandate parallelism at every level of the tree(s), opportunistically parallelize some loops with `rayon`. This is hopefully enough to usually saturate available cores and maintain speedups. When floats are involved, disable parallelism for that block formatting context and pass around an `Option<&mut FloatContext>`. Parallelism can be resumed within inner formatting contexts, if any.
 
 * Separate the box tree from the fragment tree (as defined in CSS specs). Make their nodes atomically-reference-counted, and *mostly* immutable. (`AtomicRefCell` or similar is still acceptable, to consider on a case-by-case basis.) Make them [persistent](https://en.wikipedia.org/wiki/Persistent_data_structure): incremental updates (e.g. after the DOM changed) are done by making new nodes are re-using unchanged sub-trees. Consider [`im`’s `Vector`](https://docs.rs/im/14.0.0/im/vector/enum.Vector.html) over `Vec` for the (direct) children of a given node, to reduce the cost of replacing just one in case there are many.
 
