@@ -2,7 +2,7 @@
 1. Rebase against a particular revision of https://github.com/google/angle/, run `gclient sync`
 1. Based on https://chromium.googlesource.com/angle/angle/+/master/doc/DevSetup.md:
 1. `gn args out/Release-x64` [1]
-1. 1. `gn args out/Release-x86` [2]
+1. `gn args out/Release-x86` [2]
 1. `gn args out/Release-arm64` [3]
 1. `gn args out/Debug-x64` [1] but with `is_debug = true`
 1. `gn args out/Debug-x86` [2] but with `is_debug = true`
