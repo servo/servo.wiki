@@ -23,5 +23,5 @@ Fixes:
 - Blank and srcdoc iframes can now perform network requests
 
 Known issues:
-- CanvasRenderingContext2d.fillText does not draw any text (#27515)
-- WebAudio is silent (#27531)
+- CanvasRenderingContext2d.fillText does not draw any text ([#27515](https://github.com/servo/servo/issues/27515))
+- WebAudio is silent ([#27531](https://github.com/servo/servo/issues/27531))
