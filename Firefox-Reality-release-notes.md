@@ -7,7 +7,7 @@ New features:
 - remote developer tools now supports Firefox 79 & 80
 
 Web content features:
-- dynamic imports are now supported for JS modules
+- [dynamic imports](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#Dynamic_Imports) are now supported for JS modules
 - added WebAudio support for MediaStreamAudioSourceNode and MediaStreamAudioDestinationNode
 - added support for ReadableStream
 - Unity WebXR content now loads
