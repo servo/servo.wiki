@@ -1,6 +1,7 @@
 # Run release verification tests
 
-https://github.com/servo/release-tests
+Test source: https://github.com/servo/release-tests
+
 Set http://rawcdn.githack.com/servo/release-tests/master/index.html to the homepage in DefaultUrl.h and validate all of the tests manually.
 
 # Run app certification checks
