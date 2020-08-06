@@ -1,3 +1,8 @@
+# Run release verification tests
+
+https://github.com/servo/release-tests
+Set https://joshmatthews.net/hl2-tests/ to the homepage in DefaultUrl.h and validate all of the tests manually.
+
 # Run app certification checks
 
 For the latest build, create an app package for sideloading (Project -> Publish -> Create app package). Run "Windows App Cert Kit", find the package at `support\hololens\AppPackages\ServoApp\ServoApp_1.1.0.0_Test\` and run all checks. Make sure they pass.
