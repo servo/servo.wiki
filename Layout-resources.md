@@ -1,5 +1,6 @@
 # A collection of resources to assist in writing layout code
 
+* https://github.com/servo/servo/wiki/Layout-Overview
 * https://drafts.csswg.org/
 * https://drafts.csswg.org/css-box-3/
 * https://drafts.csswg.org/css-display-3/
