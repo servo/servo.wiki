@@ -2,7 +2,6 @@
 
 * https://github.com/servo/servo/wiki/Layout-Overview
   * https://github.com/servo/servo/wiki/Layout-revamp-ideas#problems-with-layout
-* https://drafts.csswg.org/
 * https://drafts.csswg.org/css-box-3/
 * https://drafts.csswg.org/css-display-3/
 * https://drafts.csswg.org/css-inline-3/
