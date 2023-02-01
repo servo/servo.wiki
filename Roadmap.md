@@ -13,5 +13,5 @@
   * These days Servo layout engine still lacks some basic CSS2 support. Once the layout engine is selected we have plans to work into improving support for CSS layout in the Servo focusing in a few WPT CSS2 folders.
 * Explore Android support
   * Servo has already experimented with Android platform support, we want to look further into this to see if we can make Android one of the default platforms for Servo (in addition to Linux, Mac and Windows).
-* Embeddable web engine (e.g. Tauri)
+* Embeddable web engine experiments (e.g. Tauri)
   * Servo aims to be an embeddable web rendering engine, we want to check the possibilities on this regard looking to have some kind of Servo demo running in some embedded devices (maybe looking into some existent project like Tauri and how to integrate Servo there).
