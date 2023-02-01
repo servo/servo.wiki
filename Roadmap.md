@@ -4,7 +4,7 @@
 * Project reactivation (community & governance)
   * Reactivate Servo project with some renewed activity during 2023 on both community and governance.
 * Project outreach (collaborators, partners, sponsors, etc.)
-  * With the renewed activity on the Servo project we want to perform some outreachy efforts to spread the word about the project and attract more companies, collaborators and partners interested in work, participate and fund the project.
+  * With the renewed activity on the Servo project we want to perform some outreach efforts to spread the word about the project and attract more companies, collaborators and partners interested in work, participate and fund the project.
 * Main dependencies upgrade (WebRender, Stylo, etc.)
   * Some big dependencies of Servo haven't been updated for a while, we plan to look into the status of things and try to upgrade them when it makes sense.
 * Layout engine selection 2013 vs 2020
