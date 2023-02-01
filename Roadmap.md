@@ -1,17 +1,17 @@
-Our long-term plan is to:
 
- 1. Incrementally replace components in Firefox with ones written in Rust and shared with Servo. 
- 2. Determine product opportunities for a standalone Servo browser or embeddable library (e.g., for new mixed reality devices).
+## 2023 Roadmap
 
-Our 2020 goals for Servo - especially the Mozilla staff - are [aligned with](https://blog.servo.org/2018/03/09/servo-and-mixed-reality/) the Mixed Reality efforts at Mozilla:
- * Release a public Firefox Reality application to the Windows Store that is built on Servo and works with any Windows Mixed Reality headset, focused on delivering high quality immersive web experiences
- * Contribute to relevant standards such as as [WebXR](https://github.com/immersive-web/), based on implementation experience on new platforms
- * Achieve competitive performance and compatibility with new and existing mixed reality web content
-
-There are also existing areas that we will continue to work on:
- * Ship [WebRender](https://wiki.mozilla.org/Quantum#Quantum_Render) in Firefox
- * Integrate [PathFinder](https://github.com/pcwalton/pathfinder/) into WebRender
- * Validate ongoing long-term experiments in the DOM implementation
- * Explore new implementations for layout that are performant and maintainable
-
-Ongoing activities are best followed at the [projects](https://github.com/servo/servo/projects) pages, which will hold the backlog of work and related tasks.
+* Project reactivation (community & governance)
+  * Reactivate Servo project with some renewed activity during 2023 on both community and governance.
+* Project outreach (collaborators, partners, sponsors, etc.)
+  * With the renewed activity on the Servo project we want to perform some outreachy efforts to spread the word about the project and attract more companies, collaborators and partners interested in work, participate and fund the project.
+* Main dependencies upgrade (WebRender, Stylo, etc.)
+  * Some big dependencies of Servo haven't been updated for a while, we plan to look into the status of things and try to upgrade them when it makes sense.
+* Layout engine selection 2013 vs 2020
+  * Servo currently has two layout engines, the original one (called 2013) and the new one (2020) that was still in early stages in 2020 when the main activity on the project was stopped. We have to make a choice about what should be the layout engine for Servo in the long term. We plan to discuss this with previous Servo contributors and the broader community in order to make the right choice.
+* Progress towards basic CSS2 support
+  * These days Servo layout engine still lacks some basic CSS2 support. Once the layout engine is selected we have plans to work into improving support for CSS layout in the Servo focusing in a few WPT CSS2 folders.
+* Explore Android support
+  * Servo has already experimented with Android platform support, we want to look further into this to see if we can make Android one of the default platforms for Servo (in addition to Linux, Mac and Windows).
+* Embeddable web engine (e.g. Tauri)
+  * Servo aims to be an embeddable web rendering engine, we want to check the possibilities on this regard looking to have some kind of Servo demo running in some embedded devices (maybe looking into some existent project like Tauri and how to integrate Servo there).
