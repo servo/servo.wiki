@@ -33,5 +33,5 @@
 
 ## Random notes
 
-* [[Governance]]
+* [Governance](https://servo.org/governance/)
 * [[Expectations for reviewers|Reviewer]]

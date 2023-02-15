@@ -1,4 +1,4 @@
-All changes to Servo must be reviewed before they are checked in to the main Servo repository. For the list of reviewers, see [[Governance]].  We have a bot powered by [[Homu]] that helps enforce and automate the review workflow.
+All changes to Servo must be reviewed before they are checked in to the main Servo repository. For the list of reviewers, see [contributing page at servo.org](https://servo.org/contributing/#collaborators).  We have a bot powered by [[Homu]] that helps enforce and automate the review workflow.
 
 Recommended workflow for Servo code reviewers:
 

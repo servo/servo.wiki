@@ -27,7 +27,7 @@ The best way to serve files hosted in S3 over HTTPS and from a custom domain is 
 
 # Handing out permissions
 
-https://github.com/servo/servo/wiki/Governance has guidance on who should get which perms. 
+https://servo.org/contributing/#collaborators has guidance on who should get which perms. 
 
 # Tidy on PyPi
 
