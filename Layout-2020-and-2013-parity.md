@@ -16,7 +16,7 @@
 * [x] Basic box model: margins, borders, padding
 * [x] `min/max-width/height`
 * [x] Intrinsic sizing
-* [ ] Paint ordering, `z-index`, and stacking contexts
+* [x] Paint ordering, `z-index`, and stacking contexts
 * [ ] Flow layout (a.k.a. blocks and inlines)
   * [x] Construct anonymous block boxes as needed
   * [x] Block-in-inline splits
@@ -28,7 +28,7 @@
   * [ ] Margin collapsing
   * [ ] Floats and clearing (*)
 * [x] `position: absolute`
-* [ ] `position: fixed`
+* [x] `position: fixed`
 * [ ] Generated content (`::before`, `::after`, `display: list-item`, …)
 * [ ] Replaced elements/boxes (such as `<img>`)
   * [x] Layout support (sizing is different)
