@@ -40,5 +40,5 @@
 
 P2:
 
-* [ ] Transforms
-* [ ] Transitions and animations (consider skipping intermediate transition states and going directly to end keyframe)
+* [x] Transforms
+* [x] Transitions and animations (consider skipping intermediate transition states and going directly to end keyframe)
