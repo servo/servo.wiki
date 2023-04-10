@@ -1,7 +1,7 @@
-> **Note**
-> This is a historical document, information here might not be accurate with current status of Servo project.
-> 
-> For a more recent document about Servo Layout check the following page: [[Servo Layout Engines Report]]
+**> **Note****
+**> This is a historical document. Information here might not reflect the current status of the Servo project.**
+**> **
+**> For a more recent document about Servo Layout see the following page: [[Servo Layout Engines Report]]**
 
 This is a high-level overview of Servo’s style and layout algorithm.  This should be up to date as of Summer of 2016.  It is targeted at people who are interested in contributing to these parts of Servo, and are already somewhat familiar with the CSS specifications.  It includes some comparisons to other implementations, like Gecko, which may be useful if you have experience with those implementations.
 
