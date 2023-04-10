@@ -1,3 +1,5 @@
+### 🚩 Note: This is a historical document. Information here might not reflect the current status of the Servo project. For a more recent document about Servo Layout see the following page: [[Servo Layout Engines Report]].
+
 A new implementation of CSS layout for Servo.
 
 # Motivation
