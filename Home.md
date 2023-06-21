@@ -1,7 +1,7 @@
 ## Documentation
 
 * [Code of Conduct](https://servo.org/coc/)
-* Building
+* Building:
   * [`README.md`](https://github.com/servo/servo/blob/master/README.md) - simple build instructions 
 * Contributing:
   * [`CONTRIBUTING.md`](https://github.com/servo/servo/blob/master/CONTRIBUTING.md)
