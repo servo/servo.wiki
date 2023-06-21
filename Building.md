@@ -1,5 +1,5 @@
 - [Quickstart](#quickstart)
-- Manual Build Setup
+- [Manual Build Setup](#manual-build-setup)
    - [rustup](#rustup)
    - [macOS](#macos)
    - [Windows](#windows)
