@@ -3,12 +3,13 @@
    - [rustup](#rustup)
    - [macOS](#macos)
    - [Windows](#windows)
-   - [Debian-based distros](#debian-based-distributions)
-   - [Fedora](#fedora)
-   - [Arch Linux](#arch-linux)
-   - [openSUSE](#opensuse-linux)
-   - [Gentoo Linux](#gentoo-linux)
-   - [Android](#android)
+   - Linux
+     - [Debian-based distros](#debian-based-distributions)
+     - [Fedora](#fedora)
+     - [Arch](#arch)
+     - [openSUSE](#opensuse-linux)
+     - [Gentoo Linux](#gentoo-linux)
+     - [Android](#android)
 - [Windows Tips](#windows-tips)
 
 ## Quickstart
@@ -124,7 +125,7 @@ sudo yum install python-virtualenv python-pip \
     dbus-devel ncurses-devel python34 harfbuzz-devel \
     ccache clang clang-libs llvm-toolset-7
 ```
-### Arch Linux
+### Arch
 
 ``` sh
 sudo pacman -S --needed base-devel git python python-virtualenv python-pip mesa cmake libxmu \
