@@ -1,5 +1,6 @@
 - [Quickstart](#quickstart)
 - Manual Build Setup
+   - [rustup](#rustup)
    - [macOS](#macos)
    - [Windows](#windows)
    - [Debian-based distros](#debian-based-distributions)
@@ -15,6 +16,15 @@
 Simple build instructions are available in [`README.md`](https://github.com/servo/servo/blob/master/README.md).
 
 ## Manual Build Setup
+
+### `rustup`
+
+- If you have a very old version of `rustup` (< 1.8.0) you may need to run `rustup self update`.
+- To install on Windows: download and run [`rustup-init.exe`](https://win.rustup.rs/)
+then follow the onscreen instructions.
+- Otherwise: `curl https://sh.rustup.rs -sSf | sh`
+- To skip installing the current stable rust toolchain: `curl https://sh.rustup.rs -sSf | sh -s -- --default-toolchain none`
+- [Other installation methods](https://rust-lang.github.io/rustup/installation/other.html)
 
 ### Windows
 
