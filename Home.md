@@ -1,19 +1,11 @@
-
-## Quickstart
-
-```sh
-./mach bootstrap
-./mach build -d
-./mach run -d -- https://servo.org
-```
-
-Detailed building instructions are available in the [`README.md`](https://github.com/servo/servo/blob/master/README.md) file.
-
-See also [`HACKING_QUICKSTART.md`](https://github.com/servo/servo/blob/master/docs/HACKING_QUICKSTART.md) for more information on how to run and debug Servo, and [`CONTRIBUTING.md`](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for how to work with Servo issues and pull requests.
-
 ## Documentation
 
 * [Code of Conduct](https://servo.org/coc/)
+* Building
+  * [`README.md`](https://github.com/servo/servo/blob/master/README.md) - simple build instructions 
+* Contributing:
+  * [`CONTRIBUTING.md`](https://github.com/servo/servo/blob/master/CONTRIBUTING.md)
+  * [`HACKING_QUICKSTART.md`](https://github.com/servo/servo/blob/master/docs/HACKING_QUICKSTART.md)
 * [[Roadmap]] - main areas of work for 2023
 * [[Design]] - high-level overview of Servo’s design goals
 * [[General implementation and design notes]] - about other engines
