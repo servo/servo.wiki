@@ -77,37 +77,83 @@ Simple build instructions are available in [`README.md`](https://github.com/serv
 
 ### Debian-based Distributions
 
- 1. Install Python and virtualenv
-    ```sh
-    sudo apt install python3-virtualenv python3-pip
-    ```
-
- 2. Install the dependencies using `apt`:
-    ```sh
-    sudo apt install git curl autoconf libx11-dev libfreetype6-dev libgl1-mesa-dri \
-        libglib2.0-dev xorg-dev gperf g++ build-essential cmake libssl-dev \
-        liblzma-dev libxmu6 libxmu-dev \
-        libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
-        libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libharfbuzz-dev ccache \
-        clang libunwind-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
-        libgstreamer-plugins-bad1.0-dev autoconf2.13 llvm-dev \
-        gstreamer1.0-nice gstreamer1.0-plugins-bad
-    ```
-
- 3. If GStreamer is not available fetch the pre-packaged version:
-    ```sh
-     ./mach bootstrap-gstreamer
-    ```
+```sh
+sudo apt install python3-virtualenv python3-pip \
+    git curl autoconf libx11-dev libfreetype6-dev libgl1-mesa-dri \
+    libglib2.0-dev xorg-dev gperf g++ build-essential cmake libssl-dev \
+    liblzma-dev libxmu6 libxmu-dev \
+    libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
+    libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libharfbuzz-dev ccache \
+    clang libunwind-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+    libgstreamer-plugins-bad1.0-dev autoconf2.13 llvm-dev \
+    gstreamer1.0-nice gstreamer1.0-plugins-bad
+```
 
 ### Fedora
 
+``` sh
+sudo dnf install python3 python3-virtualenv python3-pip python3-devel \
+    curl libtool gcc-c++ libXi-devel libunwind-devel \
+    freetype-devel mesa-libGL-devel mesa-libEGL-devel glib2-devel libX11-devel \
+    libXrandr-devel gperf fontconfig-devel cabextract ttmkfdir  expat-devel \
+    rpm-build openssl-devel cmake libX11-devel libXcursor-devel \
+    libXmu-devel dbus-devel ncurses-devel harfbuzz-devel \
+    ccache clang clang-libs python3-devel gstreamer1-devel \
+    gstreamer1-plugins-base-devel gstreamer1-plugins-bad-free-devel autoconf213 \
+    libjpeg-turbo-devel zlib libjpeg
+```
+
+### CentOS
+
+``` sh
+sudo yum install python-virtualenv python-pip \
+    curl libtool gcc-c++ libXi-devel freetype-devel \
+    mesa-libGL-devel mesa-libEGL-devel glib2-devel libX11-devel libXrandr-devel \
+    gperf fontconfig-devel cabextract ttmkfdir python expat-devel rpm-build \
+    openssl-devel cmake3 libXcursor-devel libXmu-devel \
+    dbus-devel ncurses-devel python34 harfbuzz-devel \
+    ccache clang clang-libs llvm-toolset-7
+```
 ### Arch Linux
+
+``` sh
+sudo pacman -S --needed base-devel git python python-virtualenv python-pip mesa cmake libxmu \
+    pkg-config ttf-fira-sans harfbuzz ccache llvm clang autoconf2.13 gstreamer gstreamer-vaapi \
+    gst-plugins-base gst-plugins-good gst-plugins-bad
+```
 
 ### openSUSE
 
+``` sh
+sudo zypper install libX11-devel libexpat-devel Mesa-libEGL-devel Mesa-libGL-devel cabextract cmake \
+    dbus-1-devel fontconfig-devel freetype-devel gcc-c++ git glib2-devel gperf \
+    harfbuzz-devel libXcursor-devel libXi-devel libXmu-devel libXrandr-devel libopenssl-devel \
+    python3-pip python3-virtualenv rpm-build ccache llvm-clang libclang autoconf213 gstreamer-devel \
+    gstreamer-plugins-base-devel gstreamer-plugins-bad-devel
+```
+
 ### Gentoo Linux
 
+```sh
+sudo emerge net-misc/curl \
+    media-libs/freetype media-libs/mesa dev-util/gperf \
+    dev-python/virtualenv dev-python/pip dev-libs/openssl \
+    media-libs/harfbuzz dev-util/ccache sys-libs/libunwind \
+    x11-libs/libXmu x11-base/xorg-server sys-devel/clang \
+    media-libs/gstreamer media-libs/gst-plugins-bad media-libs/gst-plugins-base
+```
+
+### NixOS
+
+Every time before running mach, make sure to run:
+
+```sh
+nix-shell etc/shell.nix
+```
+
 ### Android
+
+Please see [[Building for Android]].
 
 ## Windows Tips
 
