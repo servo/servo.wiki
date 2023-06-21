@@ -7,7 +7,7 @@
    - [Arch Linux](#arch-linux)
    - [openSUSE](#opensuse-linux)
    - [Gentoo Linux](#gentoo-linux)
-   - [Android](#cross-compilation-for-android)
+   - [Android](#android)
 - [Windows Tips](#windows-tips)
 
 ## Quickstart
