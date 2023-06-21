@@ -5,11 +5,11 @@
 * Contributing:
   * [`CONTRIBUTING.md`](https://github.com/servo/servo/blob/master/CONTRIBUTING.md)
   * [`HACKING_QUICKSTART.md`](https://github.com/servo/servo/blob/master/docs/HACKING_QUICKSTART.md)
+  * [[Code review]] - how to be an effective reviewer
 * [[Roadmap]] - main areas of work for 2023
 * [[Design]] - high-level overview of Servo’s design goals and references to browser design
 * [[Relevant spec links|Spec links]] - where to find specs and how to reference them
 * [[Tag label names and definitions|Issue labels]] - how to label GitHub issues
-* [[Code review]] - how to be an effective reviewer
 * [[Devtools]] - currently broken
 * In-tree documentation: 
   * [servo/docs/](https://github.com/servo/servo/tree/master/docs)
