@@ -7,8 +7,8 @@
      - [Debian-based distros](#debian-based-distributions)
      - [Fedora](#fedora)
      - [Arch](#arch)
-     - [openSUSE](#opensuse-linux)
-     - [Gentoo Linux](#gentoo-linux)
+     - [openSUSE](#opensuse)
+     - [Gentoo Linux](#gentoo)
      - [Android](#android)
 - [Windows Tips](#windows-tips)
 
@@ -114,17 +114,7 @@ sudo dnf install python3 python3-virtualenv python3-pip python3-devel \
     libjpeg-turbo-devel zlib libjpeg
 ```
 
-### CentOS
 
-``` sh
-sudo yum install python-virtualenv python-pip \
-    curl libtool gcc-c++ libXi-devel freetype-devel \
-    mesa-libGL-devel mesa-libEGL-devel glib2-devel libX11-devel libXrandr-devel \
-    gperf fontconfig-devel cabextract ttmkfdir python expat-devel rpm-build \
-    openssl-devel cmake3 libXcursor-devel libXmu-devel \
-    dbus-devel ncurses-devel python34 harfbuzz-devel \
-    ccache clang clang-libs llvm-toolset-7
-```
 ### Arch
 
 ``` sh
@@ -143,7 +133,7 @@ sudo zypper install libX11-devel libexpat-devel Mesa-libEGL-devel Mesa-libGL-dev
     gstreamer-plugins-base-devel gstreamer-plugins-bad-devel
 ```
 
-### Gentoo Linux
+### Gentoo
 
 ```sh
 sudo emerge net-misc/curl \
