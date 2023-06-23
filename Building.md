@@ -45,8 +45,12 @@ then follow the onscreen instructions.
      ```
      If this does not work, you may need to reboot for the changed PATH settings (by the python installer) to take effect.
 
-2. Install Git for Windows (https://git-scm.com/download/win). DO allow it to add git.exe
-   to the PATH (default settings for the installer are fine).
+2. Install 
+    - Git for Windows (https://git-scm.com/download/win).
+    - [CMake](https://cmake.org)
+    - [Ninja](https://ninja-build.org/)
+    - [NuGet](https://www.nuget.org/)
+  Make sure all of these tools is on your PATH.
 
 3. Install Visual Studio Build Tools 2019. Download [vs_buildtools.exe][vsbuildtools] linked from the
    [documentation page][vsdocpage] and run the following command:
