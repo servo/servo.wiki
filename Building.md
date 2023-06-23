@@ -47,12 +47,12 @@ then follow the onscreen instructions.
 
 2. Install the following tools:
 
-    - Git for Windows (https://git-scm.com/download/win).
-    - [CMake](https://cmake.org)
-    - [Ninja](https://ninja-build.org/)
-    - [NuGet](https://www.nuget.org/)
+   - Git for Windows (https://git-scm.com/download/win).
+   - [CMake](https://cmake.org)
+   - [Ninja](https://ninja-build.org/)
+   - [NuGet](https://www.nuget.org/)
 
- Make sure all of these tools **are on your PATH**.
+   Make sure all of these tools **are on your PATH**.
 
 3. Install Visual Studio Build Tools 2019. Download [vs_buildtools.exe][vsbuildtools] linked from the
    [documentation page][vsdocpage] and run the following command:
