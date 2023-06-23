@@ -50,7 +50,8 @@ then follow the onscreen instructions.
     - [CMake](https://cmake.org)
     - [Ninja](https://ninja-build.org/)
     - [NuGet](https://www.nuget.org/)
-  Make sure all of these tools is on your PATH.
+
+  Make sure all of these tools **are on your PATH**.
 
 3. Install Visual Studio Build Tools 2019. Download [vs_buildtools.exe][vsbuildtools] linked from the
    [documentation page][vsdocpage] and run the following command:
