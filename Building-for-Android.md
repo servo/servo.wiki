@@ -3,7 +3,7 @@
 After cloning the repository and [installing dependencies common to all targets](https://github.com/servo/servo#setting-up-your-environment), this should obtain the Android-specific tools:
 
 ```sh
-./mach bootstrap-android
+./mach bootstrap-android --build
 ```
 
 In order to run the `sdkmanager` that installs the NDK, you need to have Java 8 installed, otherwise you will get an error like:
@@ -27,6 +27,7 @@ After that, in some sub-commands the `--android` flag is short for `--target arm
 For running in an emulator however, you’ll likely want to build for Android x86 instead:
 
 ```sh
+./mach bootstrap-android --emulator
 ./mach build --release --target i686-linux-android
 ```
 
