@@ -54,7 +54,7 @@ Release mode is optional, but tests run very slow on a build compiled without op
 [build]
 mode = "release"
 debug-assertions = true
-layout-2020 = true
+
 ```
 
 Then run:
