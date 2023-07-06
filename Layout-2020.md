@@ -26,17 +26,15 @@ In no particular order:
 
 # Using
 
-The choice of layout engine is done at build time, either on the command line:
+Layout 2020 is the default engine when running Servo. To run servo with the legacy layout engine (Layout 2013) run:
 
 ```
-./mach build --with-layout-2020
+./mach run --legacy-layout
 ```
-
-… or in the `.servobuild` configuration file: copy it from `servobuild.example` then in the `[build]` section add `layout-2020 = true`. In this case you can opt out on the command line with `--with-layout-2013`.
 
 # web-platform-tests
 
-When implementing new features, enable corresponding tests in `tests/wpt/include-layout-2020.ini`.
+When implementing new features, enable corresponding tests in `tests/wpt/include.ini`.
 
 To run tests on Try servers, comment in a in a pull request:
 
@@ -47,7 +45,7 @@ To run tests on Try servers, comment in a in a pull request:
 Or on your own machine, first (re)build with a configuration matching the one used on CI:
 
 ```
-./mach build --with-layout-2020 --with-debug-assertions --release
+./mach build --with-debug-assertions --release
 ```
 
 Release mode is optional, but tests run very slow on a build compiled without optimizations. This configuration can be made the default with `.servobuild`:
@@ -150,7 +148,7 @@ In no particular order:
   * [ ] (Control for) white-space collapsing
   * [ ] Baselines and `vertical-align`
   * [x] Inline-level independent formatting contexts such as `inline-block`
-  * [ ] Margin collapsing
+  * [x] Margin collapsing
   * [ ] Floats and clearing
 * [x] `position: absolute`
 * [x] `position: fixed`
