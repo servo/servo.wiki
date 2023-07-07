@@ -79,7 +79,7 @@ In no particular order:
   * [ ] Baselines and `vertical-align`
   * [x] Inline-level independent formatting contexts such as `inline-block`
   * [x] Margin collapsing
-  * [ ] Floats and clearing
+  * [-] Floats and clearing
 * [x] `position: absolute`
 * [x] `position: fixed`
 * [x] Generated content (`::before`, `::after`, `display: list-item`, …)
@@ -91,7 +91,7 @@ In no particular order:
   * [ ] For other HTML element types as appropriate
 * [ ] Tables
 * [ ] Multicol
-* [ ] Flexbox
+* [-] Flexbox
 * [ ] Grid
 * [x] Transforms
 * [x] Transitions and animations
