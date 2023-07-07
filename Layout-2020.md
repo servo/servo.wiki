@@ -20,15 +20,9 @@ The high level design ideas and goals in no particular order:
 
 # Enabling CSS properties
 
-In order to make `@supports` work as expected, the CSS parser needs to reject properties that don’t have corresponding layout support. The `style` crate is used by three different layout “engines”: `gecko` (Firefox), `servo-2013`, and `servo-2020`. It has two mechanisms that cause a property not to be parsed:
+The `style` crate is used by three different layout “engines”: `gecko` (Firefox), `servo-2013`, and `servo-2020`. It has a single rough mechanism that causes a property not to be parsed which involves putting a property behind a run-time preference. A pref can be useful to land a partial implementation of a feature, or one whose specification is not stable enough yet. 
 
-* Conditional compilation: with the `engines` parameter a property can be declared to exist only for some engines. In others, it won’t exist at all: some Rust items will be missing, some Rust enums will have fewer variants.
-
-* Putting a property behind a run-time preference. A pref can be useful to land a partial implementation of a feature, or one whose specification is not stable enough yet. We also use this mechanism to disable an unimplemented property when there is style system code that needs corresponding Rust items to exist.
-
-Layout 2020 started out by disabling (almost) every property, and now is progressively enabling them as corresponding layout support is added. So when working on a new feature, before tests start doing anything interesting you will likely need to find some property declaration(s) in `.mako.rs` files under `components/style/` and [remove a `servo_2020_pref="layout.2020.unimplemented"` line](https://github.com/servo/servo/pull/25645/files#diff-d184b34f3faa0484771dd704b0c6bb19) or add [`servo-2020` to an `engines` line](https://github.com/servo/servo/pull/25645/files#diff-1929beba51d5be8d82d77afc0517613d).
-
-Similarly, the set of *values* parsed for a given property may vary across engines. Here the mechanisms are more varied but also require some code change in the `style` crate.
+Layout 2020 started out by disabling (almost) every property, and now is progressively enabling them as corresponding layout support is added. So when working on a new feature, before tests start doing anything interesting you will likely need to find some property declaration(s) in `.mako.rs` files under `components/style/` and remove a `servo_pref="layout.legacy_layout` line.
 
 # Status
 
