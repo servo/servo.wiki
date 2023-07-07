@@ -30,21 +30,9 @@ Layout 2020 started out by disabling (almost) every property, and now is progres
 
 Similarly, the set of *values* parsed for a given property may vary across engines. Here the mechanisms are more varied but also require some code change in the `style` crate.
 
-# Tracking
+# Status
 
-Label for issues and PRs: [A-layout/2020](https://github.com/servo/servo/labels/A-layout%2F2020)
-
-[GitHub “Project”](https://github.com/servo/servo/projects/22)
-
-[WPT reftests regressions report](https://community-tc.services.mozilla.com/api/index/v1/task/project.servo.layout-2020-regressions-report/artifacts/public/report.html)
-
-**Disclaimer**: the lists below are not exhaustive.
-
-In no particular order:
-
-## Status
-
-### Text
+## Text
 
 * [x] Basic rendering
 * [ ] [Font selection and fallback](https://drafts.csswg.org/css-fonts/#font-matching-algorithm): consider [Skribo](https://github.com/linebender/skribo) + [font-kit](https://github.com/servo/font-kit)
@@ -54,7 +42,7 @@ In no particular order:
 * [ ] Bidi
 * [ ] Vertical text
 
-### CSS features
+## CSS features
 
 * [x] Constructing boxes from the DOM
   * [x] `display: none`
@@ -96,7 +84,7 @@ In no particular order:
 * [x] Transforms
 * [x] Transitions and animations
 
-### Basic HTML
+## Basic HTML
 
 | Element      | Layout 2013 | Layout 2020 |
 |--------------|-------------|-------------|
@@ -122,8 +110,7 @@ In no particular order:
 | `<ul>`       | Y | Y |
 | `<video>`    | N | N |
 
-
-### CSS2 Properties
+## CSS2 Properties
 
 | Property | Layout 2013 | Layout 2020 |
 |----------|-------------|-------------|
