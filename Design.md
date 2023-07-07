@@ -27,9 +27,13 @@ Each [constellation] instance can for now be thought of as a single tab or windo
 
 The pipeline consists of three main tasks:
 
-* _[Script]_—Script's primary mission is to create and own the DOM and execute the JavaScript engine. It receives events from multiple sources, including navigation events, and routes them as necessary. When the content task needs to query information about layout it must send a request to the layout task.
-* _[Layout]_—Layout takes a snapshot of the DOM, calculates styles, and constructs the two main layout data structures, the *[box tree](#box-tree)* and the *[fragment tree](#fragment-tree). The fragment tree is used to untransformed position of nodes and from there to build a [display list], which is sent to the compositor.
-* _[Compositor]_—The compositor forwards display lists to WebRender, which is the content rasterization and display engine used by both Servo and Firefox. It uses the GPU to render to the final image of the page. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
+* _[Script](#script)_—Script's primary mission is to create and own the DOM and execute the JavaScript engine. It receives events from multiple sources, including navigation events, and routes them as necessary. When the content task needs to query information about layout it must send a request to the layout task.
+* _[Layout](#compositor)_—Layout takes a snapshot of the DOM, calculates styles, and constructs the two main layout data structures, the *[box tree](#box-tree)* and the *[fragment tree](#fragment-tree). The fragment tree is used to untransformed position of nodes and from there to build a display list, which is sent to the compositor.
+* _[Compositor](#compositor)_—The compositor forwards display lists to [WebRender], which is the content rasterization and display engine used by both Servo and Firefox. It uses the GPU to render to the final image of the page. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
+
+## Script
+
+TODO: For now see https://github.com/servo/servo/blob/master/components/script/script_thread.rs
 
 ## Layout
 
@@ -38,7 +42,7 @@ Servo has two layout systems:
  - Layout (Layout 2020): This is a new layout system for Servo which doesn't yet have all the features of the legacy layout, but will have support for proper fragmentation. For more on the benefits of the new layout system, see [new layout document](...). The architecture described below refers to the new layout system. For more information about why we wrote a new layout engine see [[Layout-2020-and-2013-parity]].
  - Legacy layout (Layout 2013): This is the original layout engine written for Servo. This layout engine is currently in maintenance mode.
 
-Layout happens in three phases: box tree construction, fragment tree construction, and display list construction. Once a display list is generated, it is sent to WebRender for rendering. When possible during tree construction, layout will try to use parallelism with Rayon. Certain CSS feature prevent parallelism such as floats or counters. The same code is used for both parallel and serial layout.
+Layout happens in three phases: box tree construction, fragment tree construction, and display list construction. Once a display list is generated, it is sent to [WebRender] for rendering. When possible during tree construction, layout will try to use parallelism with Rayon. Certain CSS feature prevent parallelism such as floats or counters. The same code is used for both parallel and serial layout.
 
 ### Box Tree
 
@@ -56,7 +60,7 @@ The product of the layout step is a *fragment tree*. In this tree, elements that
 
 ### Display List Construction
 
-Once layout has created a *fragment tree*, it can move on to the next phase of rendering which is to produce a display list for the tree. During this phase, the *fragment tree* is transformed into a WebRender display list which consists of display list items (rectangles, lines, images, text runs, shadows, etc). WebRender does not need a large variety of display list items to represent web content.
+Once layout has created a *fragment tree*, it can move on to the next phase of rendering which is to produce a display list for the tree. During this phase, the *fragment tree* is transformed into a [WebRender] display list which consists of display list items (rectangles, lines, images, text runs, shadows, etc). WebRender does not need a large variety of display list items to represent web content.
 
 In addition to normal display list items, WebRender also uses a tree of *spatial nodes* to represent transformations, scrollable areas, and sticky content. This tree is essentially a description of how to apply post-layout transformations to display list items. When the page is scrolled, the offset on the root scrolling node can be adjusted without immediately doing a layout. Likewise, WebRender has the capability to apply transformations, including 3D transformations to web content with a type of spatial node called a *reference frame*.
 
@@ -64,9 +68,11 @@ Clipping whether from CSS clipping or from the clipping introduced by the CSS `o
 
 Once the display list is constructed it is sent to the compositor which forwards it to WebRender. 
 
-Servo is focused both on supporting a full Web browser, through the use of the purely HTML-based user interface [Browser.html](https://github.com/browserhtml/browser.html) and on creating a solid, embeddable engine. Although Servo was originally a research project, it was implemented with the goal of having production-quality code and is in the process of shipping several of its components in the Firefox browser.
+## Compositor
 
-### Strategies for parallelism and concurrency
+TODO: See https://github.com/servo/servo/blob/master/components/compositing/compositor.rs
+
+## Implementation Strategy
 
 Concurrency is the separation of tasks to provide interleaved execution. Parallelism is the simultaneous execution of multiple pieces of work in order to increase speed. Here are some ways that we take advantage of both:
 
@@ -82,17 +88,10 @@ Concurrency is the separation of tasks to provide interleaved execution. Paralle
 * _Decoding of other resources_. This is probably less important than image decoding, but anything that needs to be loaded by a page can be done in parallel, e.g. parsing entire style sheets or decoding videos.
 * _GC JS concurrent with layout_ - Under most any design with concurrent JS and layout, JS is going to be waiting to query layout sometimes, perhaps often. This will be the most opportune time to run the GC.
 
-[meyerovich]: http://www.eecs.berkeley.edu/~lmeyerov/projects/pbrowser/pubfiles/paper.pdf
-
-### Challenges
+## Challenges
 
 * _Parallel-hostile libraries_. Some third-party libraries we need don't play well in multi-threaded environments. Fonts in particular have been difficult. Even if libraries are technically thread-safe, often thread safety is achieved through a library-wide mutex lock, harming our opportunities for parallelism.
 * _Too many threads_. If we throw maximum parallelism and concurrency at everything, we will end up overwhelming the system with too many threads.
-
-[constellation]: https://github.com/servo/servo/blob/master/components/constellation/lib.rs
-[script]: https://github.com/servo/servo/blob/master/components/script/script_thread.rs
-[display list]: https://github.com/servo/servo/blob/master/components/layout/display_list/mod.rs
-[compositor]: https://github.com/servo/servo/blob/master/components/compositing/compositor.rs
 
 ### The copy-on-write DOM
 
@@ -144,3 +143,7 @@ Important research and accumulated knowledge about browser implementation, paral
 * [Quark](http://goto.ucsd.edu/quark/) - Formally verified browser kernel
 * [HPar: A Practical Parallel Parser for HTML](http://www.cs.ucr.edu/~zhijia/papers/taco13.pdf)
 * [Gecko HTML parser threading](https://developer.mozilla.org/en-US/docs/Mozilla/Gecko/HTML_parser_threading)
+
+[meyerovich]: http://www.eecs.berkeley.edu/~lmeyerov/projects/pbrowser/pubfiles/paper.pdf
+[constellation]: https://github.com/servo/servo/blob/master/components/constellation/lib.rs
+[webrender]: https://github.com/servo/webrender
