@@ -4,6 +4,66 @@ Because C++ is poorly suited to preventing these problems, Servo is written in [
 
 When making design decisions we will prioritize the features of the modern web platform that are amenable to high-performance, dynamic, and media-rich applications, potentially at the cost of features that cannot be optimized. We want to know what a fast and responsive web platform looks like, and to implement it.
 
+## Architecture
+
+### Task supervision diagram
+
+![(Supervision diagram)](https://github.com/mozilla/servo/wiki/tasks-sup.png)
+
+### Task communication diagram
+
+![(Communication diagram)](https://github.com/mozilla/servo/wiki/tasks-comm.png)
+
+* Each box represents a Rust task.
+* Blue boxes represent the primary tasks in the browser pipeline.
+* Gray boxes represent tasks auxiliary to the browser pipeline.
+* White boxes represent worker tasks. Each such box represents several tasks, the precise number of which will vary with the workload.
+* Dashed lines indicate supervisor relationships.
+* Solid lines indicate communication channels.
+
+### Description
+
+Each [constellation] instance can for now be thought of as a single tab or window, and manages a pipeline of tasks that accepts input, runs JavaScript against the DOM, performs layout, builds display lists, renders display lists to tiles and finally composites the final image to a surface.
+
+The pipeline consists of three main tasks:
+
+* _[Script]_—Script's primary mission is to create and own the DOM and execute the JavaScript engine. It receives events from multiple sources, including navigation events, and routes them as necessary. When the content task needs to query information about layout it must send a request to the layout task.
+* _[Layout]_—Layout takes a snapshot of the DOM, calculates styles, and constructs the two main layout data structures, the *[box tree](#box-tree)* and the *[fragment tree](#fragment-tree). The fragment tree is used to untransformed position of nodes and from there to build a [display list], which is sent to the compositor.
+* _[Compositor]_—The compositor forwards display lists to WebRender, which is the content rasterization and display engine used by both Servo and Firefox. It uses the GPU to render to the final image of the page. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
+
+## Layout
+
+Servo has two layout systems:
+
+ - Layout (Layout 2020): This is a new layout system for Servo which doesn't yet have all the features of the legacy layout, but will have support for proper fragmentation. For more on the benefits of the new layout system, see [new layout document](...). The architecture described below refers to the new layout system. For more information about why we wrote a new layout engine see [[Layout-2020-and-2013-parity]].
+ - Legacy layout (Layout 2013): This is the original layout engine written for Servo. This layout engine is currently in maintenance mode.
+
+Layout happens in three phases: box tree construction, fragment tree construction, and display list construction. Once a display list is generated, it is sent to WebRender for rendering. When possible during tree construction, layout will try to use parallelism with Rayon. Certain CSS feature prevent parallelism such as floats or counters. The same code is used for both parallel and serial layout.
+
+### Box Tree
+
+The *box tree* is tree that represents the nested formatting contexts as described in the [CSS specification][formatting-context]. There are various kinds of formatting contexts, such as block formatting contexts (for block flow), inline formatting contexts (for inline flow), table formatting contexts, and flex formatting contexts. Each formatting context has different rules for how boxes inside that context are laid out. Servo represents this tree of contexts using nested enums, which ensure that the content inside each context can only be the sort of content described in the specification.
+
+The box tree is just the initial representation of the layout state and generally speaking the next phase is to run the layout algorithm on the box tree and produce a fragment tree. Fragments in CSS are the results of splitting elements in the box tree into multiple fragments due to things like line breaking, columns, and pagination. Additionally during this layout phase, Servo will position and size the resulting fragments relative to their containing blocks. The transformation generally takes place in a function called `layout(...)` on the different box tree data structures.
+
+Layout of the *box tree* into the *fragment tree* is done in parallel, until a section of the tree with floats is encountered. In those sections, a sequential pass is done and parallel layout can commence again once the layout algorithm moves across the boundaries of the block formatting context that contains the floats, whether by descending into an independent formatting context or finishing the layout of the float container.
+
+[formatting-context]: https://drafts.csswg.org/css-display/#formatting-context
+
+### Fragment Tree
+
+The product of the layout step is a *fragment tree*. In this tree, elements that were split into different pieces due to line breaking, columns, or pagination have a fragment for every piece. In addition, each fragment is positioned relatively to a fragment corresponding to its containing block. For positioned fragments, an extra placeholder fragment, `AbsoluteOrFixedPositioned`, is left in the original tree position. This placeholder is used to build the display list in the proper order according the CSS painting order.
+
+### Display List Construction
+
+Once layout has created a *fragment tree*, it can move on to the next phase of rendering which is to produce a display list for the tree. During this phase, the *fragment tree* is transformed into a WebRender display list which consists of display list items (rectangles, lines, images, text runs, shadows, etc). WebRender does not need a large variety of display list items to represent web content.
+
+In addition to normal display list items, WebRender also uses a tree of *spatial nodes* to represent transformations, scrollable areas, and sticky content. This tree is essentially a description of how to apply post-layout transformations to display list items. When the page is scrolled, the offset on the root scrolling node can be adjusted without immediately doing a layout. Likewise, WebRender has the capability to apply transformations, including 3D transformations to web content with a type of spatial node called a *reference frame*.
+
+Clipping whether from CSS clipping or from the clipping introduced by the CSS `overflow` property is handled by another tree of *clip nodes*. These nodes also have *spatial nodes* assigned to them so that clips stay in sync with the rest of web content. WebRender decides how best to apply a series of clips to each item.
+
+Once the display list is constructed it is sent to the compositor which forwards it to WebRender. 
+
 Servo is focused both on supporting a full Web browser, through the use of the purely HTML-based user interface [Browser.html](https://github.com/browserhtml/browser.html) and on creating a solid, embeddable engine. Although Servo was originally a research project, it was implemented with the goal of having production-quality code and is in the process of shipping several of its components in the Firefox browser.
 
 ### Strategies for parallelism and concurrency
@@ -29,45 +89,10 @@ Concurrency is the separation of tasks to provide interleaved execution. Paralle
 * _Parallel-hostile libraries_. Some third-party libraries we need don't play well in multi-threaded environments. Fonts in particular have been difficult. Even if libraries are technically thread-safe, often thread safety is achieved through a library-wide mutex lock, harming our opportunities for parallelism.
 * _Too many threads_. If we throw maximum parallelism and concurrency at everything, we will end up overwhelming the system with too many threads.
 
-## The task architecture
-
-### Diagrams
-
-#### Task supervision diagram
-
-![(Supervision diagram)](https://github.com/mozilla/servo/wiki/tasks-sup.png)
-
-#### Task communication diagram
-
-![(Communication diagram)](https://github.com/mozilla/servo/wiki/tasks-comm.png)
-
-* Each box represents a Rust task.
-* Blue boxes represent the primary tasks in the browser pipeline.
-* Gray boxes represent tasks auxiliary to the browser pipeline.
-* White boxes represent worker tasks. Each such box represents several tasks, the precise number of which will vary with the workload.
-* Dashed lines indicate supervisor relationships.
-* Solid lines indicate communication channels.
-
-### Description
-
-Each [constellation] instance can for now be thought of as a single tab or window, and manages a pipeline of tasks that accepts input, runs JavaScript against the DOM, performs layout, builds display lists, renders display lists to tiles and finally composites the final image to a surface.
-
-The pipeline consists of four main tasks:
-
-* _[Script]_—Script's primary mission is to create and own the DOM and execute the JavaScript engine. It receives events from multiple sources, including navigation events, and routes them as necessary. When the content task needs to query information about layout it must send a request to the layout task.
-* _[Layout]_—Layout takes a snapshot of the DOM, calculates styles, and constructs the main layout data structure, the [flow tree]. The flow tree is used to calculate the layout of nodes and from there build a [display list], which is sent to the render task.
-* _[Renderer]_—The renderer receives a display list and renders visible portions to one or more tiles, possibly in parallel.
-* _[Compositor]_—The compositor composites the tiles from the renderer and sends to the screen for display. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
-
 [constellation]: https://github.com/servo/servo/blob/master/components/constellation/lib.rs
 [script]: https://github.com/servo/servo/blob/master/components/script/script_thread.rs
-[layout]: https://github.com/servo/servo/blob/master/components/layout_thread/lib.rs
-[flow tree]: https://github.com/servo/servo/blob/master/components/layout/flow.rs
-[renderer]: https://github.com/servo/servo/blob/70a2179cd2e1491f14f0a024178681a2b229cc04/components/gfx/paint_task.rs
 [display list]: https://github.com/servo/servo/blob/master/components/layout/display_list/mod.rs
 [compositor]: https://github.com/servo/servo/blob/master/components/compositing/compositor.rs
-
-Two complex data structures are involved in multi-task communication in this pipeline: the _DOM_ and the _display list_. The DOM is communicated from content to layout and the display list from layout to the renderer. Figuring out an efficient and type-safe way to represent, share, and/or transmit these two structures is one of the major challenges for the project.
 
 ### The copy-on-write DOM
 
@@ -78,10 +103,6 @@ Servo's [DOM] is a tree with versioned nodes that may be shared between a single
 DOM nodes are Rust values whose lifetimes are managed by the JavaScript garbage collector. JavaScript accesses DOM nodes directly—there is no XPCOM or similar infrastructure.
 
 The interface to the DOM is not currently type safe—it is possible to manage nodes incorrectly and end up dereferencing bogus pointers. Eliminating this unsafety is a high-priority, and necessary, goal for the project; as DOM nodes have a complex life cycle this will present some challenges.
-
-### The display list
-
-Servo's rendering is entirely driven by a _display list_—a sequence of high-level drawing commands created by the layout task. Servo's display list is deeply immutable so that it may be shared by renderers operating concurrently and is generally self-contained. This is in contrast to WebKit's renderer, which does not use a display list, and Gecko's, which uses a display list but also consults additional information, some directly from the DOM, during rendering.
 
 ## JavaScript and DOM bindings
 
