@@ -32,5 +32,5 @@
 
 ## Governance
 
-Servo is a Linux Foundation project governed by the Technical Steering Committee (TSC). More information is available at <https://servo.org/governance/>.
+Servo is a Linux Foundation Europe project governed by the Technical Steering Committee (TSC). More information is available at <https://servo.org/governance/>.
 
