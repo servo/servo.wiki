@@ -9,7 +9,8 @@
      - [Arch](#arch)
      - [openSUSE](#opensuse)
      - [Gentoo Linux](#gentoo)
-     - [Android](#android)
+     - [NixOS](#nixos)
+   - [Android](#android)
 - [Windows Tips](#windows-tips)
 
 ## Quickstart
