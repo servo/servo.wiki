@@ -6,20 +6,31 @@ When making design decisions we will prioritize the features of the modern web p
 
 ## Architecture
 
-### Task supervision diagram
+```mermaid
+flowchart TB
+    subgraph Content Process
+    ScriptA[Script Thread A]-->LayoutA[Layout A]
+    LayoutA
+    ScriptB[Script Thread B]-->LayoutB
+    LayoutB[Layout B]
+    end
 
-![(Supervision diagram)](https://github.com/mozilla/servo/wiki/tasks-sup.png)
+    subgraph Main Process
+    direction TB
+    Embedder-->Constellation[Constellation Thread]
+    Embedder-->Compositor[Compositor Thread]
+    Constellation<-->Compositor
+    Constellation-->Font[Font Cache]
+    Constellation-->Image[Image Cache]
+    Constellation-->Resource[Resource Manager]
+    end
 
-### Task communication diagram
+    Constellation<-->ScriptA
+    LayoutA-->Image
+    LayoutA-->Font
+ ```
 
-![(Communication diagram)](https://github.com/mozilla/servo/wiki/tasks-comm.png)
-
-* Each box represents a Rust task.
-* Blue boxes represent the primary tasks in the browser pipeline.
-* Gray boxes represent tasks auxiliary to the browser pipeline.
-* White boxes represent worker tasks. Each such box represents several tasks, the precise number of which will vary with the workload.
-* Dashed lines indicate supervisor relationships.
-* Solid lines indicate communication channels.
+This diagram shows the architecture of Servo in the case of only a single content process. Servo is designed to support multiple content processes at once. A single content process can have multiple script threads running at the same time with their own layout. Solid lines here indicate communication channels.
 
 ### Description
 
