@@ -10,7 +10,7 @@
 * Main dependencies upgrade (WebRender, Stylo, etc.) [Q3'23-Q4'23]
   * The work to upgrade Stylo and Webrender is ongoing, and we plan to look into other depedencies (like SpiderMonkey) later on.
 * Progress towards basic CSS2 support [Q3'23-Q4'23]
-  * Servo layout engine still lacks some basic CSS2 features. We have plans to work into improving support for CSS layout in the Servo focusing in a few WPT CSS2 folders. This would include work in floats, `vertical-align`, `text-align: justify`, etc.
+  * Servo's layout engine still lacks some basic CSS2 features. We have plans to work into improving support for CSS layout in the Servo focusing in a few WPT CSS2 folders. This would include work in floats, `vertical-align`, `text-align: justify`, etc.
 * Explore Android support [Q3'23-Q4'23]
   * Servo has already experimented with Android platform support, we want to look further into this to see if we can make Android one of the default platforms for Servo (in addition to Linux, Mac and Windows).
 * Embeddable web engine experiments (e.g. Tauri) [Q3'23-Q4'23]
