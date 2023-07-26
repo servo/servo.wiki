@@ -1,6 +1,8 @@
 
 ## Roadmap H2'23-H1'24
 
+![Servo Roadmap H2'23-H1'24. Details in the content of this wiki page.](https://servo.org/img/servo-h2-23-h1-24-roadmap.png)
+
 * Project reactivation (community & governance) [Q3'23-Q4'23]
   * Continue with Servo project reactivation, doing activity on both community and governance.
 * Project outreach (collaborators, partners, sponsors, etc.) [Q3'23-Q2'24]
