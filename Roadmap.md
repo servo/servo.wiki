@@ -1,8 +1,6 @@
 
 ## Roadmap H2'23-H1'24
 
-![Servo Roadmap H2'23-H1'24. Details in the content of this wiki page.](https://servo.org/img/servo-h2-23-h1-24-roadmap.png)
-
 * Project reactivation (community & governance) [Q3'23-Q4'23]
   * Continue with Servo project reactivation, doing activity on both community and governance.
 * Project outreach (collaborators, partners, sponsors, etc.) [Q3'23-Q2'24]
@@ -17,7 +15,7 @@
   * Servo aims to be an embeddable web rendering engine, we want to check the possibilities on this regard looking to have some kind of Servo demo running in some embedded devices (maybe looking into some existent project like Tauri and how to integrate Servo there). The plan is to switch to a C API by default and include a Rust wrapper that allows embedding Servo easily in other applications.
 * Demos [Q3'23-Q4'23]
   * Look into crafting some demos of Servo that can be showcased in different events, talks and public communications.
-* Identify main areas of work to focus layout efforst in 2024 [Q4'23]
+* Identify main areas of work to focus layout efforts in 2024 [Q4'23]
   * Analyze existings apps and potential use cases to identify gaps in Servo layout that should be prioritized in 2024.
 * Project maintenance and outreach [Q1'24-Q2'24]
   * Carry on the work around maintenance, community, governance and outreach efforts.
