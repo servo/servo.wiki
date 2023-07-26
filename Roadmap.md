@@ -1,5 +1,5 @@
 
-## 2023 Roadmap
+## Roadmap H2'23-H1'24
 
 * Project reactivation (community & governance) [Q3'23-Q4'23]
   * Continue with Servo project reactivation, doing activity on both community and governance.
