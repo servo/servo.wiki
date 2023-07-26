@@ -18,8 +18,9 @@ flowchart TB
     subgraph Main Process
     direction TB
     Embedder-->Constellation[Constellation Thread]
-    Embedder-->Compositor[Compositor Thread]
+    Embedder<-->Compositor[Compositor Thread]
     Constellation<-->Compositor
+    Compositor-->WebRender
     Constellation-->Font[Font Cache]
     Constellation-->Image[Image Cache]
     Constellation-->Resource[Resource Manager]
@@ -28,9 +29,10 @@ flowchart TB
     Constellation<-->ScriptA
     LayoutA-->Image
     LayoutA-->Font
+    LayoutA-->Compositor
  ```
 
-This diagram shows the architecture of Servo in the case of only a single content process. Servo is designed to support multiple content processes at once. A single content process can have multiple script threads running at the same time with their own layout. Solid lines here indicate communication channels.
+This diagram shows the architecture of Servo in the case of only a single content process. Servo is designed to support multiple content processes at once. A single content process can have multiple script threads running at the same time with their own layout. These have their own communication channels with the main process. Solid lines here indicate communication channels.
 
 ### Description
 
