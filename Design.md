@@ -48,6 +48,14 @@ The pipeline consists of three main tasks:
 
 TODO: For now see https://github.com/servo/servo/blob/master/components/script/script_thread.rs
 
+### SpiderMonkey
+
+### DOM Bindings
+
+### Script Thread
+
+### Layout DOM
+
 ## Layout
 
 Servo has two layout systems:
