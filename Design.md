@@ -18,7 +18,7 @@ flowchart TB
     subgraph Main Process
     direction TB
     Embedder-->Constellation[Constellation Thread]
-    Embedder<-->Compositor[Compositor Thread]
+    Embedder<-->Compositor[Compositor]
     Constellation<-->Compositor
     Compositor-->WebRender
     Constellation-->Font[Font Cache]
