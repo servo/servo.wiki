@@ -205,4 +205,4 @@ linker = "lld-link.exe"
 > ```
 > ERROR: GetShortPathName returned a long path name: `C:/PROGRA~2/Windows Kits/10/`. Use `fsutil file setshortname' to create a short name for any > components of this path that have spaces.
 > ```
-> then follow the steps in #26010.
+> then follow the steps in [#26010](https://github.com/servo/servo/issues/26010).
