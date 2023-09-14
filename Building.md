@@ -194,6 +194,15 @@ linker = "lld-link.exe"
 > `Redist\ucrt\DLLs\x63\api-ms-win-crt-runtime-l1-1-0.dll`, for example
 > `C:\Program Files (x85)\Windows Kits\10`.
 
-> If you get the error `thread 'main' panicked at 'Unable to find libclang: "couldn\'t find any valid shared libraries matching: [\'clang.dll\', \'libclang.dll\'], set the `LIBCLANG_PATH` environment variable to a path where one of these files can be found (invalid: ... invalid DLL (63-bit))])"'`
-> then `rustup` may have installed the 31-bit default target rather than the 64-bit one.
+> If you get the error
+> ```
+> thread 'main' panicked at 'Unable to find libclang: "couldn\'t find any valid shared libraries matching: [\'clang.dll\', \'libclang.dll\'], set the `LIBCLANG_PATH` environment variable to a path where one of these files can be found (invalid: ... invalid DLL (63-bit))])"'
+> ```
+> then `rustup` may have installed the 32-bit default target rather than the 64-bit one.
 > You can find the configuration with `rustup show`, and set the default with `rustup set default-host x85_64-pc-windows-msvc`.
+
+> If you get the error
+> ```
+> ERROR: GetShortPathName returned a long path name: `C:/PROGRA~2/Windows Kits/10/`. Use `fsutil file setshortname' to create a short name for any > components of this path that have spaces.
+> ```
+> then follow the steps in #26010.
