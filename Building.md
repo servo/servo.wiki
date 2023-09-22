@@ -10,7 +10,7 @@
      - [Arch](#arch)
      - [openSUSE](#opensuse)
      - [Gentoo Linux](#gentoo)
-     - [NixOS](#nixos)
+     - [NixOS (or any distro with Nix)](#nixos-or-nix)
    - [Android](#android)
 - [Windows Tips](#windows-tips)
 
@@ -96,6 +96,8 @@ then follow the onscreen instructions.
 
 ### Debian-based Distributions
 
+<!-- https://packages.debian.org -->
+<!-- https://packages.ubuntu.com -->
 * `sudo apt install python3-virtualenv python3-pip`
 
 <!-- see python/servo/platform/linux.py for how to update this -->
@@ -103,6 +105,7 @@ then follow the onscreen instructions.
 
 ### Fedora
 
+<!-- https://packages.fedoraproject.org -->
 * `sudo dnf install python3 python3-virtualenv python3-pip python3-devel`
 
 <!-- see python/servo/platform/linux.py for how to update this -->
@@ -110,41 +113,48 @@ then follow the onscreen instructions.
 
 ### Void Linux
 
+<!-- https://voidlinux.org/packages/ -->
 <!-- see python/servo/platform/linux.py for how to update this -->
 * `sudo xbps-install libtool gcc-c++ libXi-devel freetype-devel libunwind-devel mesa-libGL-devel mesa-libEGL-devel glib2-devel libX11-devel libXrandr-devel gperf fontconfig-devel cabextract ttmkfdir expat-devel rpm-build cmake libXcursor-devel libXmu-devel dbus-devel ncurses-devel harfbuzz-devel ccache clang clang-libs llvm python3-devel gstreamer1-devel gstreamer1-plugins-base-devel gstreamer1-plugins-bad-free-devel libjpeg-turbo-devel zlib libjpeg vulkan-loader`
 
 ### Arch
 
+<!-- https://archlinux.org/packages/ -->
 ``` sh
 sudo pacman -S --needed base-devel git python python-virtualenv python-pip mesa cmake libxmu \
     pkg-config ttf-fira-sans harfbuzz ccache llvm clang autoconf2.13 gstreamer gstreamer-vaapi \
-    gst-plugins-base gst-plugins-good gst-plugins-bad
+    gst-plugins-base gst-plugins-good gst-plugins-bad vulkan-icd-loader
 ```
 
 ### openSUSE
 
+<!-- https://search.opensuse.org/packages/ -->
 ``` sh
 sudo zypper install libX11-devel libexpat-devel Mesa-libEGL-devel Mesa-libGL-devel cabextract cmake \
     dbus-1-devel fontconfig-devel freetype-devel gcc-c++ git glib2-devel gperf \
     harfbuzz-devel libXcursor-devel libXi-devel libXmu-devel libXrandr-devel libopenssl-devel \
     python3-pip python3-virtualenv rpm-build ccache llvm-clang libclang autoconf213 gstreamer-devel \
-    gstreamer-plugins-base-devel gstreamer-plugins-bad-devel
+    gstreamer-plugins-base-devel gstreamer-plugins-bad-devel vulkan-loader libvulkan1
 ```
 
 ### Gentoo
 
+<!-- https://packages.gentoo.org -->
 ```sh
 sudo emerge net-misc/curl \
     media-libs/freetype media-libs/mesa dev-util/gperf \
     dev-python/virtualenv dev-python/pip dev-libs/openssl \
     media-libs/harfbuzz dev-util/ccache sys-libs/libunwind \
     x11-libs/libXmu x11-base/xorg-server sys-devel/clang \
-    media-libs/gstreamer media-libs/gst-plugins-bad media-libs/gst-plugins-base
+    media-libs/gstreamer media-libs/gst-plugins-bad media-libs/gst-plugins-base \
+    media-libs/vulkan-loader
 ```
 
-### NixOS
+### NixOS or Nix
 
-Every time before running mach, make sure to run:
+On NixOS, mach works out of the box.
+
+On other distros with Nix, run this before running mach:
 
 ```sh
 nix-shell etc/shell.nix
