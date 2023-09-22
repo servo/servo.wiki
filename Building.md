@@ -95,32 +95,22 @@ then follow the onscreen instructions.
 
 ### Debian-based Distributions
 
-```sh
-sudo apt install python3-virtualenv python3-pip \
-    git curl autoconf libx11-dev libfreetype6-dev libgl1-mesa-dri \
-    libglib2.0-dev xorg-dev gperf g++ build-essential cmake libssl-dev \
-    liblzma-dev libxmu6 libxmu-dev \
-    libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
-    libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libharfbuzz-dev ccache \
-    clang libunwind-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
-    libgstreamer-plugins-bad1.0-dev autoconf2.13 llvm-dev \
-    gstreamer1.0-nice gstreamer1.0-plugins-bad
-```
+* `sudo apt install python3-virtualenv python3-pip`
+
+<!-- to update, open devtools, paste in the whole APT_PKGS = [...] from linux.py, then copy(`sudo apt install ${APT_PKGS.join(" ")}`) -->
+* `sudo apt install git curl libx11-dev libfreetype6-dev libgl1-mesa-dri libglib2.0-dev xorg-dev gperf g++ build-essential cmake liblzma-dev libxmu6 libxmu-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libharfbuzz-dev ccache clang libunwind-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev libunwind-dev llvm-dev libvulkan1`
 
 ### Fedora
 
-``` sh
-sudo dnf install python3 python3-virtualenv python3-pip python3-devel \
-    curl libtool gcc-c++ libXi-devel libunwind-devel \
-    freetype-devel mesa-libGL-devel mesa-libEGL-devel glib2-devel libX11-devel \
-    libXrandr-devel gperf fontconfig-devel cabextract ttmkfdir  expat-devel \
-    rpm-build openssl-devel cmake libX11-devel libXcursor-devel \
-    libXmu-devel dbus-devel ncurses-devel harfbuzz-devel \
-    ccache clang clang-libs python3-devel gstreamer1-devel \
-    gstreamer1-plugins-base-devel gstreamer1-plugins-bad-free-devel autoconf213 \
-    libjpeg-turbo-devel zlib libjpeg
-```
+* `sudo dnf install python3 python3-virtualenv python3-pip python3-devel`
 
+<!-- to update, open devtools, paste in the whole DNF_PKGS = [...] from linux.py, then copy(`sudo dnf install ${DNF_PKGS.join(" ")}`) -->
+* `sudo dnf install libtool gcc-c++ libXi-devel freetype-devel libunwind-devel mesa-libGL-devel mesa-libEGL-devel glib2-devel libX11-devel libXrandr-devel gperf fontconfig-devel cabextract ttmkfdir expat-devel rpm-build cmake libXcursor-devel libXmu-devel dbus-devel ncurses-devel harfbuzz-devel ccache clang clang-libs llvm python3-devel gstreamer1-devel gstreamer1-plugins-base-devel gstreamer1-plugins-bad-free-devel libjpeg-turbo-devel zlib libjpeg vulkan-loader`
+
+### Void Linux
+
+<!-- to update, open devtools, paste in the whole XBPS_PKGS = [...] from linux.py, then copy(`sudo xbps-install ${XBPS_PKGS.join(" ")}`) --> 
+* `sudo xbps-install libtool gcc-c++ libXi-devel freetype-devel libunwind-devel mesa-libGL-devel mesa-libEGL-devel glib2-devel libX11-devel libXrandr-devel gperf fontconfig-devel cabextract ttmkfdir expat-devel rpm-build cmake libXcursor-devel libXmu-devel dbus-devel ncurses-devel harfbuzz-devel ccache clang clang-libs llvm python3-devel gstreamer1-devel gstreamer1-plugins-base-devel gstreamer1-plugins-bad-free-devel libjpeg-turbo-devel zlib libjpeg vulkan-loader`
 
 ### Arch
 
