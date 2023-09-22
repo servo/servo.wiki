@@ -6,6 +6,7 @@
    - Linux
      - [Debian-based distros](#debian-based-distributions)
      - [Fedora](#fedora)
+     - [Void Linux](#void-linux)
      - [Arch](#arch)
      - [openSUSE](#opensuse)
      - [Gentoo Linux](#gentoo)
