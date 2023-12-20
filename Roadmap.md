@@ -1,7 +1,7 @@
 
 ## Roadmap 2024
 
-![Servo roadmap for 2024 with the following tasks expanding the whole year: project maintenance and outreach, CSS support, embedding API definition and initial Android support](https://github.com/servo/servo/assets/11602/9ab80e3b-6a78-4314-aa0f-c0577c6e0a72)
+![Servo roadmap for 2024 with the following tasks expanding the whole year: project maintenance and outreach, CSS support, embedding API definition and initial Android support](https://github.com/servo/servo/assets/11602/608493fe-5dbc-4916-b602-f1ec8eb92e59)
 
 * Project maintenance and outreach [Q1'24-Q4'24]
   * Servo project maintenance tasks including community management, governance, infrastructure, dependencies upgrade, communications, etc.
