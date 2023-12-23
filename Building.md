@@ -31,7 +31,7 @@ then follow the onscreen instructions.
 
 ### Windows
 
-1. Install Python and virtualenv:
+1. Install Python:
 
    - [Download](https://www.python.org/downloads/release/python-392/) and run the x86-64 MSI Installer.
    - Set the `PYTHON3` environment variable, e.g., to 'C:\Python39\python.exe' by doing:
@@ -39,13 +39,6 @@ then follow the onscreen instructions.
       setx PYTHON3 "C:\Python39\python.exe" /m
       ```
       The `/m` will set it system-wide for all future command windows.
-   - Install virtualenv:
-
-     Run the following in a normal Windows shell (cmd).
-     ```
-     pip install virtualenv
-     ```
-     If this does not work, you may need to reboot for the changed PATH settings (by the python installer) to take effect.
 
 2. Install the following tools:
 
@@ -98,7 +91,7 @@ then follow the onscreen instructions.
 
 <!-- https://packages.debian.org -->
 <!-- https://packages.ubuntu.com -->
-* `sudo apt install python3-virtualenv python3-pip`
+* `sudo apt install python3-pip`
 
 <!-- see python/servo/platform/linux.py for how to update this -->
 * `sudo apt install git curl libx11-dev libfreetype6-dev libgl1-mesa-dri libglib2.0-dev xorg-dev gperf g++ build-essential cmake liblzma-dev libxmu6 libxmu-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libharfbuzz-dev ccache clang libunwind-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev libunwind-dev llvm-dev libvulkan1`
@@ -106,7 +99,7 @@ then follow the onscreen instructions.
 ### Fedora
 
 <!-- https://packages.fedoraproject.org -->
-* `sudo dnf install python3 python3-virtualenv python3-pip python3-devel`
+* `sudo dnf install python3 python3-pip python3-devel`
 
 <!-- see python/servo/platform/linux.py for how to update this -->
 * `sudo dnf install libtool gcc-c++ libXi-devel freetype-devel libunwind-devel mesa-libGL-devel mesa-libEGL-devel glib2-devel libX11-devel libXrandr-devel gperf fontconfig-devel cabextract ttmkfdir expat-devel rpm-build cmake libXcursor-devel libXmu-devel dbus-devel ncurses-devel harfbuzz-devel ccache clang clang-libs llvm python3-devel gstreamer1-devel gstreamer1-plugins-base-devel gstreamer1-plugins-bad-free-devel libjpeg-turbo-devel zlib libjpeg vulkan-loader`
@@ -121,7 +114,7 @@ then follow the onscreen instructions.
 
 <!-- https://archlinux.org/packages/ -->
 ``` sh
-sudo pacman -S --needed base-devel git python python-virtualenv python-pip mesa cmake libxmu \
+sudo pacman -S --needed base-devel git python python-pip mesa cmake libxmu \
     pkg-config ttf-fira-sans harfbuzz ccache llvm clang autoconf2.13 gstreamer gstreamer-vaapi \
     gst-plugins-base gst-plugins-good gst-plugins-bad vulkan-icd-loader
 ```
@@ -133,7 +126,7 @@ sudo pacman -S --needed base-devel git python python-virtualenv python-pip mesa 
 sudo zypper install libX11-devel libexpat-devel Mesa-libEGL-devel Mesa-libGL-devel cabextract cmake \
     dbus-1-devel fontconfig-devel freetype-devel gcc-c++ git glib2-devel gperf \
     harfbuzz-devel libXcursor-devel libXi-devel libXmu-devel libXrandr-devel libopenssl-devel \
-    python3-pip python3-virtualenv rpm-build ccache llvm-clang libclang autoconf213 gstreamer-devel \
+    python3-pip rpm-build ccache llvm-clang libclang autoconf213 gstreamer-devel \
     gstreamer-plugins-base-devel gstreamer-plugins-bad-devel vulkan-loader libvulkan1
 ```
 
@@ -143,7 +136,7 @@ sudo zypper install libX11-devel libexpat-devel Mesa-libEGL-devel Mesa-libGL-dev
 ```sh
 sudo emerge net-misc/curl \
     media-libs/freetype media-libs/mesa dev-util/gperf \
-    dev-python/virtualenv dev-python/pip dev-libs/openssl \
+    dev-python/pip dev-libs/openssl \
     media-libs/harfbuzz dev-util/ccache sys-libs/libunwind \
     x11-libs/libXmu x11-base/xorg-server sys-devel/clang \
     media-libs/gstreamer media-libs/gst-plugins-bad media-libs/gst-plugins-base \
