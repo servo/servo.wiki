@@ -33,10 +33,10 @@ then follow the onscreen instructions.
 
 1. Install Python:
 
-   - [Download](https://www.python.org/downloads/release/python-392/) and run the x86-64 MSI Installer.
-   - Set the `PYTHON3` environment variable, e.g., to 'C:\Python39\python.exe' by doing:
+   - [Install Python 3.11](https://apps.microsoft.com/detail/9NRWMJP3717K?hl=en-US&gl=US).
+   - After installation ensure the `PYTHON3` environment variable is set properly, e.g., to 'C:\Python11\python.exe' by doing:
       ```
-      setx PYTHON3 "C:\Python39\python.exe" /m
+      setx PYTHON3 "C:\Python11\python.exe" /m
       ```
       The `/m` will set it system-wide for all future command windows.
 
