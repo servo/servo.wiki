@@ -156,8 +156,6 @@ NOTE: this will only be available if/when [#31001](https://github.com/servo/serv
 2. Make sure you have the [runtime dependencies](https://github.com/servo/servo#runtime-dependencies) installed as well.
 3. [Install Nix](https://nixos.org/download), the package manager.
    - It is easiest to use [the installer](https://nixos.org/download), with either the multi-user or single-user installation (your choice).
-   - If you installed Nix with your system package manager and get this error, add yourself to the `nix-users` group and log out and back in:
-     <br>`error: getting status of /nix/var/nix/daemon-socket/socket: Permission denied`
 4. Tell mach to use Nix: `export MACH_USE_NIX=`
 5. Now run mach. No mach bootstrap required!
 
