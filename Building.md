@@ -161,6 +161,24 @@ NOTE: this will only be available if/when [#31001](https://github.com/servo/serv
 4. Tell mach to use Nix: `export MACH_USE_NIX=`
 5. Now run mach. No mach bootstrap required!
 
+#### Troubleshooting
+
+If you installed Nix with your system package manager and get the error below, add yourself to the `nix-users` group and log out and back in:
+
+```
+error: getting status of /nix/var/nix/daemon-socket/socket: Permission denied
+```
+
+The error below is harmless, but you can fix it by running the commands below:
+
+```
+error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+```
+```
+$ sudo nix-channel --add https://nixos.org/channels/nixpkgs-unstable nixpkgs
+$ sudo nix-channel --update
+```
+
 ### Android
 
 Please see [[Building for Android]].
