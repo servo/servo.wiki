@@ -10,7 +10,8 @@
      - [Arch](#arch)
      - [openSUSE](#opensuse)
      - [Gentoo Linux](#gentoo)
-     - [NixOS (or any distro with Nix)](#nixos-or-nix)
+     - [NixOS](#nixos)
+     - [Nix on other distros](#nix-on-other-distros)
    - [Android](#android)
 - [Windows Tips](#windows-tips)
 
@@ -143,15 +144,19 @@ sudo emerge net-misc/curl \
     media-libs/vulkan-loader
 ```
 
-### NixOS or Nix
+### NixOS
 
 On NixOS, mach works out of the box.
 
-On other distros with Nix, run this before running mach:
+### Nix on other distros
 
-```sh
-nix-shell etc/shell.nix
-```
+NOTE: this is not yet available, see [#31001](https://github.com/servo/servo/pull/31001) for more details
+
+1. Make sure you have the following commands installed: `curl`, `sh`, `python3`
+2. Make sure you have the [runtime dependencies](https://github.com/servo/servo#linux-1) installed as well.
+3. [Install Nix](https://nixos.org/download), the package manager.
+   Either the multi-user or single-user installation, it’s up to you!
+4. mach will work out of the box.
 
 ### Android
 
