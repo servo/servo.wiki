@@ -150,8 +150,6 @@ On NixOS, mach works out of the box.
 
 ### Nix on other distros
 
-NOTE: this will only be available if/when [#31001](https://github.com/servo/servo/pull/31001) lands
-
 1. Make sure you have the following commands installed: `curl`, `sh`, `python3`
 2. Make sure you have the [runtime dependencies](https://github.com/servo/servo#runtime-dependencies) installed as well.
 3. [Install Nix](https://nixos.org/download), the package manager.
