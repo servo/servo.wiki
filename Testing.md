@@ -5,7 +5,7 @@ You can run the test suite yourself through these `./mach` commands:
 * `./mach test-unit`: Runs unit tests (functions tagged with `#[test]`) inside Servo and its dependencies.  May also run ref or content tests depending on your platform.
 * `./mach test-wpt`: Runs the [web platform tests](https://github.com/w3c/web-platform-tests) on Servo.
 * `./mach test-scripts`: Run tests for Servo's python support scripts.
-* `./mach test-scripts`: Run lints against your local changes.
+* `./mach test-tidy`: Run lints against your local changes.
 
 ## Writing test
 * [Write wpt/css tests](https://github.com/servo/servo/blob/master/tests/wpt/README.md)
