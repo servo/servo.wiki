@@ -7,7 +7,7 @@ You can run the test suite yourself through these `./mach` commands:
 
 ## Writing test
 * [Write wpt/css tests](https://github.com/servo/servo/blob/master/tests/wpt/README.md)
-+* Write unit tests: these are common Rust programs under `tests/unit`, and are organized to reflect the `components` tree. You can follow the existing structure and [Rust testing guide](https://doc.rust-lang.org/book/testing.html)
+* Write unit tests: these are common Rust programs under `tests/unit`, and are organized to reflect the `components` tree. You can follow the existing structure and [Rust testing guide](https://doc.rust-lang.org/book/testing.html)
 
 ## Assign a Temporary Hostfile for Testing
   In some tests (e.g. wpt tests), you need to use a hostfile to translate testing domain names to real IPs. For example, translating `wpt1.testserver.com` to `127.0.0.1`. But you may not have the permission to change the system hostfile in a shared server. Instead, you can assign a temporary hostfile using the `HOST_FILE` environment variable.
