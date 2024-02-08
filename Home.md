@@ -22,7 +22,6 @@
     * [Blog](https://servo.org/blog/) - updates about the project
     * [Download](https://servo.org/download/) - nightly binaries
 * [Chat](https://servo.zulipchat.com/) - live conversations about Servo development
-* [Homu queues](https://build.servo.org/homu/) - see when your pull request will be tested
 * [WPT dashboard](https://servo.github.io/internal-wpt-dashboard/) - WPT pass rates for Servo layout engines over time
 * [Intermittent dashboard](https://build.servo.org/intermittent-tracker/) - analyse unexpected and flaky test results
 * [TSC meetings](https://github.com/servo/project/blob/master/governance/tsc/README.md#meetings) - minutes of TSC meetings
