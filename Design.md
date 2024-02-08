@@ -109,10 +109,6 @@ Concurrency is the separation of tasks to provide interleaved execution. Paralle
 * _Decoding of other resources_. This is probably less important than image decoding, but anything that needs to be loaded by a page can be done in parallel, e.g. parsing entire style sheets or decoding videos.
 * _GC JS concurrent with layout_ - Under most any design with concurrent JS and layout, JS is going to be waiting to query layout sometimes, perhaps often. This will be the most opportune time to run the GC.
 
-## Features
-
-### WebXR
-
 For information on the design of WebXR see the [in-tree documentation](https://github.com/servo/servo/blob/main/docs/components/webxr.md).
 
 ## Challenges
