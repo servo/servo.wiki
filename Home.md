@@ -16,8 +16,7 @@
   * [WebXR](https://github.com/servo/servo/wiki/Design#webxr)
   * [Web Platform Tests in Servo](https://github.com/servo/servo/blob/master/tests/wpt/README.md)
   * Generated rustdoc can be found at <https://doc.servo.org>.
-* [[Roadmap]]: Main areas of work for 2023
-
+* [[Roadmap for 2024|Roadmap]]
 ## Links
 
 * [Website](https://servo.org/)
