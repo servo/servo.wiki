@@ -29,7 +29,7 @@
 * Reports
   * [Servo Layout Engines Report](https://github.com/servo/servo/wiki/Servo-Layout-Engines-Report) (March 2023)
 * [[Videos and Presentations]]
-* [[Specification Links|Spec links]]: where to find specs and how to reference them
+* [[Specification Links]]: where to find specs and how to reference them
 
 ## Governance
 
