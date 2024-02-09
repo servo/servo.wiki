@@ -6,7 +6,7 @@
   * [`CONTRIBUTING.md`](https://github.com/servo/servo/blob/master/CONTRIBUTING.md)
   * [`HACKING_QUICKSTART.md`](https://github.com/servo/servo/blob/master/docs/HACKING_QUICKSTART.md)
   * [[Code review]]
-  * [[GitHub Labels|Issue labels]] - how to label GitHub issues
+  * [[GitHub Labels|Issue labels]]
 * Documentation
   * [[Design]]
     * [[Architecture|Design#architecture]]
@@ -15,7 +15,7 @@
     * [[Compositor|Design#compositor]]
   * [WebXR](https://github.com/servo/servo/wiki/Design#webxr)
   * [Web Platform Tests in Servo](https://github.com/servo/servo/blob/master/tests/wpt/README.md)
-  * Generated rustdoc can be found at [doc.servo.org].
+  * Generated rustdoc can be found at <https://doc.servo.org>.
 * [[Roadmap]]: Main areas of work for 2023
 
 ## Links
