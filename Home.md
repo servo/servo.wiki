@@ -28,7 +28,7 @@
 * [TSC Meeting Minutes](https://github.com/servo/project/blob/master/governance/tsc/README.md#meetings)
 * Reports
   * [Servo Layout Engines Report](https://github.com/servo/servo/wiki/Servo-Layout-Engines-Report) (March 2023)
-* [[Videos and Presentations]] about Servo
+* [[Videos and Presentations]]
 * [[Specification Links|Spec links]]: where to find specs and how to reference them
 
 ## Governance
