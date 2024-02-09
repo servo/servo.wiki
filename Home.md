@@ -6,7 +6,7 @@
   * [`CONTRIBUTING.md`](https://github.com/servo/servo/blob/master/CONTRIBUTING.md)
   * [`HACKING_QUICKSTART.md`](https://github.com/servo/servo/blob/master/docs/HACKING_QUICKSTART.md)
   * [[Code Review]]
-  * [[GitHub Labels|Issue labels]]
+  * [[GitHub Labels]]
 * Documentation
   * [[Design]]
     * [[Architecture|Design#architecture]]
