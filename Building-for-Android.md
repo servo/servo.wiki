@@ -1,19 +1,29 @@
 ## Get Android tools
 
-After cloning the repository and [installing dependencies common to all targets](https://github.com/servo/servo#setting-up-your-environment), this should obtain the Android-specific tools:
+After cloning the repository and [installing dependencies common to all targets](https://github.com/servo/servo#setting-up-your-environment), this should obtain the Android SDK, either using the [Android Studio IDE](https://developer.android.com/studio) or via the `sdkmanager` CLI.
 
+To install the NDK and SDK using Android Studio, refer to the guidelines on the website. For the SDK, install the Android 33 platform. The NDK must be version r25c. Versions before and after change the layout of the NDK and add or remove files.
+
+If you are using the `sdkmanager` tool, you can do:
 ```sh
-./mach bootstrap-android --build
+tools/bin/sdkmanager platform-tools "platforms;android-33" "build-tools;33.0.2" "ndk;25.2.9519653"
 ```
 
-In order to run the `sdkmanager` that installs the NDK, you need to have Java 8 installed, otherwise you will get an error like:
+Note: In order to run the `sdkmanager`, you need to have Java 17 or greater installed.
 
+Set the following environment variables while building.  (You may want to export them from a configuration file like `.bashrc` (`~/.bash_profile` for Mac OS X).).
 ```sh
-$ ./mach bootstrap-android
-Exception in thread "main" java.lang.NoClassDefFoundError: javax/xml/bind/annotation/XmlSchema
+ANDROID_SDK_ROOT="/path/to/sdk"
+ANDROID_NDK_ROOT="/path/to/ndk"
+PATH=$PATH:$ANDROID_SDK/platform-tools
 ```
 
-To install Java 8 on MacOS, run `brew cask install adoptopenjdk8`.
+NOTE: If you are using Nix, you don't need to install the tools or setup the ANDROID_* environment variables manually.
+Simply enabled the Android build support running:
+```
+export SERVO_ANDROID_BUILD=1
+```
+in the shell session before invoking ./mach commands
 
 ## Build Servo
 
@@ -27,48 +37,7 @@ After that, in some sub-commands the `--android` flag is short for `--target arm
 For running in an emulator however, you’ll likely want to build for Android x86 instead:
 
 ```sh
-./mach bootstrap-android --emulator
 ./mach build --release --target i686-linux-android
-```
-
-## Set up toolchain manually
-
-If `./mach bootstrap-android` does not work or is not appropriate, the Android tools can be installed manually.
-
-First, we need the Android SDK and NDK and associated development tools:
-
-- The Android NDK can be downloaded from https://developer.android.com/ndk/downloads/older_releases.html#ndk-12b-downloads
-- The Android SDK can be downloaded from https://developer.android.com/studio/, near “Command line tools only” at the bottom.
-
-To install the NDK and SDK, refer to the guidelines on the website. When you install the SDK, run the UI tool at `tools/android` (on Mac, this would be under /Users/\<username\>/Library/Android/sdk) and update the SDK in order to install a full set of Android libraries. You may use the Android-18 platform. From the commandline, you may also do:
-```sh
-tools/bin/sdkmanager platform-tools "platforms;android-18" "build-tools;23.0.3"
-```
-
-The NDK must be version 12 or 12b. Versions before and after change the layout of the NDK and add or remove files.
-
-Set the following environment variables while building.  (You may want to export them from a configuration file like `.bashrc` (`~/.bash_profile` for Mac OS X).)
-```sh
-ANDROID_SDK="/path/to/sdk"
-ANDROID_NDK="/path/to/ndk"
-PATH=$PATH:$ANDROID_SDK/platform-tools
-```
-
-If you're on Debian (not Ubuntu), you may need to install the packages below.
-```sh
-sudo apt-get install curl ia32-libs ant
-```
-
-If you're on Ubuntu, you may need to do:
-```
-sudo apt-get install curl libc6:i386 ant lib32z1 openjdk-8-jdk
-```
-
-You might have to install [cmake 3.5.2](https://cmake.org/files/v3.5/) if you run into Angle compilation errros (see [this issue](https://github.com/servo/servo/issues/20157#issuecomment-369827110)).
-
-If you're on OSX, install these packages:
-```
-brew install nspr ant
 ```
 
 ## Installing and running on-device
@@ -89,16 +58,16 @@ To start Servo, tap the "Servo" icon in your launcher screen, or run this :
 
 Force-stop:
 ```
-adb shell am force-stop com.mozilla.servo/com.mozilla.servo.MainActivity
+adb shell am force-stop org.mozilla.servo/org.mozilla.servo.MainActivity
 ```
 If the above doesn't work, try this:
 ```
-adb shell am force-stop com.mozilla.servo
+adb shell am force-stop org.mozilla.servo
 ```
 
 Uninstall:
 ```
-adb uninstall com.mozilla.servo
+adb uninstall org.mozilla.servo
 ```
 
 ## Profiling
@@ -111,7 +80,7 @@ If you want reasonable stack backtraces, you should add the flags `-fno-omit-fra
 
 ## Installing and running in the emulator
 
-To set up the emulator, use the `android` tool installed with the SDK. Create a default Nexus7 device with an SDCard of size greater than 100MB. After creating it, open the file ~/.android/avd/nexus7.avd/config.ini and change the `hw.dPad` and `hw.mainKeys` configuration files to `yes`.
+To set up the emulator, use the `avdmanager` tool installed with the SDK. Create a default Pixel 4 device with an SDCard of size greater than 100MB. After creating it, open the file ~/.android/avd/nexus7.avd/config.ini and change the `hw.dPad` and `hw.mainKeys` configuration files to `yes`.
 
 Installation:
 ```
@@ -125,18 +94,18 @@ Running:
 
 Force-stop:
 ```
-adb shell am force-stop com.mozilla.servo
+adb shell am force-stop org.mozilla.servo
 ```
 
 Uninstall:
 ```
-adb uninstall com.mozilla.servo
+adb uninstall org.mozilla.servo
 ```
 
 ## Viewing logs and stdout
 
 By default, only libsimpleservo logs are sent to `adb logcat`.
-`println` output is not sent to logcat (see [#21637](https://github.com/servo/servo/issues/21637)).
+`println` output is also sent to logcat (see [#21637](https://github.com/servo/servo/issues/21637)).
 Log macros (`warn!`, `debug!`, …) are sent to logcat under the tag `simpleservo`.
 
 To show all the servo logs, remove the log filters in [jniapi.rs](https://github.com/servo/servo/blob/1e1eca07edac2b842751e7182cc641a84bef52bc/ports/libsimpleservo/src/jniapi.rs#L62).
@@ -155,7 +124,7 @@ First, you will need to enable debugging in the project files by adding `android
 ~/android-ndk-r9c/ndk-gdb \
     --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb \
     --project=servo/support/android/apk/app/src/main/
-    --launch=com.mozilla.servo.MainActivity \
+    --launch=org.mozilla.servo.MainActivity \
     --verbose
 ```
 
