@@ -1,6 +1,6 @@
 ## Get Android tools
 
-After cloning the repository and [installing dependencies common to all targets](https://github.com/servo/servo#setting-up-your-environment), this should obtain the Android SDK, either using the [Android Studio IDE](https://developer.android.com/studio) or via the `sdkmanager` CLI.
+After cloning the repository and [installing dependencies common to all targets](https://github.com/servo/servo#setting-up-your-environment), this should obtain the Android SDK, either using the [Android Studio IDE](https://developer.android.com/studio) or via the `sdkmanager` CLI (which requires Java 17 or greater to be installed separately).
 
 To install the NDK and SDK using Android Studio, refer to the guidelines on the website. For the SDK, install the Android 33 platform. The NDK must be version r25c. Versions before and after change the layout of the NDK and add or remove files.
 
@@ -8,8 +8,6 @@ If you are using the `sdkmanager` tool, you can do:
 ```sh
 tools/bin/sdkmanager platform-tools "platforms;android-33" "build-tools;33.0.2" "ndk;25.2.9519653"
 ```
-
-Note: In order to run the `sdkmanager`, you need to have Java 17 or greater installed.
 
 Set the following environment variables while building.  (You may want to export them from a configuration file like `.bashrc` (`~/.bash_profile` for Mac OS X).).
 ```sh
@@ -19,7 +17,7 @@ PATH=$PATH:$ANDROID_SDK/platform-tools
 ```
 
 NOTE: If you are using Nix, you don't need to install the tools or setup the ANDROID_* environment variables manually.
-Simply enabled the Android build support running:
+Simply enable the Android build support running:
 ```
 export SERVO_ANDROID_BUILD=1
 ```
@@ -27,7 +25,7 @@ in the shell session before invoking ./mach commands
 
 ## Build Servo
 
-After that, in some sub-commands the `--android` flag is short for `--target armv7-linux-androideabi`
+In the following sub-commands the `--android` flag is short for `--target armv7-linux-androideabi`
 
 ```sh
 # Replace "--release" with "--dev" to create an unoptimized debug build.
