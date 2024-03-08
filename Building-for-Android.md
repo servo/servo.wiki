@@ -1,6 +1,8 @@
+### Support for Android is currently in-progress and these instructions might change frequently.
+
 ## Get Android tools
 
-After cloning the repository and [installing dependencies common to all targets](https://github.com/servo/servo#setting-up-your-environment), this should obtain the Android SDK, either using the [Android Studio IDE](https://developer.android.com/studio) or via the `sdkmanager` CLI (which requires Java 17 or greater to be installed separately).
+After cloning the repository and [installing dependencies common to all targets](https://github.com/servo/servo#setting-up-your-environment), you should obtain the Android SDK, either using the [Android Studio IDE](https://developer.android.com/studio) or via the `sdkmanager` CLI (which requires Java 17 or greater to be installed separately).
 
 To install the NDK and SDK using Android Studio, refer to the guidelines on the website. For the SDK, install the Android 33 platform. The NDK must be version r25c. Versions before and after change the layout of the NDK and add or remove files.
 
@@ -51,7 +53,7 @@ Run this command to install the Servo package on your device.  Replace `--releas
 To start Servo, tap the "Servo" icon in your launcher screen, or run this :
 
 ```
-./mach run --android https://www.mozilla.org/
+./mach run --android https://www.servo.org/
 ```
 
 Force-stop:
@@ -67,6 +69,7 @@ Uninstall:
 ```
 adb uninstall org.mozilla.servo
 ```
+### NOTE: The following instructions are outdated and might not apply any longer. They are retained here for reference until the Android build is fully functional and the below instructions are reviewed.
 
 ## Profiling
 
