@@ -9,10 +9,6 @@ We currently have 110 tags, listed at https://github.com/servo/servo/labels
 | *TAGS LABELS*            |               Meaning                             |
 |:-------------------------|:--------------------------------------------------|
 | *AREA TAGS*              | What part of the code is relevant?                |
-| A-browserhtml/P1         | (Priority) necessary to run a browser.html demo   |
-| A-browserhtml/P2         | (Priority) useful to run a browser.html demo      |
-| A-browserhtml/P3         | (Priority) necessary for browser.html developer preview release |
-| A-browserhtml            | The issue is encountered when running browser.html |
 | A-build                  | Related to or part of the build process           |
 | A-constellation          | Involves the [constellation](https://github.com/servo/servo/blob/master/docs/glossary.md#constellation) |
 | A-content/bindings       | The [DOM bindings](http://doc.servo.org/script/dom/bindings/index.html)
