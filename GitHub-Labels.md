@@ -91,7 +91,6 @@ We currently have 110 tags, listed at https://github.com/servo/servo/labels
 | S-awaiting-review        | There is new code that needs to be reviewed.      |
 | S-blocked-on-external    | Something, somewhere else, needs to happen before this PR can be merged. |
 | S-fails-tidy             | `./mach test-tidy` reported errors.               |
-| S-fails-travis           | The automated build and tests on TravisCI did not succeed. |
 | S-needs-code-changes     | Changes have not yet been made that were requested by a reviewer. |
 | S-needs-wiki-changes     | The wiki needs to be updated (after merging).     |
 | S-needs-decision         | A decision is required and has not been made.     |
