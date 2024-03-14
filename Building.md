@@ -50,28 +50,18 @@ then follow the onscreen instructions.
 
    Make sure all of these tools **are on your PATH**.
 
-3. Install Visual Studio Build Tools 2019. Download [vs_buildtools.exe][vsbuildtools] linked from the
-   [documentation page][vsdocpage] and run the following command:
-   ```
-   vs_BuildTools.exe^
-       --add Microsoft.VisualStudio.Component.Roslyn.Compiler^
-       --add Microsoft.Component.MSBuild^
-       --add Microsoft.VisualStudio.Component.CoreBuildTools^
-       --add Microsoft.VisualStudio.Workload.MSBuildTools^
-       --add Microsoft.VisualStudio.Component.Windows10SDK^
-       --add Microsoft.VisualStudio.Component.Windows10SDK.20348^
-       --add Microsoft.VisualStudio.Component.VC.CoreBuildTools^
-       --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64^
-       --add Microsoft.VisualStudio.Component.VC.Redist.14.Latest^
-       --add Microsoft.VisualStudio.Component.VC.ATL^
-       --add Microsoft.VisualStudio.Component.VC.ATLMFC^
-       --add Microsoft.VisualStudio.Component.TextTemplating^
-       --add Microsoft.VisualStudio.Component.VC.CoreIde^
-       --add Microsoft.VisualStudio.ComponentGroup.NativeDesktop.Core^
-       --add Microsoft.VisualStudio.Workload.VCTools
-   ```
-   The tools **must** be installed to the default location or the Servo build will not be able to find
-   them.
+3. Install Visual Studio and necessary components:
+
+  - [Download](https://visualstudio.microsoft.com/downloads/) and install Visual Studio 2022.
+  - In the *Visual Studio Installer* ensure the following components are installed for Visual Studio 2022:
+    - **Windows 10 SDK (10.0.19041.0)** (`Microsoft.VisualStudio.Component.Windows10SDK.19041`)
+    - **MSVC v143 - VS 2022 C++ x64/x86 build tools (Latest)** (`Microsoft.VisualStudio.Component.VC.Tools.x86.x64`)
+    - **C++ ATL for latest v143 build tools (x86 & x64)** (`Microsoft.VisualStudio.Component.VC.ATL`)
+    - **C++ MFC for latest v143 build tools (x86 & x64)** (`Microsoft.VisualStudio.Component.VC.ATLMFC`)
+
+It is not recommended to have more than one installation of Visual Studio 2022. Servo tries to look
+for the appropriate version of Visual Studio, but having only a single installation means that
+fewer things can go wrong.
 
 4. Install GStreamer:
 
