@@ -52,7 +52,8 @@ then follow the onscreen instructions.
 
 3. Install Visual Studio and necessary components:
 
-  - [Download](https://visualstudio.microsoft.com/downloads/) and install Visual Studio 2022.
+  - [Download](https://visualstudio.microsoft.com/downloads/) and install Visual Studio 2022. The
+    Community version is fine for Servo development.
   - In the *Visual Studio Installer* ensure the following components are installed for Visual Studio 2022:
     - **Windows 10 SDK (10.0.19041.0)** (`Microsoft.VisualStudio.Component.Windows10SDK.19041`)
     - **MSVC v143 - VS 2022 C++ x64/x86 build tools (Latest)** (`Microsoft.VisualStudio.Component.VC.Tools.x86.x64`)
