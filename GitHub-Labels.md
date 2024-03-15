@@ -1,4 +1,4 @@
-We currently have 144 tags, listed at https://github.com/servo/servo/labels. Each of these tags has a prefix. The meaning of the prefixes are:
+We currently have around 150 tags, listed at https://github.com/servo/servo/labels. Each of these tags has a prefix. The meaning of the prefixes are:
 
 | *TAGS LABELS*            |               Meaning                             |
 |:-------------------------|:--------------------------------------------------|
