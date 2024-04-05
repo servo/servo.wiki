@@ -50,6 +50,8 @@ TODO: For now see https://github.com/servo/servo/blob/master/components/script/s
 
 ### SpiderMonkey
 
+Current state of, and outlook on, Servo's integration of SpiderMonkey: [https://github.com/gterzian/spidermonkey_servo](https://github.com/gterzian/spidermonkey_servo) 
+
 ### DOM Bindings
 
 ### Script Thread
