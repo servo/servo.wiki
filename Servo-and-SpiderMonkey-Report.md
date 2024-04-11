@@ -1,7 +1,7 @@
 # Servo and SpiderMonkey
 
 * Date: 31st March 2024
-* Authors: Gregory Terzian
+* Authors: [Gregory Terzian](https://github.com/gterzian)
 
 ## Introduction
 
