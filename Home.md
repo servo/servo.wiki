@@ -27,6 +27,7 @@
 * [Intermittent Dashboard](https://build.servo.org/intermittent-tracker/)
 * [TSC Meeting Minutes](https://github.com/servo/project/blob/master/governance/tsc/README.md#meetings)
 * Reports
+  * [Servo and SpiderMonkey](https://github.com/servo/servo/wiki/Servo-and-SpiderMonkey-Report) (March 2024)
   * [Servo Layout Engines Report](https://github.com/servo/servo/wiki/Servo-Layout-Engines-Report) (March 2023)
 * [[Videos and Presentations]]
 * [[Specification Links]]: where to find specs and how to reference them
