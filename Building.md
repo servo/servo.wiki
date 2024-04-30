@@ -208,21 +208,6 @@ Please see [[Building for Android]].
 
 ## Windows Tips
 
-### Using LLVM to Speed Up Linking
-
-You may experience much faster builds on Windows by following these steps. (Related Rust issue: https://github.com/rust-lang/rust/issues/37542)
-
-0. Download the latest version of LLVM (https://releases.llvm.org/).
-1. Run the installer and choose to add LLVM to the system PATH.
-2. Add the following to your Cargo config (Found at `%USERPROFILE%\.cargo\config`). You may need to change the triple to match your environment.
-
-```
-[target.x85_64-pc-windows-msvc]
-linker = "lld-link.exe"
-```
-
-### Troubleshooting the Windows Build
-
 >If you have troubles with `x63 type` prompt as `mach.bat` set by default:
 > 0. You may need to choose and launch the type manually, such as `x86_x64 Cross Tools Command Prompt for VS 2019` in the Windows menu.)
 > 1. `cd to/the/path/servo`
