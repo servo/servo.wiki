@@ -88,6 +88,14 @@ fewer things can go wrong.
 <!-- see python/servo/platform/linux.py for how to update this -->
 * `sudo apt install build-essential ccache clang cmake curl g++ git gperf libdbus-1-dev libfreetype6-dev libgl1-mesa-dri libgles2-mesa-dev libglib2.0-dev gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-dev gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-dev gstreamer1.0-plugins-ugly gstreamer1.0-plugins-base libgstreamer-plugins-base1.0-dev gstreamer1.0-libav libgstrtspserver-1.0-dev gstreamer1.0-tools libges-1.0-dev libharfbuzz-dev liblzma-dev libudev-dev libunwind-dev libvulkan1 libx11-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxmu-dev libxmu6 libegl1-mesa-dev llvm-dev m4 xorg-dev`
 
+5. Run non-platform bootstrap
+
+In the Servo source directory execute the following command to install `taplo` and `crown` (Servo's script crate lint):
+
+```cmd
+mach bootstrap --skip-platform
+```
+
 ### Fedora
 
 <!-- https://packages.fedoraproject.org -->
