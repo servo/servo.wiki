@@ -79,15 +79,6 @@ fewer things can go wrong.
 [vsdocpage]: https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio?view=vs-2019
 [gstreamer-windows]: https://gstreamer.freedesktop.org/data/pkg/windows/
 
-### Debian-based Distributions
-
-<!-- https://packages.debian.org -->
-<!-- https://packages.ubuntu.com -->
-* `sudo apt install python3-pip`
-
-<!-- see python/servo/platform/linux.py for how to update this -->
-* `sudo apt install build-essential ccache clang cmake curl g++ git gperf libdbus-1-dev libfreetype6-dev libgl1-mesa-dri libgles2-mesa-dev libglib2.0-dev gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-dev gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-dev gstreamer1.0-plugins-ugly gstreamer1.0-plugins-base libgstreamer-plugins-base1.0-dev gstreamer1.0-libav libgstrtspserver-1.0-dev gstreamer1.0-tools libges-1.0-dev libharfbuzz-dev liblzma-dev libudev-dev libunwind-dev libvulkan1 libx11-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxmu-dev libxmu6 libegl1-mesa-dev llvm-dev m4 xorg-dev`
-
 5. Run non-platform bootstrap
 
 In the Servo source directory execute the following command to install `taplo` and `crown` (Servo's script crate lint):
@@ -96,46 +87,80 @@ In the Servo source directory execute the following command to install `taplo` a
 mach bootstrap --skip-platform
 ```
 
+### Debian-based Distributions
+
+<!-- https://packages.debian.org -->
+<!-- https://packages.ubuntu.com -->
+<!-- see python/servo/platform/linux.py for how to update this -->
+* ```sh
+  sudo apt install python3-pip build-essential ccache clang cmake curl g++ git gperf libdbus-1-dev \
+    libfreetype6-dev libgl1-mesa-dri libgles2-mesa-dev libglib2.0-dev gstreamer1.0-plugins-good \
+    libgstreamer-plugins-good1.0-dev gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-dev \
+    gstreamer1.0-plugins-ugly gstreamer1.0-plugins-base libgstreamer-plugins-base1.0-dev \
+    gstreamer1.0-libav libgstrtspserver-1.0-dev gstreamer1.0-tools libges-1.0-dev libharfbuzz-dev \
+    liblzma-dev libudev-dev libunwind-dev libvulkan1 libx11-dev libxcb-render0-dev \
+    libxcb-shape0-dev libxcb-xfixes0-dev libxmu-dev libxmu6 libegl1-mesa-dev llvm-dev m4 xorg-dev
+  ```
+
+* `./mach bootstrap --skip-platform`
+
 ### Fedora
 
 <!-- https://packages.fedoraproject.org -->
-* `sudo dnf install python3 python3-pip python3-devel`
-
 <!-- see python/servo/platform/linux.py for how to update this -->
-* `sudo dnf install libtool gcc-c++ libXi-devel freetype-devel libunwind-devel mesa-libGL-devel mesa-libEGL-devel glib2-devel libX11-devel libXrandr-devel gperf fontconfig-devel cabextract ttmkfdir expat-devel rpm-build cmake libXcursor-devel libXmu-devel dbus-devel ncurses-devel harfbuzz-devel ccache clang clang-libs llvm python3-devel gstreamer1-devel gstreamer1-plugins-base-devel gstreamer1-plugins-good gstreamer1-plugins-bad-free-devel gstreamer1-plugins-ugly-free libjpeg-turbo-devel zlib libjpeg vulkan-loader`
+* ```sh
+  sudo dnf install  python3-pip python3-devellibtool gcc-c++ libXi-devel freetype-devel libunwind-devel mesa-libGL-devel \
+    mesa-libEGL-devel glib2-devel libX11-devel libXrandr-devel gperf fontconfig-devel cabextract \
+    ttmkfdir expat-devel rpm-build cmake libXcursor-devel libXmu-devel dbus-devel ncurses-devel \
+    harfbuzz-devel ccache clang clang-libs llvm python3-devel gstreamer1-devel \
+    gstreamer1-plugins-base-devel gstreamer1-plugins-good gstreamer1-plugins-bad-free-devel \
+    gstreamer1-plugins-ugly-free libjpeg-turbo-devel zlib libjpeg vulkan-loader python3-pip python3-devel
+  ```
+
+* `./mach bootstrap --skip-platform`
 
 ### Void Linux
 
 <!-- https://voidlinux.org/packages/ -->
 <!-- see python/servo/platform/linux.py for how to update this -->
-* `sudo xbps-install libtool gcc libXi-devel freetype-devel libunwind-devel MesaLib-devel glib-devel pkg-config libX11-devel libXrandr-devel gperf bzip2-devel fontconfig-devel cabextract expat-devel cmake cmake libXcursor-devel libXmu-devel dbus-devel ncurses-devel harfbuzz-devel ccache glu-devel clang gstreamer1-devel gst-plugins-base1-devel gst-plugins-good1 gst-plugins-bad1-devel gst-plugins-ugly1 vulkan-loader`
+* ```sh
+  sudo xbps-install libtool gcc libXi-devel freetype-devel libunwind-devel MesaLib-devel \
+    glib-devel pkg-config libX11-devel libXrandr-devel gperf bzip2-devel fontconfig-devel \
+    cabextract expat-devel cmake cmake libXcursor-devel libXmu-devel dbus-devel ncurses-devel \
+    harfbuzz-devel ccache glu-devel clang gstreamer1-devel gst-plugins-base1-devel gst-plugins-good1 \
+    gst-plugins-bad1-devel gst-plugins-ugly1 vulkan-loader
+  ```
+* `./mach bootstrap --skip-platform`
 
 ### Arch
 
 <!-- https://archlinux.org/packages/ -->
-``` sh
-sudo pacman -S --needed base-devel git python python-pip mesa cmake libxmu \
+* ```sh
+  sudo pacman -S --needed base-devel git python python-pip mesa cmake libxmu \
     pkg-config ttf-fira-sans harfbuzz ccache llvm clang autoconf2.13 gstreamer gstreamer-vaapi \
-    gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly vulkan-icd-loader
-```
+    gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly vulkan-icd-loader```
+  ```
+* `./mach bootstrap --skip-platform`
+
 
 ### openSUSE
 
 <!-- https://search.opensuse.org/packages/ -->
-``` sh
-sudo zypper install libX11-devel libexpat-devel Mesa-libEGL-devel Mesa-libGL-devel cabextract cmake \
+* ```sh
+  sudo zypper install libX11-devel libexpat-devel Mesa-libEGL-devel Mesa-libGL-devel cabextract cmake \
     dbus-1-devel fontconfig-devel freetype-devel gcc-c++ git glib2-devel gperf \
     harfbuzz-devel libXcursor-devel libXi-devel libXmu-devel libXrandr-devel libopenssl-devel \
     python3-pip rpm-build ccache llvm-clang libclang autoconf213 gstreamer-devel \
     gstreamer-plugins-base-devel gstreamer-plugins-good gstreamer-plugins-bad-devel \
     gstreamer-plugins-ugly vulkan-loader libvulkan1
-```
+  ```
+* `./mach bootstrap --skip-platform`
 
 ### Gentoo
 
 <!-- https://packages.gentoo.org -->
-```sh
-sudo emerge net-misc/curl \
+* ```sh
+  sudo emerge net-misc/curl \
     media-libs/freetype media-libs/mesa dev-util/gperf \
     dev-python/pip dev-libs/openssl \
     media-libs/harfbuzz dev-util/ccache sys-libs/libunwind \
@@ -143,7 +168,8 @@ sudo emerge net-misc/curl \
     media-libs/gstreamer media-libs/gst-plugins-base \
     media-libs/gst-plugins-good media-libs/gst-plugins-bad \
     media-libs/gst-plugins-ugly media-libs/vulkan-loader
-```
+  ```
+* `./mach bootstrap --skip-platform`
 
 ### NixOS
 
