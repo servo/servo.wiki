@@ -1,6 +1,7 @@
 ## Documentation
 
 * [Code of Conduct](https://servo.org/coc/)
+* [The Servo Book](https://book.servo.org/)
 * Contributing:
   * [[Building]]
   * [`CONTRIBUTING.md`](https://github.com/servo/servo/blob/master/CONTRIBUTING.md)
