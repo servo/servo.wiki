@@ -2,6 +2,7 @@
 
 * [Code of Conduct](https://servo.org/coc/)
 * [The Servo Book](https://book.servo.org/)
+* [API docs](https://doc.servo.org/servo/)
 * Contributing:
   * [[Building]]
   * [`CONTRIBUTING.md`](https://github.com/servo/servo/blob/master/CONTRIBUTING.md)
@@ -16,7 +17,6 @@
     * [[Compositor|Design#compositor]]
   * [WebXR](https://github.com/servo/servo/wiki/Design#webxr)
   * [Web Platform Tests in Servo](https://github.com/servo/servo/blob/master/tests/wpt/README.md)
-  * Generated rustdoc can be found at <https://doc.servo.org>.
 * [[Roadmap for 2024|Roadmap]]
 ## Links
 
