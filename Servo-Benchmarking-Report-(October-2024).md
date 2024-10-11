@@ -1,6 +1,3 @@
-Servo benchmarking report (October 2024)
-========================================
-
 We’ve analysed the runtime performance of Servo and Chromium in the cases of loading four websites, as of the versions below:
 
 1. servoshell [d3d6a22d27df5095c3342249d0eea0bce153cbe1](https://github.com/servo/servo/commit/d3d6a22d27df5095c3342249d0eea0bce153cbe1) (23 September)
