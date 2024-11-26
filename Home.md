@@ -17,7 +17,7 @@
     * [[Compositor|Design#compositor]]
   * [WebXR](https://github.com/servo/servo/wiki/Design#webxr)
   * [Web Platform Tests in Servo](https://github.com/servo/servo/blob/master/tests/wpt/README.md)
-* [[Roadmap for 2024|Roadmap]]
+* [[Roadmap]]
 ## Links
 
 * [Website](https://servo.org/)
