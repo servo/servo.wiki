@@ -1,5 +1,8 @@
 ## Roadmap 2025
 
+> [!NOTE]  
+> To propose changes to the Roadmap, please leave a comment at [servo/project#114](https://github.com/servo/project/issues/114) issue.
+
 ### Architecture
 
 * **(Re)split the script and layout threads**
