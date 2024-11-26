@@ -42,7 +42,7 @@
 
 ### Performance
 
-* **Layout performance** (mrego)
+* **Layout performance**
   * The new layout engine hasn't been optimized in most cases, it'd be useful to investigate performance and check if we can implement optimizations. One key feature that we're missing is usually known as *incremental layout*, that prevents having to relayout the whole website when there are changes in a particular part of it; this is a very important feature if we want to have a proper comparison with other engines after the initial layout.
   * People: @Igalia
 
