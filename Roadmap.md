@@ -14,7 +14,7 @@
 * **Implement Shadow DOM**
   * One of the most common errors when browsing real world sites/web apps is that attatchShadow is not implemented. This will help close the gap in expected web compatibility when testing Servo against existing web content.
   * People: [@jdm](https://github.com/jdm) (will break down tasks, someone would have to work on them)
-* **Editability/Interactivity**
+* **Editability and Interactivity Enhancements**
   * There are many things that are still missing int he new layout engine in Servo, one of them are some things like editing a text input (you can do it know but there's no caret or anything), editing more complex form fields, being able to interact properly with a form, selection, etc. Some of these things might be too big or complex, but in general it seems worth to improve the current status of affairs in this area to make Servo more usable.
   * People: [@Igalia](https://github.com/Igalia)
 * **CSS Grid Layout support**
