@@ -1,0 +1,71 @@
+<svg class="poloto" width="800" height="500" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+	<style>
+.poloto{
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  font-family:Roboto,sans-serif;
+  font-size:16px;
+}
+.poloto_background{fill:AliceBlue;}
+.poloto_scatter{stroke-width:7}
+.poloto_line{stroke-width:2}
+.poloto_text{fill: black;}
+.poloto_name{font-size:24px;dominant-baseline:auto;text-anchor:middle;}
+.poloto_where{dominant-baseline:middle;text-anchor:start}
+.poloto_text.poloto_legend{font-size:20px;dominant-baseline:middle;text-anchor:start;}
+.poloto_text.poloto_ticks.poloto_y{dominant-baseline:middle;text-anchor:end}
+.poloto_text.poloto_ticks.poloto_x{dominant-baseline:auto;text-anchor:middle}
+.poloto_imgs.poloto_ticks{stroke: black;stroke-width:3;fill:none;stroke-dasharray:none}
+.poloto_grid{stroke:gray;stroke-width:0.5}
+
+.poloto0.poloto_stroke{stroke:blue;}
+.poloto1.poloto_stroke{stroke:red;}
+.poloto2.poloto_stroke{stroke:green;}
+.poloto3.poloto_stroke{stroke:gold;}
+.poloto4.poloto_stroke{stroke:aqua;}
+.poloto5.poloto_stroke{stroke:lime;}
+.poloto6.poloto_stroke{stroke:orange;}
+.poloto7.poloto_stroke{stroke:chocolate;}
+.poloto0.poloto_fill{fill:blue;}
+.poloto1.poloto_fill{fill:red;}
+.poloto2.poloto_fill{fill:green;}
+.poloto3.poloto_fill{fill:gold;}
+.poloto4.poloto_fill{fill:aqua;}
+.poloto5.poloto_fill{fill:lime;}
+.poloto6.poloto_fill{fill:orange;}
+.poloto7.poloto_fill{fill:chocolate;}
+	</style>
+	<circle r="1e5" class="poloto_background" fill="white"/>
+	<g id="poloto_plot0" class="poloto_plot poloto_imgs poloto_scatter poloto0 poloto_stroke">
+		<path d=" M 500.15 241.11 h 0.00 M 574.01 264.36 h 0.00 M 496.28 252.45 h 0.00 M 538.10 232.09 h 0.00 M 513.53 253.90 h 0.00 M 547.42 250.82 h 0.00 M 512.25 249.76 h 0.00 M 530.18 245.81 h 0.00 M 512.21 256.88 h 0.00 M 519.22 262.92 h 0.00 M 516.14 236.24 h 0.00 M 571.92 267.58 h 0.00 M 516.90 248.06 h 0.00 M 537.01 253.10 h 0.00 M 518.43 261.15 h 0.00 M 492.99 247.17 h 0.00 M 636.23 252.41 h 0.00 M 523.00 265.77 h 0.00 M 507.81 238.71 h 0.00 M 594.94 264.46 h 0.00 M 539.91 233.02 h 0.00 M 519.73 246.31 h 0.00 M 491.07 238.74 h 0.00 M 650.00 231.94 h 0.00 M 484.48 263.84 h 0.00 M 519.41 255.75 h 0.00 M 547.06 260.73 h 0.00 M 529.93 246.80 h 0.00 M 521.56 231.91 h 0.00"/>
+	</g>
+	<g class="poloto_legend poloto_imgs poloto_scatter poloto0 poloto_stroke"><line x1="685" x2="685" y1="81.25" y2="81.25"/></g>
+	<text class="poloto_legend poloto_text poloto_scatter poloto0" x="675" y="100">4cpu chromium</text>
+	<text class="poloto_text poloto_name poloto_title" x="400.00" y="37.50">Layout www.amazon.com</text>
+	<text class="poloto_text poloto_name poloto_x" x="400.00" y="481.25">time</text>
+	<text class="poloto_text poloto_name poloto_y" x="37.50" y="250.00" transform="rotate(-90,37.50,250.00)">sample</text>
+	<text class="poloto_text poloto_ticks poloto_y">
+		<tspan x="135.00" y="400.00">0</tspan>
+		<tspan x="135.00" y="250.00">1</tspan>
+		<tspan x="135.00" y="100.00">2</tspan>
+	</text>
+	<g class="poloto_imgs poloto_ticks poloto_y" stroke="black">
+		<line x1="150.00" x2="144.00" y1="400.00" y2="400.00"/>
+		<line x1="150.00" x2="144.00" y1="250.00" y2="250.00"/>
+		<line x1="150.00" x2="144.00" y1="100.00" y2="100.00"/>
+	</g>
+	<text class="poloto_text poloto_ticks poloto_x">
+		<tspan x="150.00" y="430.00">0ns</tspan>
+		<tspan x="282.10" y="430.00">50ms</tspan>
+		<tspan x="414.21" y="430.00">100ms</tspan>
+		<tspan x="546.31" y="430.00">150ms</tspan>
+	</text>
+	<g class="poloto_imgs poloto_ticks poloto_x" stroke="black">
+		<line x1="150.00" x2="150.00" y1="400.00" y2="405.00"/>
+		<line x1="282.10" x2="282.10" y1="400.00" y2="405.00"/>
+		<line x1="414.21" x2="414.21" y1="400.00" y2="405.00"/>
+		<line x1="546.31" x2="546.31" y1="400.00" y2="405.00"/>
+	</g>
+	<path class="poloto_imgs poloto_ticks poloto_x" stroke="black" style="stroke-dasharray:13.210458455750251;stroke-dashoffset:-0;" d=" M 150.00 400.00 L 650.00 400.00"/>
+	<path class="poloto_imgs poloto_ticks poloto_y" stroke="black" d=" M 150.00 400.00 L 150.00 100.00"/>
+</svg>

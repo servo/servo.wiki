@@ -1,0 +1,84 @@
+<svg class="poloto" width="800" height="500" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+	<style>
+.poloto{
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  font-family:Roboto,sans-serif;
+  font-size:16px;
+}
+.poloto_background{fill:AliceBlue;}
+.poloto_scatter{stroke-width:7}
+.poloto_line{stroke-width:2}
+.poloto_text{fill: black;}
+.poloto_name{font-size:24px;dominant-baseline:auto;text-anchor:middle;}
+.poloto_where{dominant-baseline:middle;text-anchor:start}
+.poloto_text.poloto_legend{font-size:20px;dominant-baseline:middle;text-anchor:start;}
+.poloto_text.poloto_ticks.poloto_y{dominant-baseline:middle;text-anchor:end}
+.poloto_text.poloto_ticks.poloto_x{dominant-baseline:auto;text-anchor:middle}
+.poloto_imgs.poloto_ticks{stroke: black;stroke-width:3;fill:none;stroke-dasharray:none}
+.poloto_grid{stroke:gray;stroke-width:0.5}
+
+.poloto0.poloto_stroke{stroke:blue;}
+.poloto1.poloto_stroke{stroke:red;}
+.poloto2.poloto_stroke{stroke:green;}
+.poloto3.poloto_stroke{stroke:gold;}
+.poloto4.poloto_stroke{stroke:aqua;}
+.poloto5.poloto_stroke{stroke:lime;}
+.poloto6.poloto_stroke{stroke:orange;}
+.poloto7.poloto_stroke{stroke:chocolate;}
+.poloto0.poloto_fill{fill:blue;}
+.poloto1.poloto_fill{fill:red;}
+.poloto2.poloto_fill{fill:green;}
+.poloto3.poloto_fill{fill:gold;}
+.poloto4.poloto_fill{fill:aqua;}
+.poloto5.poloto_fill{fill:lime;}
+.poloto6.poloto_fill{fill:orange;}
+.poloto7.poloto_fill{fill:chocolate;}
+	</style>
+	<circle r="1e5" class="poloto_background" fill="white"/>
+	<g id="poloto_plot0" class="poloto_plot poloto_imgs poloto_scatter poloto0 poloto_stroke">
+		<path d=" M 186.92 199.98 h 0.00 M 182.38 192.04 h 0.00 M 197.66 202.22 h 0.00 M 180.57 191.26 h 0.00 M 204.46 205.91 h 0.00 M 186.13 207.69 h 0.00 M 196.26 197.13 h 0.00 M 195.95 200.52 h 0.00 M 180.62 192.24 h 0.00 M 205.05 197.89 h 0.00 M 190.52 201.87 h 0.00 M 192.80 206.80 h 0.00 M 191.35 194.91 h 0.00 M 189.37 204.51 h 0.00 M 179.96 188.05 h 0.00 M 187.40 205.21 h 0.00 M 185.45 190.52 h 0.00 M 185.70 208.71 h 0.00 M 454.56 196.55 h 0.00 M 204.80 191.00 h 0.00 M 189.82 189.24 h 0.00 M 193.30 208.60 h 0.00 M 194.36 187.52 h 0.00 M 188.35 196.42 h 0.00 M 197.70 193.53 h 0.00 M 192.92 200.90 h 0.00 M 203.97 190.93 h 0.00 M 192.93 208.82 h 0.00 M 195.51 197.06 h 0.00 M 186.30 196.87 h 0.00"/>
+	</g>
+	<g id="poloto_plot1" class="poloto_plot poloto_imgs poloto_scatter poloto1 poloto_stroke">
+		<path d=" M 607.04 296.07 h 0.00 M 584.84 308.17 h 0.00 M 613.85 295.35 h 0.00 M 619.86 292.63 h 0.00 M 606.03 300.76 h 0.00 M 642.22 295.09 h 0.00 M 610.97 302.52 h 0.00 M 616.42 309.76 h 0.00 M 631.44 293.60 h 0.00 M 624.59 305.65 h 0.00 M 614.08 297.67 h 0.00 M 610.94 299.50 h 0.00 M 633.38 301.79 h 0.00 M 596.55 312.12 h 0.00 M 614.90 307.20 h 0.00 M 623.55 300.71 h 0.00 M 587.03 299.38 h 0.00 M 622.29 292.24 h 0.00 M 600.17 304.83 h 0.00 M 590.02 294.67 h 0.00 M 600.99 291.29 h 0.00 M 618.94 306.90 h 0.00 M 585.63 292.59 h 0.00 M 617.53 295.23 h 0.00 M 617.27 301.87 h 0.00 M 634.94 293.28 h 0.00 M 612.51 300.34 h 0.00 M 650.00 298.34 h 0.00 M 635.15 291.53 h 0.00 M 620.77 309.79 h 0.00"/>
+	</g>
+	<g class="poloto_legend poloto_imgs poloto_scatter poloto0 poloto_stroke"><line x1="685" x2="685" y1="81.25" y2="81.25"/></g>
+	<g class="poloto_legend poloto_imgs poloto_scatter poloto1 poloto_stroke"><line x1="685" x2="685" y1="131.25" y2="131.25"/></g>
+	<text class="poloto_legend poloto_text poloto_scatter poloto0" x="675" y="100">4cpu servo1</text>
+	<text class="poloto_legend poloto_text poloto_scatter poloto1" x="675" y="150">4cpu servo2</text>
+	<text class="poloto_text poloto_name poloto_title" x="400.00" y="37.50">Compositing servo.org</text>
+	<text class="poloto_text poloto_name poloto_x" x="400.00" y="481.25">time</text>
+	<text class="poloto_text poloto_name poloto_y" x="37.50" y="250.00" transform="rotate(-90,37.50,250.00)">sample</text>
+	<text class="poloto_text poloto_ticks poloto_y">
+		<tspan x="135.00" y="400.00">0</tspan>
+		<tspan x="135.00" y="300.00">1</tspan>
+		<tspan x="135.00" y="200.00">2</tspan>
+		<tspan x="135.00" y="100.00">3</tspan>
+	</text>
+	<g class="poloto_imgs poloto_ticks poloto_y" stroke="black">
+		<line x1="150.00" x2="144.00" y1="400.00" y2="400.00"/>
+		<line x1="150.00" x2="144.00" y1="300.00" y2="300.00"/>
+		<line x1="150.00" x2="144.00" y1="200.00" y2="200.00"/>
+		<line x1="150.00" x2="144.00" y1="100.00" y2="100.00"/>
+	</g>
+	<text class="poloto_text poloto_ticks poloto_x">
+		<tspan x="150.00" y="430.00">0ns</tspan>
+		<tspan x="226.22" y="430.00">10ms</tspan>
+		<tspan x="302.44" y="430.00">20ms</tspan>
+		<tspan x="378.66" y="430.00">30ms</tspan>
+		<tspan x="454.87" y="430.00">40ms</tspan>
+		<tspan x="531.09" y="430.00">50ms</tspan>
+		<tspan x="607.31" y="430.00">60ms</tspan>
+	</text>
+	<g class="poloto_imgs poloto_ticks poloto_x" stroke="black">
+		<line x1="150.00" x2="150.00" y1="400.00" y2="405.00"/>
+		<line x1="226.22" x2="226.22" y1="400.00" y2="405.00"/>
+		<line x1="302.44" x2="302.44" y1="400.00" y2="405.00"/>
+		<line x1="378.66" x2="378.66" y1="400.00" y2="405.00"/>
+		<line x1="454.87" x2="454.87" y1="400.00" y2="405.00"/>
+		<line x1="531.09" x2="531.09" y1="400.00" y2="405.00"/>
+		<line x1="607.31" x2="607.31" y1="400.00" y2="405.00"/>
+	</g>
+	<path class="poloto_imgs poloto_ticks poloto_x" stroke="black" style="stroke-dasharray:7.621856294869009;stroke-dashoffset:-0;" d=" M 150.00 400.00 L 650.00 400.00"/>
+	<path class="poloto_imgs poloto_ticks poloto_y" stroke="black" d=" M 150.00 400.00 L 150.00 100.00"/>
+</svg>
