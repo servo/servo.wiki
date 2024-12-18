@@ -21,8 +21,7 @@
   * CSS Grid is an important modern layout method which Servo should support. Basic support through taffy has been already added, planning to devote more time to WPT test score improvements once that lands.
   * People: [@nicoburns](https://github.com/nicoburns)
 * **Implement the Streams API**
-  * Re-implement ReadableStream (without relying on deprecated SpiderMonkey implementation)
-  * Implement the rest of the Streams API: https://streams.spec.whatwg.org/
+  * Re-implement ReadableStream (without relying on deprecated SpiderMonkey implementation). Implement the rest of the [Streams API](https://streams.spec.whatwg.org/).
   * People: [@gterzian](https://github.com/gterzian), [@Taym95](https://github.com/Taym95)
 
 ### Embedding
@@ -31,9 +30,7 @@
   * There's already been some renewed talk about it in Zulip, but in general making the process of actually embedding Servo clearer and more well documented could be helpful in getting more people interested in using Servo.
   * People: [@msub2](https://github.com/msub2), [@wusyong](https://github.com/wusyong)
 * **Implement support for Mini-apps**
-  * Implement a prototype of the draft mini-app spec(s). 
-  * Defining what this exactly means is part of the project. 
-  * This will likely also involve adding support for Web APIs that are required to support the mini-apps(example: Service Workers).
+  * Implement a prototype of the draft mini-app spec(s). Defining what this exactly means is part of the project. This will likely also involve adding support for Web APIs that are required to support the mini-apps (e.g. Service Workers).
   * People: [@gterzian](https://github.com/gterzian)
 
 ### Infrastructure
