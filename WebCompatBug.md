@@ -12,18 +12,10 @@ A useful issue includes:
 - [a reduced test case](#build-a-reduced-test-case)
 - a screenshot of the expected result (when relevant)
 - a screenshot of the actual result (when relevant)
-- for graphic/rendering issue, specify if webrender was used or not
 - a link to the relevant specification ([whatwg.org](http://whatwg.org) or [w3.org](http://w3.org)) (when relevant)
 - for a crash, the logs found in your terminal
 
-It is recommended to use an up-to-date release build, with webrender.
-To use webrender, start Servo with the `-w` option:
-
-```
-./mach run -r -- -w http://reddit.com
-```
-
-It can also be useful to test without webrender to see if it's a webrender specific issue.
+It is recommended to use an up-to-date release build.
 
 Examples of web compat issues with test case:
 - https://github.com/servo/servo/issues/9268
@@ -37,7 +29,7 @@ Ideally, we would be able to reproduce the issue locally, without depending on r
 No need to use a http server to run a file:
 
 ```
-./mach run -r -- -w ./mytest.html
+./mach run -r mytest.html
 ```
 
 First step is to look at the Servo logs in the terminal. Any JavaScript error is printed there. If there's an error and it looks like it's related to the wrong behavior we are trying to identify, it should not be too hard to reproduce this error in a JS test case.
