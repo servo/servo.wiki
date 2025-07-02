@@ -32,6 +32,9 @@
 * **Implement support for Mini-apps**
   * Implement a prototype of the draft mini-app spec(s). Defining what this exactly means is part of the project. This will likely also involve adding support for Web APIs that are required to support the mini-apps (e.g. Service Workers).
   * People: [@gterzian](https://github.com/gterzian)
+* **Renderer Alternatives**
+  * With many modern GUI projects moving to other rendering libraries, we hope to improve Servo's rendering stack as well. There's an [issue](https://github.com/servo/servo/issues/37149) discussing potential renderer alternatives.
+  * People: [@wusyong](https://github.com/wusyong)
 
 ### Infrastructure
 
