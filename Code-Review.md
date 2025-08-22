@@ -11,7 +11,7 @@ All of these elements can be observed through the code the potential reviewer is
 
 ***
 
-All changes to Servo must be reviewed before they are checked in to the main Servo repository. For the list of reviewers, see [contributing page at servo.org](https://servo.org/contributing/#collaborators).  We have a bot powered by [[Homu]] that helps enforce and automate the review workflow.
+All changes to Servo must be reviewed before they are checked in to the main Servo repository. For the list of reviewers, see [the maintainers in servo/project](https://github.com/servo/project/blob/main/governance/MAINTAINERS.md). GitHub's merge workflow enforces that a project reviewer has approved the change before it merges.
 
 Recommended workflow for Servo code reviewers:
 
@@ -31,6 +31,6 @@ Recommended workflow for Servo code reviewers:
 
 1. If the previous step is not satisfied, do the changes include at least one new test? Would further tests increase the confidence that the changes are correct in all cases? Leave comments suggesting specific desired test cases.
 
-1. Leave a summary comment to indicate that the review is complete. Remove the `S-awaiting-review` label and add an appropriate one (such as `S-needs-code-changes` or `S-needs-tests`) to indicate the next step for the PR.
+1. Leave a summary comment to indicate that the review is complete.
 
-1. If the PR is ready to be tested and merged, write `@bors-servo: r+` in your commit message.  [[Homu]] will add the PR to its queue, and if tests run successfully then it will merge the PR.
+1. If the PR is ready to be tested and merged, approve the changes and press the big green button to send the PR to the merge queue for a full CI run.
