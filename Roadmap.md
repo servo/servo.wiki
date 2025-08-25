@@ -20,9 +20,21 @@
 * **CSS Grid Layout support**
   * CSS Grid is an important modern layout method which Servo should support. Basic support through taffy has been already added, planning to devote more time to WPT test score improvements once that lands.
   * People: [@nicoburns](https://github.com/nicoburns)
-* **Implement the Streams API**
-  * Re-implement ReadableStream (without relying on deprecated SpiderMonkey implementation). Implement the rest of the [Streams API](https://streams.spec.whatwg.org/).
+
+### Script
+
+* **Clean shutdown of Servo**
+  * Trying to get the "threads are still running after shutdown (bad)" warning to 0 (and fix a bunch of panics that are symptoms of the problem).  
+    Issues: https://github.com/servo/servo/issues/30849 (see also many other issues with crashes from recent fuzzing efforts linking to that issue)
   * People: [@gterzian](https://github.com/gterzian), [@Taym95](https://github.com/Taym95)
+* **Finish AbortSignal**
+  * Finish the Abort signal work, including advanced features, and integrations.  
+    Issues: https://github.com/servo/servo/issues/36936, https://github.com/servo/servo/issues/34866
+  * People: [@gterzian](https://github.com/gterzian), [@Taym95](https://github.com/Taym95)
+* **Align Iframe navigation with the spec**
+  * The spec around navigation has changed quite a lot since 2019, and our iframe loading code reflects that prior era, which brings noticeable problems in the form of intermittent issues.  
+    Issues: [https://github.com/servo/servo/issues/36936, https://github.com/servo/servo/issues/34866](https://github.com/servo/servo/issues/31973)
+  * People: [@jdm](https://github.com/jdm), [@gterzian](https://github.com/gterzian), [@Taym95](https://github.com/Taym95)
 
 ### Embedding
 
