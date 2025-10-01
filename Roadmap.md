@@ -8,6 +8,12 @@
 * **(Re)split the script and layout threads**
   * Servo currently uses the same thread for script and layout. With a [new design](https://docs.google.com/presentation/d/1iqAZ1xKHzs8gqdqCP78aOhHVf2lixCtGg8-yy1ARTkY/edit?usp=sharing), it's possible to run JavaScript (and any other DOM mutations) and layout on different threads without any global blocking.
   * People: [@xiaochengh](https://github.com/xiaochengh)
+* **Initial accessibility support**
+  * Accessibility is one of the main missing pieces in Servo, we want to work on adding accessibility support to Servo. This is a challenging project as we want to design a performant accessibility design. Main goal is to provide initial accessibility features to start exposing information to assistive technologies.
+  * People: [@Igalia](https://github.com/Igalia)
+* **Abstraction layer for the JavaScript engine**
+  * There are interest in exploring the usage of different JavaScript engines in Servo other than the current one, SpiderMonkey. In some initial experiments for example V8 has shown to have a lower memory consumption. The idea is to work in an abstraction layer that would allow this kind of things.
+  * People: [@xiaochengh](https://github.com/xiaochengh)
 
 ### DOM/Layout
 
@@ -40,7 +46,7 @@
 
 * **Improving the Embedding API**
   * There's already been some renewed talk about it in Zulip, but in general making the process of actually embedding Servo clearer and more well documented could be helpful in getting more people interested in using Servo.
-  * People: [@msub2](https://github.com/msub2), [@wusyong](https://github.com/wusyong)
+  * People: [@msub2](https://github.com/msub2), [@wusyong](https://github.com/wusyong), [@Igalia](https://github.com/Igalia)
 * **Implement support for Mini-apps**
   * Implement a prototype of the draft mini-app spec(s). Defining what this exactly means is part of the project. This will likely also involve adding support for Web APIs that are required to support the mini-apps (e.g. Service Workers).
   * People: [@gterzian](https://github.com/gterzian)
