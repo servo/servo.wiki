@@ -25,8 +25,8 @@
   * People: [@Igalia](https://github.com/Igalia)
 * **CSS Grid Layout support**
   * CSS Grid is an important modern layout method which Servo should support. Basic support through taffy has been already added, planning to devote more time to WPT test score improvements once that lands.
-  * People: [@nicoburns](https://github.com/nicoburns)
   * Issues: [Tracking Issue: CSS Grid](https://github.com/servo/servo/issues/34479)
+  * People: [@nicoburns](https://github.com/nicoburns)
 
 ### Script
 
