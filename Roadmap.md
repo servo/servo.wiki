@@ -40,7 +40,7 @@
   * People: [@gterzian](https://github.com/gterzian), [@Taym95](https://github.com/Taym95)
 * **Align Iframe navigation with the spec**
   * The spec around navigation has changed quite a lot since 2019, and our iframe loading code reflects that prior era, which brings noticeable problems in the form of intermittent issues.  
-    Issues: [https://github.com/servo/servo/issues/36936, https://github.com/servo/servo/issues/34866](https://github.com/servo/servo/issues/31973)
+    Issues: https://github.com/servo/servo/issues/31973
   * People: [@jdm](https://github.com/jdm), [@gterzian](https://github.com/gterzian), [@Taym95](https://github.com/Taym95)
 
 ### Embedding
