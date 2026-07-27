@@ -20,4 +20,4 @@ As of https://github.com/servo/servo/pull/46722
 
 ## Conclusion
 
-The current reflector comparison (`dom_eq_*`) is consistently **~100 ps faster** than `std::ptr::eq` (`ptr_eq_*`), which is counter-intuitive — `std::ptr::eq` is a single stdlib call, while the current impl routes through multiple non-`#[inline]` cross-crate calls (`DomObject::reflector` → `Reflector::reflector` → `Reflector::PartialEq`).
+The current reflector comparison (`dom_eq_*`) is consistently **~100 ps faster** than `std::ptr::eq` (`ptr_eq_*`), which is counter-intuitive — `std::ptr::eq` is a single stdlib call, while the current impl routes through multiple non-`#[inline]` cross-crate calls (`DomObject::reflector` → `Reflector::reflector` → `Reflector::PartialEq`): https://github.com/servo/servo/blob/6954c43b82bad26a2c210bd64832dc040dcc7f3b/components/dom_struct/domobject.rs#L75-L78
